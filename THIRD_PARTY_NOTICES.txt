@@ -172,6 +172,10 @@ ART-0073: Assets/Art/Cutscenes/cg_first_profit_g01_small_joy_v001.png
 ART-0075: Assets/Art/Cutscenes/cg_first_goal_a_lean_v001.png
 ART-0071: Assets/Art/Cutscenes/cg_first_repay_g03_small_joy_v001.png
 ART-0077: Assets/Art/Cutscenes/cg_first_goal_b_sticker_v001.png
+ART-0078: Assets/Art/Cutscenes/cg_first_goal_b_sticker_v002.png
+ART-0079: Assets/Art/UI/Icons/ui_icon_journal_v001.png
+ART-0080: Assets/Art/UI/Sites/ui_site_news_logo_v001.png
+ART-0081: Assets/Art/UI/Sites/ui_site_community_logo_v001.png
 Original output, exact prompt, references and hashes: ThirdParty/Generated/<AssetID>/provenance.json
 Release clearance is not established.
 

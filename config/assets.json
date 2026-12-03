@@ -39,11 +39,11 @@
       "placeholder_color": "#FFFFFFCC"
     },
     "site_news_logo": {
-      "path": "art/ui/site_news_logo.png",
+      "path": "Assets/Art/UI/Sites/ui_site_news_logo_v001.png",
       "label": "뉴스"
     },
     "site_community_logo": {
-      "path": "art/ui/site_community_logo.png",
+      "path": "Assets/Art/UI/Sites/ui_site_community_logo_v001.png",
       "label": "커뮤니티"
     },
     "room_bg": {
@@ -343,6 +343,11 @@
     "seoha_stand_focus": {
       "path": "Assets/Art/Characters/Seoha/chr_yoon_seoha_default_focus_v001.png",
       "label": "윤서하 입상 (집중)"
+    },
+    "icon_journal": {
+      "path": "Assets/Art/UI/Icons/ui_icon_journal_v001.png",
+      "label": "투자일지 앱 아이콘",
+      "placeholder_color": "#FFFFFFCC"
     }
   }
 }

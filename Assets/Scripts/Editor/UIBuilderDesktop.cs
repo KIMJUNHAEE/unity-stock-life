@@ -273,8 +273,8 @@ namespace StockGame.EditorTools
             var home = Node(t, "Page_Home", 0, 106, 1732, 766);
             Show(home, "site_is:home");
             Txt(home.transform, "Title", 0, 40, 1732, 50, "즐겨찾기", 28, TextC, TextAnchor.MiddleCenter, true);
-            Tile(home.transform, "Tile_News", 386, 130, "site:news", "news_name", "news_tagline");
-            Tile(home.transform, "Tile_Community", 926, 130, "site:community", "comm_name", "comm_tagline");
+            Tile(home.transform, "Tile_News", 386, 130, "site:news", "news_name", "news_tagline", "news_logo");
+            Tile(home.transform, "Tile_Community", 926, 130, "site:community", "comm_name", "comm_tagline", "comm_logo");
             Txt(home.transform, "Hint", 80, 450, 1572, 80, "뉴스는 확인된 사실이지만 가격에 먼저 반영됐을 수 있어요.", 21, Dim, TextAnchor.UpperCenter, false, "hint");
 
             // 뉴스
@@ -343,12 +343,13 @@ namespace StockGame.EditorTools
             return view;
         }
 
-        static void Tile(Transform parent, string name, float x, float y, string action, string nameBind, string tagBind)
+        static void Tile(Transform parent, string name, float x, float y, string action, string nameBind, string tagBind, string logoBind = null)
         {
             var go = Node(parent, name, x, y, 420, 260);
             var b = MakeButton(go, "", action, Kind.Normal, 20, null, null);
             Object.DestroyImmediate(go.transform.Find("Label").gameObject);
-            Pic(go.transform, "Logo", 150, 30, 120, 100, null, "로고");
+            var logo = Pic(go.transform, "Logo", 150, 30, 120, 100, logoBind, "로고");
+            logo.type = Image.Type.Simple; logo.preserveAspect = true;
             Txt(go.transform, "Name", 0, 145, 420, 40, "사이트", 28, TextC, TextAnchor.MiddleCenter, true, nameBind);
             Txt(go.transform, "Tagline", 20, 190, 380, 50, "설명", 18, Dim, TextAnchor.UpperCenter, false, tagBind);
         }

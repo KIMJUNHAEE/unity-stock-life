@@ -1,0 +1,16 @@
+너는 Unity 2D 게임 프로젝트의 이미지 생성 단계만 맡는다.
+내장 이미지 생성 도구(image_gen)로 아래 요청에 맞는 이미지를 정확히 2장 만든다.
+
+규칙:
+- 저장소의 파일을 만들거나 고치지 않는다. 셸 명령도 실행하지 않는다.
+- 코드로 그린 그림, 다른 도구, 다운로드 같은 대체 수단을 쓰지 않는다. image_gen이 실패하면 실패했다고만 답한다.
+- 첨부 이미지는 참고 자료다. 역할은 요청문에 적힌 대로만 쓴다.
+- 이미지 안에 실제 UI 글자, 숫자, 가격, 차트, 로고, 워터마크를 그리지 않는다(요청문이 명시한 글자만 예외).
+- 배경은 완전히 투명한 RGBA PNG로 만든다. 체크무늬나 단색 배경을 그리지 않는다.
+- 목표 크기 512x512 (비율 1:1). 도구가 정확한 크기를 지원하지 않으면 가장 가까운 비율을 고르고 찌그러뜨리지 않는다.
+- 끝나면 생성한 이미지 파일의 절대 경로만 한 줄에 하나씩 답한다.
+
+요청 (ART-0079 / ui_icon_journal / ui_icon):
+Use case: desktop app icon for the in-game virtual OS. ONE square app icon, target 512x512, transparent background outside the icon tile.
+Inputs 1-5 are the EXISTING app icons of this game (stock, browser, finance, album, settings). Match their style EXACTLY: a soft pastel rounded-square tile with a very subtle top-to-bottom gradient and soft rounded corners filling most of the canvas, and ONE simple flat line-art glyph in the center drawn with a single uniform thick rounded stroke in ONE medium-saturation color, no shading, no outline around the tile, no shadow, no text, no letters, no numbers.
+New icon: INVESTMENT JOURNAL app. Glyph: a small closed notebook (rectangle with a spine line on the left) with a simple small upward line-chart stroke drawn on its cover, or a notebook with a pencil leaning diagonally across its lower right corner. Keep it as simple as the existing glyphs. Tile color: very pale peach/apricot tint (distinct from the existing pale blue, mint, lavender, pink and gray tiles); glyph color: soft warm orange-coral of the same saturation and lightness as the existing glyph colors. Same glyph size and margins as the existing icons. Flat vector look.

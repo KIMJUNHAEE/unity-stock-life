@@ -1,0 +1,16 @@
+너는 Unity 2D 게임 프로젝트의 이미지 생성 단계만 맡는다.
+내장 이미지 생성 도구(image_gen)로 아래 요청에 맞는 이미지를 정확히 2장 만든다.
+
+규칙:
+- 저장소의 파일을 만들거나 고치지 않는다. 셸 명령도 실행하지 않는다.
+- 코드로 그린 그림, 다른 도구, 다운로드 같은 대체 수단을 쓰지 않는다. image_gen이 실패하면 실패했다고만 답한다.
+- 첨부 이미지는 참고 자료다. 역할은 요청문에 적힌 대로만 쓴다.
+- 이미지 안에 실제 UI 글자, 숫자, 가격, 차트, 로고, 워터마크를 그리지 않는다(요청문이 명시한 글자만 예외).
+- 배경은 완전히 투명한 RGBA PNG로 만든다. 체크무늬나 단색 배경을 그리지 않는다.
+- 목표 크기 512x512 (비율 1:1). 도구가 정확한 크기를 지원하지 않으면 가장 가까운 비율을 고르고 찌그러뜨리지 않는다.
+- 끝나면 생성한 이미지 파일의 절대 경로만 한 줄에 하나씩 답한다.
+
+요청 (ART-0081 / site_community_logo / ui_logo):
+Use case: website logo emblem shown on a bookmark tile inside the in-game virtual web browser of a cozy pastel stock-trading life-sim. ONE emblem only, centered, target 512x512, transparent background (no tile, no card, no frame behind it). Style: soft pastel flat vector, rounded friendly shapes, clean uniform rounded strokes, 2-3 colors plus white, no gradients except a very subtle one, no shadow, no 3D. Absolutely NO text, NO letters, NO numbers, NO Hangul, NO watermark, NO signature. Must be an ORIGINAL design that does not resemble any real news outlet, brokerage, community site or app logo. Keep generous empty margin (about 12%) around the emblem so it reads well at 120x100 pixels.
+Inputs 1-2 are existing app icons of this game: match their pastel palette and stroke weight.
+Site: '개미광장' (Ant Plaza), a lively retail-investor community board full of stock chatter, rumors, memes and daily life posts ('개미' is Korean slang for small retail investors). Emblem: a cute original chibi ant mascot (round head, two curly antennae, big friendly eyes, small smile) peeking from behind two overlapping rounded speech bubbles; one bubble contains a tiny zigzag up-arrow line, the other contains three dots. Colors: warm peach-coral main, mint green accent, dark warm brown for the ant's eye dots only. Playful, chatty, a little noisy but friendly.

@@ -36,6 +36,9 @@ namespace StockGame.EditorTools
             if (UIBuilder.AddDesktopGuide(t.Find("Screen_Desktop"))) log.Add("바탕화면: 오늘 할 일");
             if (UIBuilder.AddSettlementReview(t.Find("Screen_Settlement"))) log.Add("결산: 복기 버튼·복기 화면");
             if (UIBuilder.StyleJobCounter(t.Find("Screen_Job"))) log.Add("편의점: 카운터 판 정리");
+            if (UIBuilder.AddCutsceneScreen(t.Find("Screen_Cutscene"))) log.Add("컷신: 그림 속 화면 합성(차트·기사)");
+            if (UIBuilder.AddJournalApp(t.Find("Screen_Desktop"))) log.Add("컴퓨터: 투자일지 앱");
+            if (BindSiteLogos(t.Find("Screen_Desktop"))) log.Add("브라우저: 사이트 로고 연결");
 
             GameConfig.NotifyChanged();
             EditorSceneManager.MarkSceneDirty(ui.scene);
@@ -131,6 +134,12 @@ namespace StockGame.EditorTools
                 L("", "구매 창을 닫고, 마음에 든 가구 사진을 목표 메모 옆에 남겨 둔다."),
                 L("서하", "안 사는 게 아니라, 조금 뒤에 사는 거야.", "happy"));
             changed |= ApplySceneCgs(cfg, log);
+            changed |= EnsureNewsScreenOverlay(cfg, log);
+            changed |= EnsureJournalApp(cfg, log);
+            changed |= EnsureSceneTuning(cfg, log);
+            changed |= EnsureSiteLogos(cfg, log);
+            changed |= EnsureBrowseTutorial(cfg, log);
+            changed |= UpgradeLineImage(cfg, FirstGoalB, "cg_first_goal_b_sticker_v001", "cg_first_goal_b_sticker_v002", log);
             bool hasMeeting = false;
             foreach (var m in cs.meetings) if (m != null && m.id == MeetingId) hasMeeting = true;
             if (!hasMeeting)
@@ -165,7 +174,7 @@ namespace StockGame.EditorTools
             new KeyValuePair<string, string[]>("CS_first_repay", new[] { "cg_first_repay_g03_v001", "cg_first_repay_g03_small_joy_v001" }),
             new KeyValuePair<string, string[]>("CS_first_loan", new[] { "cg_first_loan_hesitate_v001", "cg_first_loan_focus_v001" }),
             new KeyValuePair<string, string[]>(FirstGoalA, new[] { "cg_first_goal_a_edge_v001", "cg_first_goal_a_lean_v001" }),
-            new KeyValuePair<string, string[]>(FirstGoalB, new[] { "cg_first_goal_b_memo_v001", "cg_first_goal_b_sticker_v001" }),
+            new KeyValuePair<string, string[]>(FirstGoalB, new[] { "cg_first_goal_b_memo_v001", "cg_first_goal_b_sticker_v002" }),
         };
 
         /// <summary>
@@ -210,6 +219,118 @@ namespace StockGame.EditorTools
                 }
                 if (sceneChanged) { log.Add("전용 CG 연결: " + sc.title); changed = true; }
             }
+            return changed;
+        }
+
+        /// <summary>G04 뉴스 손실 CG 의 빈 화면 위치(ART-0067·0068 에서 측정)에 차트·기사 합성을 켠다. 직접 바꾼 영역은 유지.</summary>
+        static bool EnsureNewsScreenOverlay(GameConfig cfg, List<string> log)
+        {
+            var sc = cfg.Scene("CS_news_was_true");
+            var g04 = AssetDatabase.LoadAssetAtPath<Sprite>(CgFolder + "cg_news_was_true_g04_v001.png");
+            if (sc == null || g04 == null || sc.image != g04 || sc.screenOverlay) return false;
+            sc.screenOverlay = true;
+            sc.screenRect = new Rect(0.598f, 0.395f, 0.332f, 0.36f);
+            log.Add("화면 합성: " + sc.title);
+            return true;
+        }
+
+        /// <summary>
+        /// 7일 점검(2026-12-03)에서 찾은 문제 보정.
+        /// · 첫날의 끝: 첫날 밤에만 열리는 필수 일상 장면인데 다른 신규 장면에 대표 재생을 빼앗기면 다시 볼 수 없다.
+        ///   기획서의 대표 장면 순서(서사 진행에 필요한 장면 → 큰 사건 → 일반 반응)에 맞춰 최우선으로 둔다.
+        /// · 다음 집에서는: 시작 현금 300만 원 변경 뒤 '순자금 300만 원' 임시 조건이 첫날부터 충족된다.
+        ///   시작 자금을 뺀 생활 진척액 300만 원으로 바꾼다 (값은 여전히 임시).
+        /// </summary>
+        static bool EnsureSceneTuning(GameConfig cfg, List<string> log)
+        {
+            bool changed = false;
+            var daily = cfg.Scene(DailySceneId);
+            if (daily != null && daily.priority < 100) { daily.priority = 100; log.Add("첫날의 끝: 대표 재생 최우선"); changed = true; }
+            var home = cfg.Scene("CS_next_home");
+            if (home != null)
+                foreach (var c in home.conditions.items)
+                    if (c.stat == "net_financial_assets_excluding_starting_debt")
+                    {
+                        c.stat = "life_progress";
+                        home.conditionText = "밤 종료 시 생활 진척액 3,000,000원 이상 (이사 목표 임시값)";
+                        log.Add("다음 집에서는: 조건을 생활 진척액으로");
+                        changed = true;
+                    }
+            return changed;
+        }
+
+        /// <summary>브라우저 즐겨찾기 타일의 사이트 로고 (ART-0080·0081).</summary>
+        static bool EnsureSiteLogos(GameConfig cfg, List<string> log)
+        {
+            bool changed = false;
+            var s = cfg.names.sites;
+            if (s.news.logo == null) { s.news.logo = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/UI/Sites/ui_site_news_logo_v001.png"); if (s.news.logo != null) { log.Add("로고: 뉴스 사이트"); changed = true; } }
+            if (s.community.logo == null) { s.community.logo = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/UI/Sites/ui_site_community_logo_v001.png"); if (s.community.logo != null) { log.Add("로고: 커뮤니티"); changed = true; } }
+            return changed;
+        }
+
+        /// <summary>이미 만든 씬의 즐겨찾기 타일 로고 자리에 스프라이트 연결을 붙인다.</summary>
+        static bool BindSiteLogos(Transform desktop)
+        {
+            if (desktop == null) return false;
+            bool changed = false;
+            foreach (var tr in desktop.GetComponentsInChildren<Transform>(true))
+            {
+                string key = tr.name == "Tile_News" ? "news_logo" : tr.name == "Tile_Community" ? "comm_logo" : null;
+                if (key == null) continue;
+                var logo = tr.Find("Logo");
+                if (logo == null) continue;
+                var b = logo.GetComponent<BindImage>();
+                if (b != null && b.spriteKey == key) continue;
+                if (b == null) b = logo.gameObject.AddComponent<BindImage>();
+                b.spriteKey = key;
+                var img = logo.GetComponent<UnityEngine.UI.Image>();
+                if (img != null) { img.type = UnityEngine.UI.Image.Type.Simple; img.preserveAspect = true; }
+                var ph = logo.Find("Placeholder");
+                b.placeholder = ph != null ? ph.gameObject : null;
+                changed = true;
+            }
+            return changed;
+        }
+
+        /// <summary>앱 목록에 투자일지(이름·아이콘)를 더한다. 아이콘 파일이 생기면 빈 아이콘 칸만 채운다.</summary>
+        static bool EnsureJournalApp(GameConfig cfg, List<string> log)
+        {
+            bool changed = false;
+            var app = cfg.App("journal");
+            if (app == null) { app = new AppCfg { key = "journal", name = "투자일지" }; cfg.theme.apps.Add(app); log.Add("앱: 투자일지"); changed = true; }
+            if (app.icon == null)
+            {
+                var icon = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/UI/Icons/ui_icon_journal_v001.png");
+                if (icon != null) { app.icon = icon; changed = true; }
+            }
+            return changed;
+        }
+
+        /// <summary>브라우저 첫 안내에 "읽는 동안에도 시장이 느리게 흐른다"를 더한다 (감속 열람 규칙).</summary>
+        static bool EnsureBrowseTutorial(GameConfig cfg, List<string> log)
+        {
+            foreach (var t in cfg.dialogue.tutorial)
+            {
+                if (t.key != "browser") continue;
+                foreach (var l in t.lines) if (l.text != null && l.text.Contains("느리게")) return false;
+                t.lines.Add(L("", "글을 읽는 동안에도 시장은 멈추지 않고 느리게 흘러가. 주문은 증권 앱으로 돌아가서 해.", "normal"));
+                log.Add("안내: 브라우저 감속 진행");
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>보관으로 돌린 그림이 줄에 남아 있으면 새 버전으로 바꾼다.</summary>
+        static bool UpgradeLineImage(GameConfig cfg, string sceneId, string oldFile, string newFile, List<string> log)
+        {
+            var sc = cfg.Scene(sceneId);
+            var oldS = AssetDatabase.LoadAssetAtPath<Sprite>(CgFolder + oldFile + ".png");
+            var newS = AssetDatabase.LoadAssetAtPath<Sprite>(CgFolder + newFile + ".png");
+            if (sc == null || oldS == null || newS == null) return false;
+            bool changed = false;
+            foreach (var l in sc.lines) if (l != null && l.image == oldS) { l.image = newS; changed = true; }
+            if (changed) log.Add("그림 교체: " + sc.title);
             return changed;
         }
 

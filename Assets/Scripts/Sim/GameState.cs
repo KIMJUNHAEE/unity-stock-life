@@ -123,6 +123,7 @@ namespace StockGame
         public long Amount;
         public long Fee;
         public long Realized;        // 매도 시 실현 순손익
+        public string Note;          // 투자일지의 매매 이유 한 줄 (선택)
     }
 
     public class Loan
@@ -163,6 +164,8 @@ namespace StockGame
         public long RumorEarlyProfit;
         public long FalseRumorLoss;
         public long NewsChaseLoss;
+        public string NewsChaseCompanyId;   // 뉴스 추격 손실이 확정된 종목 (컷신 화면 합성용)
+        public string NewsChaseEventId;     // 그 매수의 근거가 된 사건 (화면에 직접 표시하지 않음)
         public int ArticlesRead;
         public int PostsRead;
         public long FurnitureSpent;

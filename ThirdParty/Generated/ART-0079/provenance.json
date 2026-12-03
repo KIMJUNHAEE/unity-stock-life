@@ -1,0 +1,77 @@
+{
+  "asset_id": "ART-0079",
+  "key": "ui_icon_journal",
+  "status": "review_candidate",
+  "created_on": "2026-12-03",
+  "purpose": "ui_icon",
+  "target_size_px": [
+    512,
+    512
+  ],
+  "actual_generated_size_px": [
+    1254,
+    1254
+  ],
+  "transparent_background_requested": true,
+  "png_color_type": 6,
+  "alpha_channel_present": true,
+  "tool": "Codex built-in image_gen (codex exec, requested by Claude via tools/codex_art.py)",
+  "model": null,
+  "seed": null,
+  "reference_files_and_hashes": [
+    {
+      "file": "Assets/Art/UI/Icons/ui_icon_stock_v001.png",
+      "sha256": "523108170f6b1058967a60172ba1484a56db76dafe15b25c5ac66383b39240b7"
+    },
+    {
+      "file": "Assets/Art/UI/Icons/ui_icon_browser_v001.png",
+      "sha256": "e4b4169aa76083c10002914920625f23ca8d62df7349a1379e0cf28107dc744b"
+    },
+    {
+      "file": "Assets/Art/UI/Icons/ui_icon_finance_v001.png",
+      "sha256": "3dc6a5befbfb7103b8e75647801675f2564547005678ef6d543323d04dd019d2"
+    },
+    {
+      "file": "Assets/Art/UI/Icons/ui_icon_album_v001.png",
+      "sha256": "26b3bc442bd6674e78a74be133abac6ede3d5b4e8ed75a3684fea143780b647e"
+    },
+    {
+      "file": "Assets/Art/UI/Icons/ui_icon_settings_v001.png",
+      "sha256": "245c9e30403038860b23207c64bda90b781fcd1b4b4042dde16be17998ad0992"
+    }
+  ],
+  "prompt_file": "prompt.txt",
+  "prompt_sha256": "a2cc61acd25981efeec0b88a649487be24d4bf5acac86e06f6410fab7e4a0869",
+  "codex_request_file": "codex_request.txt",
+  "original_file": "generated_original.png",
+  "original_sha256": "fc8d2d4d61ceaf14d1a82d366300f1880a46cc0984356633e57db6d124676267",
+  "generator_saved_output": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23b96-72a0-7551-96ab-93c4ce66aa7d\\exec-fb4cdd86-7a65-4220-91ed-36cd8f4f2f6b.png",
+  "candidate_index": 1,
+  "candidates_generated": 2,
+  "project_file": "Assets/Art/UI/Icons/ui_icon_journal_v001.png",
+  "project_sha256": "79ca535ca4ef0158590ce434ccdef1ddfa238332cc4f23b571ab6b048cb451f6",
+  "transformations": [
+    "Cropped the generated tile to its opaque bounds, scaled with Lanczos to 450x450 and placed at (31,31) on a 512x512 transparent canvas to match the margins of ui_icon_stock_v001.png. Downscale only; no repainting."
+  ],
+  "terms_evidence": [
+    {
+      "file": "ThirdParty/Generated/ART-0001/terms/openai_terms_of_use_20261125.html",
+      "sha256": "82eac147f0161c0015cfec27f17e472bd6112be45b824341ab5bb900bf4badf6"
+    },
+    {
+      "file": "ThirdParty/Generated/ART-0001/terms/openai_service_terms_20261125.html",
+      "sha256": "934b8ca82062097727ac72c438f10c0ac5da2460ab753b00c14957d7d7c3defe"
+    }
+  ],
+  "terms_note": "Reuses the tool terms archived on 2026-11-25 for ART-0001; no new legal clearance claimed.",
+  "release_clearance": "not established; development candidate",
+  "review_notes": [
+    "Native output retained; no enlargement, retouch or color-profile conversion.",
+    "Appearance is a generated proposal, not automatic user approval.",
+    "Existing icons UI-MVP-001~005 are code-drawn; this one is generated to match their style."
+  ],
+  "project_size_px": [
+    512,
+    512
+  ]
+}

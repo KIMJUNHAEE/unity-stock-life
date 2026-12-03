@@ -137,6 +137,155 @@ namespace StockGame.EditorTools
             return changed;
         }
 
+        /// <summary>
+        /// 컷신: 그림 속 빈 화면(G04 등)에 겹치는 실제 복기 차트와 기사 제목. 일러스트의 자식이라 확대 연출을 따라간다.
+        /// 위치는 장면 설정의 화면 영역(비율 좌표)으로 매 프레임 맞춘다.
+        /// </summary>
+        public static bool AddCutsceneScreen(Transform cutscene)
+        {
+            var ill = FindDeep(cutscene, "Illustration");
+            if (ill == null || FindDeep(ill, "ScreenOverlay") != null) return false;
+            var ov = Full(ill, "ScreenOverlay");
+            var bg = ov.AddComponent<Image>();
+            bg.color = new Color(0.985f, 0.99f, 1f, 0.97f);
+            bg.raycastTarget = false;
+            var head = Full(ov.transform, "Headline");
+            var hr = (RectTransform)head.transform; hr.anchorMin = new Vector2(0, 0.80f); hr.offsetMin = new Vector2(10, 0); hr.offsetMax = new Vector2(-10, -4);
+            AddText(head, "[뉴스] 기사 제목", 15, TextC, TextAnchor.MiddleLeft, true, "screen_headline", null);
+            var cap = Full(ov.transform, "Caption");
+            var cr = (RectTransform)cap.transform; cr.anchorMin = new Vector2(0, 0.70f); cr.anchorMax = new Vector2(1, 0.80f); cr.offsetMin = new Vector2(10, 0); cr.offsetMax = new Vector2(-10, 0);
+            AddText(cap, "종목 · 1일차", 12, Dim, TextAnchor.MiddleLeft, false, "screen_caption", null);
+            var chartGo = Full(ov.transform, "Chart");
+            var chr = (RectTransform)chartGo.transform; chr.anchorMax = new Vector2(1, 0.70f); chr.offsetMin = new Vector2(6, 4); chr.offsetMax = new Vector2(-4, 0);
+            var chart = chartGo.AddComponent<CandleChart>();
+            chart.reviewMode = true;
+            chart.raycastTarget = false;
+            chart.axisWidth = 64;
+            chart.timeHeight = 20;
+            var lt = Txt(chartGo.transform, "LabelTemplate", 0, 0, 70, 18, "1,000", 11, Dim);
+            lt.gameObject.SetActive(false);
+            chart.labelTemplate = lt;
+            Show(ov, "screen_overlay", false, false);
+            var player = cutscene.GetComponent<CutscenePlayer>();
+            if (player != null) { Undo.RecordObject(player, "Screen overlay"); player.screenOverlay = (RectTransform)ov.transform; }
+            Undo.RegisterCreatedObjectUndo(ov, "Cutscene screen overlay");
+            return true;
+        }
+
+        /// <summary>
+        /// 가상 OS: 투자일지 앱 (지난 날짜 복기·매매 이유 메모). 바탕화면 아이콘과 App_journal 창을 빠진 경우에만 더한다.
+        /// </summary>
+        public static bool AddJournalApp(Transform desktop)
+        {
+            if (desktop == null) return false;
+            var view = desktop.GetComponent<DesktopScreen>();
+            var icons = FindDeep(desktop, "Icons");
+            var content = FindDeep(desktop, "Window/Content");
+            bool changed = false;
+            if (icons != null && FindDeep(icons, "Icon_journal") == null)
+            {
+                int n = icons.childCount;
+                var irt = (RectTransform)icons;
+                irt.sizeDelta = new Vector2(irt.sizeDelta.x, Mathf.Max(irt.sizeDelta.y, (n + 1) * 118));
+                var ic = Node(icons, "Icon_journal", 0, n * 118, 104, 108);
+                var img = ic.AddComponent<Image>();
+                img.color = new Color(1, 1, 1, 0.45f);
+                img.sprite = rounded; img.type = Image.Type.Sliced; img.pixelsPerUnitMultiplier = 2f;
+                var b = ic.AddComponent<Button>();
+                b.targetGraphic = img;
+                var cb = ColorBlock.defaultColorBlock; cb.normalColor = new Color(1, 1, 1, 0); cb.highlightedColor = Color.white; cb.selectedColor = new Color(1, 1, 1, 0); b.colors = cb;
+                ic.AddComponent<BindButton>().action = "open:journal";
+                Pic(ic.transform, "Image", 22, 8, 60, 60, "icon:journal", "일", null, Color.white);
+                Txt(ic.transform, "Name", 0, 70, 104, 30, "투자일지", 18, P("desktop_icon_text", P("text")), TextAnchor.MiddleCenter, true, "appname:journal");
+                Undo.RegisterCreatedObjectUndo(ic, "Journal icon");
+                changed = true;
+            }
+            if (content != null && FindDeep(content, "App_journal") == null)
+            {
+                var root = Node(content, "App_journal", 0, 0, 1732, 872);
+                var app = root.AddComponent<JournalApp>();
+
+                var left = Box(root.transform, "Days", 0, 0, 300, 872, P("panel", Color.white)).transform;
+                Txt(left, "Title", 20, 18, 260, 36, "날짜", 24, TextC, TextAnchor.MiddleLeft, true);
+                var day = ScrollList(left, "List", 16, 64, 268, 790, "jr_days", 64, 8);
+                MakeTab(day.gameObject, "1일차", "jr_day", "jr_day_selected", 19, "jr_day_label");
+
+                var t = Box(root.transform, "Main", 316, 0, 1416, 872, P("panel", Color.white)).transform;
+                Txt(t, "Title", 24, 14, 1100, 40, "1일차 복기", 28, TextC, TextAnchor.MiddleLeft, true, "jr_title");
+                Txt(t, "Hint", 24, 56, 1360, 26, "", 15, Dim, TextAnchor.MiddleLeft, false, "jr_hint");
+                var tab = RowList(t, "Tabs", 24, 90, 1000, 44, "jr_tabs", 220, 10);
+                MakeTab(tab.gameObject, "종목", "jr_tab", "jr_tab_selected", 18, "jr_tab_label");
+                Txt(t, "Legend", 904, 98, 488, 28, "N 뉴스 · C 커뮤니티 · 내 매수(빨강)·매도(파랑)", 14, Dim, TextAnchor.MiddleRight);
+
+                var chartBg = Box(t, "ChartBg", 24, 144, 860, 462, P("panel_alt", new Color(0.97f, 0.98f, 1f)), true, 1.6f);
+                chartBg.raycastTarget = false;
+                var chartGo = Node(t, "Chart", 34, 154, 840, 442);
+                var chart = chartGo.AddComponent<CandleChart>();
+                chart.reviewMode = true;
+                chart.raycastTarget = true;
+                var lt = Txt(chartGo.transform, "LabelTemplate", 0, 0, 90, 22, "1,000", 15, Dim);
+                lt.gameObject.SetActive(false);
+                chart.labelTemplate = lt;
+                chart.hoverText = Txt(chartGo.transform, "HoverInfo", 6, 2, 800, 22, "", 15, TextC);
+                chart.tooltipText = Txt(chartGo.transform, "Tooltip", 6, 30, 820, 26, "", 17, P("accent_dark", TextC), TextAnchor.MiddleLeft, true);
+
+                Txt(t, "EventsTitle", 904, 144, 488, 30, "시간순 기록 (매매 · 공개된 글)", 18, Dim, TextAnchor.MiddleLeft, true);
+                var ev = ScrollList(t, "Events", 904, 178, 488, 428, "jr_events", 50, 4);
+                Txt(ev, "Time", 0, 0, 60, 50, "21:14", 15, Dim, TextAnchor.MiddleLeft, false, "jr_time");
+                Txt(ev, "Text", 64, 0, 416, 50, "매수 10주", 15, TextC, TextAnchor.MiddleLeft, false, "jr_text", "jr_color");
+                Txt(t, "Empty", 904, 190, 488, 60, "", 16, Dim, TextAnchor.UpperLeft, false, "jr_empty");
+
+                Txt(t, "Summary", 24, 614, 1368, 54, "체결 0건", 18, TextC, TextAnchor.UpperLeft, false, "jr_summary");
+                Txt(t, "TradesTitle", 24, 672, 700, 28, "매매와 이유 메모 (선택)", 18, Dim, TextAnchor.MiddleLeft, true);
+                var tr = ScrollList(t, "Trades", 24, 704, 1368, 156, "jr_trades", 46, 4);
+                Txt(tr, "Trade", 0, 0, 560, 46, "21:14  매수 10주", 16, TextC, TextAnchor.MiddleLeft, false, "jr_trade_text");
+                Txt(tr, "Note", 570, 0, 640, 46, "메모 없음", 16, TextC, TextAnchor.MiddleLeft, false, "jr_trade_note");
+                Btn(tr, "Btn_Memo", 1226, 6, 120, 34, "메모", "jr_memo", Kind.Normal, 16);
+                var none = Txt(t, "NoTrades", 24, 712, 1368, 40, "이 날 이 종목의 체결은 없어요.", 16, Dim, TextAnchor.MiddleLeft);
+                Show(none.gameObject, "jr_has_trades", true);
+
+                var ov = Full(root.transform, "MemoEditor");
+                var dim = ov.AddComponent<Image>();
+                dim.color = new Color(0.12f, 0.14f, 0.22f, 0.3f);
+                dim.raycastTarget = true;
+                var p = Panel(ov.transform, "Panel", 466, 280, 800, 300).transform;
+                Txt(p, "Title", 40, 26, 720, 40, "매매 이유 한 줄", 26, TextC, TextAnchor.MiddleLeft, true);
+                Txt(p, "Target", 40, 74, 720, 30, "", 17, Dim, TextAnchor.MiddleLeft, false, "jr_memo_target");
+                var inGo = Node(p, "Input", 40, 118, 720, 58);
+                var ibg = AddImage(inGo, P("panel_alt", new Color(0.96f, 0.97f, 1f)), true, 1.6f);
+                ibg.raycastTarget = true;
+                var input = inGo.AddComponent<InputField>();
+                var txGo = New("Text", inGo.transform); Stretch(txGo, 16, 6, 16, 6);
+                var tx = AddText(txGo, "", 20, TextC, TextAnchor.MiddleLeft, false, null, null);
+                tx.supportRichText = false;
+                tx.horizontalOverflow = HorizontalWrapMode.Overflow;
+                var phGo = New("Placeholder", inGo.transform); Stretch(phGo, 16, 6, 16, 6);
+                var ph = AddText(phGo, "예: 기사 시각보다 차트가 먼저 올라서 절반만 샀다", 18, Dim, TextAnchor.MiddleLeft, false, null, null);
+                ph.fontStyle = FontStyle.Italic;
+                input.textComponent = tx;
+                input.placeholder = ph;
+                input.targetGraphic = ibg;
+                input.characterLimit = 60;
+                input.lineType = InputField.LineType.SingleLine;
+                app.memoInput = input;
+                Btn(p, "Btn_Cancel", 270, 212, 240, 54, "취소", "jr_memo_cancel", Kind.Normal, 20);
+                Btn(p, "Btn_Save", 520, 212, 240, 54, "저장", "jr_memo_save", Kind.Primary, 20);
+                Show(ov, "jr_memo_open", false, false);
+
+                root.SetActive(false);
+                if (view != null) { Undo.RecordObject(view, "Journal app"); view.appJournal = root; }
+                Undo.RegisterCreatedObjectUndo(root, "Journal app");
+                changed = true;
+            }
+            else if (content != null && view != null && view.appJournal == null)
+            {
+                Undo.RecordObject(view, "Journal app");
+                view.appJournal = FindDeep(content, "App_journal").gameObject;
+                changed = true;
+            }
+            return changed;
+        }
+
         /// <summary>편의점 카운터: 단색 상자 대신 배경이 비치는 둥근 카운터 판.</summary>
         public static bool StyleJobCounter(Transform job)
         {

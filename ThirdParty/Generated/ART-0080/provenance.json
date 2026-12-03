@@ -1,0 +1,64 @@
+{
+  "asset_id": "ART-0080",
+  "key": "site_news_logo",
+  "status": "review_candidate",
+  "created_on": "2026-12-03",
+  "purpose": "ui_logo",
+  "target_size_px": [
+    512,
+    512
+  ],
+  "actual_generated_size_px": [
+    1254,
+    1254
+  ],
+  "transparent_background_requested": true,
+  "png_color_type": 6,
+  "alpha_channel_present": true,
+  "tool": "Codex built-in image_gen (codex exec, requested by Claude via tools/codex_art.py)",
+  "model": null,
+  "seed": null,
+  "reference_files_and_hashes": [
+    {
+      "file": "Assets/Art/UI/Icons/ui_icon_browser_v001.png",
+      "sha256": "e4b4169aa76083c10002914920625f23ca8d62df7349a1379e0cf28107dc744b"
+    },
+    {
+      "file": "Assets/Art/UI/Icons/ui_icon_journal_v001.png",
+      "sha256": "79ca535ca4ef0158590ce434ccdef1ddfa238332cc4f23b571ab6b048cb451f6"
+    }
+  ],
+  "prompt_file": "prompt.txt",
+  "prompt_sha256": "941205eb0538d8b073a51851484e5f68719e6182cae565a21802c6ca19f3f9b7",
+  "codex_request_file": "codex_request.txt",
+  "original_file": "generated_original.png",
+  "original_sha256": "9261b00c0261ea6d3d5b48f5e6d37bd73a9dc76062e8569adc0c7e8c3c20408f",
+  "generator_saved_output": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23ba3-2903-7353-a559-19844ec31870\\exec-f80d977e-74db-4729-abd2-71b4b22c31b5.png",
+  "candidate_index": 1,
+  "candidates_generated": 2,
+  "project_file": "Assets/Art/UI/Sites/ui_site_news_logo_v001.png",
+  "project_sha256": "9261b00c0261ea6d3d5b48f5e6d37bd73a9dc76062e8569adc0c7e8c3c20408f",
+  "transformations": [
+    "alpha bbox crop [0, 17, 1234, 1214]",
+    "Lanczos resize to fit 440px",
+    "centered on transparent 512x512 canvas"
+  ],
+  "terms_evidence": [
+    {
+      "file": "ThirdParty/Generated/ART-0001/terms/openai_terms_of_use_20261125.html",
+      "sha256": "82eac147f0161c0015cfec27f17e472bd6112be45b824341ab5bb900bf4badf6"
+    },
+    {
+      "file": "ThirdParty/Generated/ART-0001/terms/openai_service_terms_20261125.html",
+      "sha256": "934b8ca82062097727ac72c438f10c0ac5da2460ab753b00c14957d7d7c3defe"
+    }
+  ],
+  "terms_note": "Reuses the tool terms archived on 2026-11-25 for ART-0001; no new legal clearance claimed.",
+  "release_clearance": "not established; development candidate",
+  "review_notes": [
+    "Native output retained; no enlargement, retouch or color-profile conversion.",
+    "Appearance is a generated proposal, not automatic user approval.",
+    "MVP placeholder 'site_news_logo' (art/ui/site_news_logo.png) replacement."
+  ],
+  "game_file_sha256": "65d28d6901a5f1b58555c2b7e9f3c61513c757d1321159edca00531ca23be29f"
+}

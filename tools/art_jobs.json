@@ -874,6 +874,124 @@
     ],
     "adopted_on": "2026-12-03",
     "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23b0e-527d-7071-8c8d-0d95de787fa2\\exec-0546be76-9662-44de-83d5-8a94cc1563ed.png",
-    "ledger_status": "검토 후보·SL_first_goal_b 연결"
+    "ledger_status": "보관 (구도가 달라져 ART-0078로 교체)"
+  },
+  {
+    "id": "ART-0078",
+    "key": "cg_first_goal_b_sticker_v002",
+    "kind": "cg",
+    "target": [
+      3840,
+      2160
+    ],
+    "alpha": false,
+    "path": "Assets/Art/Cutscenes/cg_first_goal_b_sticker_v002.png",
+    "references": [
+      "Assets/Art/Cutscenes/cg_first_goal_b_memo_v001.png",
+      "docs/concepts/chr_yoon_seoha_sheet_v001.png"
+    ],
+    "prompt": "Use case: expression variant of an existing game event CG (scene SL_first_goal_b). EDIT Input 1 IN PLACE. This is a minimal local edit, not a new picture: the camera, zoom, crop and framing must be pixel-for-pixel the same as Input 1. Her head, shoulders, the chair, the desk, the closed laptop, the lamp, the window and curtains must stay at exactly the same positions and sizes. Same 16:9 canvas, opaque. Input 2: Yoon Seoha character sheet = face identity only. No readable text.\nChange ONLY two local things: (1) her face: soft eyes and a small closed-mouth smile (EX03 small joy); (2) on the open notebook page, next to the clipped chair photo, a small round pastel heart sticker is now stuck on the page and her right index fingertip is pressing it, pen still held loosely in the same hand. Everything else unchanged.",
+    "status": "adopted",
+    "scene": "SL_first_goal_b",
+    "pose": "P06",
+    "expression": "EX03",
+    "mvp_expression": "happy",
+    "review_notes": [
+      "Retry of ART-0077 whose edit drifted to a closer camera; stricter in-place edit."
+    ],
+    "actual_size": [
+      1671,
+      941
+    ],
+    "adopted_on": "2026-12-03",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23b4c-afa0-7671-8a5c-04f4228d6aab\\exec-e62acfc4-c599-4c3a-9b39-597117581260.png",
+    "ledger_status": "검토 후보·SL_first_goal_b 2줄 연결"
+  },
+  {
+    "id": "ART-0079",
+    "key": "ui_icon_journal",
+    "kind": "ui_icon",
+    "target": [
+      512,
+      512
+    ],
+    "alpha": true,
+    "path": "Assets/Art/UI/Icons/ui_icon_journal_v001.png",
+    "references": [
+      "Assets/Art/UI/Icons/ui_icon_stock_v001.png",
+      "Assets/Art/UI/Icons/ui_icon_browser_v001.png",
+      "Assets/Art/UI/Icons/ui_icon_finance_v001.png",
+      "Assets/Art/UI/Icons/ui_icon_album_v001.png",
+      "Assets/Art/UI/Icons/ui_icon_settings_v001.png"
+    ],
+    "prompt": "Use case: desktop app icon for the in-game virtual OS. ONE square app icon, target 512x512, transparent background outside the icon tile.\nInputs 1-5 are the EXISTING app icons of this game (stock, browser, finance, album, settings). Match their style EXACTLY: a soft pastel rounded-square tile with a very subtle top-to-bottom gradient and soft rounded corners filling most of the canvas, and ONE simple flat line-art glyph in the center drawn with a single uniform thick rounded stroke in ONE medium-saturation color, no shading, no outline around the tile, no shadow, no text, no letters, no numbers.\nNew icon: INVESTMENT JOURNAL app. Glyph: a small closed notebook (rectangle with a spine line on the left) with a simple small upward line-chart stroke drawn on its cover, or a notebook with a pencil leaning diagonally across its lower right corner. Keep it as simple as the existing glyphs. Tile color: very pale peach/apricot tint (distinct from the existing pale blue, mint, lavender, pink and gray tiles); glyph color: soft warm orange-coral of the same saturation and lightness as the existing glyph colors. Same glyph size and margins as the existing icons. Flat vector look.",
+    "status": "adopted",
+    "scene": "desktop_app_journal",
+    "review_notes": [
+      "Existing icons UI-MVP-001~005 are code-drawn; this one is generated to match their style."
+    ],
+    "actual_size": [
+      1254,
+      1254
+    ],
+    "adopted_on": "2026-12-03",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23b96-72a0-7551-96ab-93c4ce66aa7d\\exec-fb4cdd86-7a65-4220-91ed-36cd8f4f2f6b.png",
+    "ledger_status": "검토 후보·투자일지 앱 아이콘 (512 파생본 사용)"
+  },
+  {
+    "id": "ART-0080",
+    "key": "site_news_logo",
+    "kind": "ui_logo",
+    "target": [
+      512,
+      512
+    ],
+    "alpha": true,
+    "path": "Assets/Art/UI/Sites/ui_site_news_logo_v001.png",
+    "references": [
+      "Assets/Art/UI/Icons/ui_icon_browser_v001.png",
+      "Assets/Art/UI/Icons/ui_icon_journal_v001.png"
+    ],
+    "prompt": "Use case: website logo emblem shown on a bookmark tile inside the in-game virtual web browser of a cozy pastel stock-trading life-sim. ONE emblem only, centered, target 512x512, transparent background (no tile, no card, no frame behind it). Style: soft pastel flat vector, rounded friendly shapes, clean uniform rounded strokes, 2-3 colors plus white, no gradients except a very subtle one, no shadow, no 3D. Absolutely NO text, NO letters, NO numbers, NO Hangul, NO watermark, NO signature. Must be an ORIGINAL design that does not resemble any real news outlet, brokerage, community site or app logo. Keep generous empty margin (about 12%) around the emblem so it reads well at 120x100 pixels.\nInputs 1-2 are existing app icons of this game: match their pastel palette and stroke weight.\nSite: '파스텔경제' (Pastel Economy), a calm, trustworthy economic news site that posts confirmed company announcements, earnings and contracts. Emblem: a neatly folded newspaper seen at a slight angle, with three short horizontal text lines (abstract bars, not letters) and a small rising bar chart of three bars on its front page, a tiny four-point sparkle at the upper right. Colors: soft sky blue main, pale navy accents, white paper. Calm, reliable, tidy.",
+    "status": "adopted",
+    "scene": "browser_home_tile",
+    "review_notes": [
+      "MVP placeholder 'site_news_logo' (art/ui/site_news_logo.png) replacement."
+    ],
+    "actual_size": [
+      1254,
+      1254
+    ],
+    "adopted_on": "2026-12-03",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23ba3-2903-7353-a559-19844ec31870\\exec-f80d977e-74db-4729-abd2-71b4b22c31b5.png",
+    "ledger_status": "검토 후보·브라우저 즐겨찾기 사이트 로고 (512 파생본 사용)"
+  },
+  {
+    "id": "ART-0081",
+    "key": "site_community_logo",
+    "kind": "ui_logo",
+    "target": [
+      512,
+      512
+    ],
+    "alpha": true,
+    "path": "Assets/Art/UI/Sites/ui_site_community_logo_v001.png",
+    "references": [
+      "Assets/Art/UI/Icons/ui_icon_browser_v001.png",
+      "Assets/Art/UI/Icons/ui_icon_journal_v001.png"
+    ],
+    "prompt": "Use case: website logo emblem shown on a bookmark tile inside the in-game virtual web browser of a cozy pastel stock-trading life-sim. ONE emblem only, centered, target 512x512, transparent background (no tile, no card, no frame behind it). Style: soft pastel flat vector, rounded friendly shapes, clean uniform rounded strokes, 2-3 colors plus white, no gradients except a very subtle one, no shadow, no 3D. Absolutely NO text, NO letters, NO numbers, NO Hangul, NO watermark, NO signature. Must be an ORIGINAL design that does not resemble any real news outlet, brokerage, community site or app logo. Keep generous empty margin (about 12%) around the emblem so it reads well at 120x100 pixels.\nInputs 1-2 are existing app icons of this game: match their pastel palette and stroke weight.\nSite: '개미광장' (Ant Plaza), a lively retail-investor community board full of stock chatter, rumors, memes and daily life posts ('개미' is Korean slang for small retail investors). Emblem: a cute original chibi ant mascot (round head, two curly antennae, big friendly eyes, small smile) peeking from behind two overlapping rounded speech bubbles; one bubble contains a tiny zigzag up-arrow line, the other contains three dots. Colors: warm peach-coral main, mint green accent, dark warm brown for the ant's eye dots only. Playful, chatty, a little noisy but friendly.",
+    "status": "adopted",
+    "scene": "browser_home_tile",
+    "review_notes": [
+      "MVP placeholder 'site_community_logo' (art/ui/site_community_logo.png) replacement."
+    ],
+    "actual_size": [
+      1254,
+      1254
+    ],
+    "adopted_on": "2026-12-03",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23ba3-28e5-7332-82e3-d07eb8bf8556\\exec-e5a59170-9df9-45c2-9e13-cd43fec463d4.png",
+    "ledger_status": "검토 후보·브라우저 즐겨찾기 사이트 로고 (512 파생본 사용)"
   }
 ]

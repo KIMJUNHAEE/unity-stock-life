@@ -1,0 +1,64 @@
+{
+  "asset_id": "ART-0081",
+  "key": "site_community_logo",
+  "status": "review_candidate",
+  "created_on": "2026-12-03",
+  "purpose": "ui_logo",
+  "target_size_px": [
+    512,
+    512
+  ],
+  "actual_generated_size_px": [
+    1254,
+    1254
+  ],
+  "transparent_background_requested": true,
+  "png_color_type": 6,
+  "alpha_channel_present": true,
+  "tool": "Codex built-in image_gen (codex exec, requested by Claude via tools/codex_art.py)",
+  "model": null,
+  "seed": null,
+  "reference_files_and_hashes": [
+    {
+      "file": "Assets/Art/UI/Icons/ui_icon_browser_v001.png",
+      "sha256": "e4b4169aa76083c10002914920625f23ca8d62df7349a1379e0cf28107dc744b"
+    },
+    {
+      "file": "Assets/Art/UI/Icons/ui_icon_journal_v001.png",
+      "sha256": "79ca535ca4ef0158590ce434ccdef1ddfa238332cc4f23b571ab6b048cb451f6"
+    }
+  ],
+  "prompt_file": "prompt.txt",
+  "prompt_sha256": "25bfe47a4ab65e5fd760a53b6c36cf9951107231192d672af2e8b4a8990ab3c6",
+  "codex_request_file": "codex_request.txt",
+  "original_file": "generated_original.png",
+  "original_sha256": "6f73ccbe5d74b9c0895dbf9ce69fb6624fdcef2aaa3264f55bdcb42580d87842",
+  "generator_saved_output": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23ba3-28e5-7332-82e3-d07eb8bf8556\\exec-e5a59170-9df9-45c2-9e13-cd43fec463d4.png",
+  "candidate_index": 2,
+  "candidates_generated": 2,
+  "project_file": "Assets/Art/UI/Sites/ui_site_community_logo_v001.png",
+  "project_sha256": "6f73ccbe5d74b9c0895dbf9ce69fb6624fdcef2aaa3264f55bdcb42580d87842",
+  "transformations": [
+    "alpha bbox crop [0, 49, 1236, 1254]",
+    "Lanczos resize to fit 440px",
+    "centered on transparent 512x512 canvas"
+  ],
+  "terms_evidence": [
+    {
+      "file": "ThirdParty/Generated/ART-0001/terms/openai_terms_of_use_20261125.html",
+      "sha256": "82eac147f0161c0015cfec27f17e472bd6112be45b824341ab5bb900bf4badf6"
+    },
+    {
+      "file": "ThirdParty/Generated/ART-0001/terms/openai_service_terms_20261125.html",
+      "sha256": "934b8ca82062097727ac72c438f10c0ac5da2460ab753b00c14957d7d7c3defe"
+    }
+  ],
+  "terms_note": "Reuses the tool terms archived on 2026-11-25 for ART-0001; no new legal clearance claimed.",
+  "release_clearance": "not established; development candidate",
+  "review_notes": [
+    "Native output retained; no enlargement, retouch or color-profile conversion.",
+    "Appearance is a generated proposal, not automatic user approval.",
+    "MVP placeholder 'site_community_logo' (art/ui/site_community_logo.png) replacement."
+  ],
+  "game_file_sha256": "4663b953d8ad4240182718084d237d252ac4a63312240c26bb38e67f3aea6e01"
+}

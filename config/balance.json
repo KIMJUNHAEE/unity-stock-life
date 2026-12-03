@@ -4,10 +4,10 @@
     "fixed_seed": 0
   },
   "economy": {
-    "starting_cash": 300000
+    "starting_cash": 3000000
   },
   "debt": {
-    "starting_debt": 1000000000,
+    "starting_debt": 300000000,
     "repay_options": [
       10000,
       50000,
@@ -93,7 +93,8 @@
         1000000000000,
         1000
       ]
-    ]
+    ],
+    "browse_speed": 0.35
   },
   "events": {
     "per_day_min": 1,

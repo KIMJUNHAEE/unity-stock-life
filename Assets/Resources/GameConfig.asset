@@ -16,9 +16,9 @@ MonoBehaviour:
     run:
       fixedSeed: 0
     economy:
-      startingCash: 300000
+      startingCash: 3000000
     debt:
-      startingDebt: 1000000000
+      startingDebt: 300000000
       repayOptions: 102700000000000050c3000000000000a086010000000000
     trading:
       feeRate: 0.001
@@ -38,6 +38,7 @@ MonoBehaviour:
       - 1
       - 2
       - 4
+      browseSpeed: 0.35
       extensionTicks: 60
       extensionOfferBeforeTicks: 10
       initialPriceRange: {x: 1000, y: 8000}
@@ -432,6 +433,13 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 3f9a104ae67d45640b8d6cb042dffcd0, type: 3}
       useCharacterLayer: 1
+      screenOverlay: 0
+      screenRect:
+        serializedVersion: 2
+        x: 0.6
+        y: 0.4
+        width: 0.33
+        height: 0.35
       hint: 
       conditionText: 
       conditions:
@@ -458,6 +466,13 @@ MonoBehaviour:
       secret: 0
       image: {fileID: -962670196277887176, guid: d5f7340db60a3b5478f581d0ab8c305a, type: 3}
       useCharacterLayer: 0
+      screenOverlay: 0
+      screenRect:
+        serializedVersion: 2
+        x: 0.6
+        y: 0.4
+        width: 0.33
+        height: 0.35
       hint: "\uCC98\uC74C\uC73C\uB85C \uC6C3\uC73C\uBA70 \uB05D\uB09C \uBC24"
       conditionText: "\uAC70\uB798\uAC00 \uC788\uC5C8\uB358 \uBC24\uC5D0 \uC77C\uC77C
         \uC2E4\uD604 \uC21C\uC190\uC775\uC774 \uCC98\uC74C\uC73C\uB85C \uD50C\uB7EC\uC2A4"
@@ -496,6 +511,13 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 3f9a104ae67d45640b8d6cb042dffcd0, type: 3}
       useCharacterLayer: 1
+      screenOverlay: 0
+      screenRect:
+        serializedVersion: 2
+        x: 0.6
+        y: 0.4
+        width: 0.33
+        height: 0.35
       hint: "\uCE68\uCC29\uD55C \uCC99\uC774 \uC5B4\uB824\uC6B4 \uBC24"
       conditionText: "\uD558\uB8E8 \uC2E4\uD604 \uC21C\uC774\uC775 50,000\uC6D0 \uC774\uC0C1\uC774\uBA74\uC11C
         \uAC70\uB798 \uC2DC\uC791 \uC790\uAE08 \uB300\uBE44 10% \uC774\uC0C1"
@@ -533,6 +555,13 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 3f9a104ae67d45640b8d6cb042dffcd0, type: 3}
       useCharacterLayer: 1
+      screenOverlay: 0
+      screenRect:
+        serializedVersion: 2
+        x: 0.6
+        y: 0.4
+        width: 0.33
+        height: 0.35
       hint: "\uAC70\uB798\uD55C \uBC24\uC774 \uC5EC\uB7EC \uBC88 \uC774\uC5B4\uC9C0\uBA74"
       conditionText: "\uAC70\uB798\uAC00 \uC788\uC5C8\uB358 \uBC24\uC5D0 3\uBC88
         \uC5F0\uC18D \uC2E4\uD604 \uC21C\uC774\uC775"
@@ -563,6 +592,13 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 3f9a104ae67d45640b8d6cb042dffcd0, type: 3}
       useCharacterLayer: 1
+      screenOverlay: 0
+      screenRect:
+        serializedVersion: 2
+        x: 0.6
+        y: 0.4
+        width: 0.33
+        height: 0.35
       hint: "\uBB3B\uD600 \uC788\uB358 \uAE00\uC744 \uB2E4\uC2DC \uCC3E\uC544\uBCF4\uAC8C
         \uB418\uB294 \uBC24"
       conditionText: "\uAD00\uB828 \uC18C\uBB38\uC744 \uC77D\uACE0 \uACF5\uC2DD \uD655\uC778
@@ -600,6 +636,13 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 3f9a104ae67d45640b8d6cb042dffcd0, type: 3}
       useCharacterLayer: 1
+      screenOverlay: 0
+      screenRect:
+        serializedVersion: 2
+        x: 0.6
+        y: 0.4
+        width: 0.33
+        height: 0.35
       hint: "\uCD94\uCC9C \uC218\uB97C \uB2E4\uC2DC \uC138\uC5B4 \uBCF4\uB294 \uBC24"
       conditionText: "\uAD00\uB828 \uC18C\uBB38\uC744 \uC77D\uACE0 \uACF5\uC2DD \uBC1C\uD45C
         \uC804\uC5D0 \uB9E4\uC218, \uAC19\uC740 \uC0AC\uAC74\uC774 \uC545\uC7AC\uB85C
@@ -635,6 +678,13 @@ MonoBehaviour:
       secret: 0
       image: {fileID: -7097712052666167470, guid: 0e2e854687458c94ea17d675d14d71cf, type: 3}
       useCharacterLayer: 0
+      screenOverlay: 1
+      screenRect:
+        serializedVersion: 2
+        x: 0.598
+        y: 0.395
+        width: 0.332
+        height: 0.36
       hint: "\uC0AC\uC2E4\uACFC \uAC00\uACA9 \uC0AC\uC774\uC5D0\uC11C"
       conditionText: "\uD655\uC778\uB41C \uD638\uC7AC \uB274\uC2A4\uB97C \uC77D\uC740
         \uB4A4 \uC9C4\uC785\uD588\uC9C0\uB9CC \uADF8 \uC885\uBAA9\uC5D0\uC11C 5,000\uC6D0
@@ -670,6 +720,13 @@ MonoBehaviour:
       secret: 0
       image: {fileID: -8616969264084677223, guid: facab21e0e023e74f9d4e590204a1ee8, type: 3}
       useCharacterLayer: 0
+      screenOverlay: 0
+      screenRect:
+        serializedVersion: 2
+        x: 0.6
+        y: 0.4
+        width: 0.33
+        height: 0.35
       hint: "\uD3C9\uC18C\uBCF4\uB2E4 \uC8FC\uBB38 \uBC84\uD2BC\uC774 \uBB34\uAC70\uC6B4
         \uBC24"
       conditionText: "\uCC98\uC74C \uB300\uCD9C\uC744 \uBC1B\uC740 \uB0A0 \uD55C
@@ -705,6 +762,13 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 3f9a104ae67d45640b8d6cb042dffcd0, type: 3}
       useCharacterLayer: 1
+      screenOverlay: 0
+      screenRect:
+        serializedVersion: 2
+        x: 0.6
+        y: 0.4
+        width: 0.33
+        height: 0.35
       hint: "\uB0A8\uC544 \uC788\uB358 \uC22B\uC790\uAC00 0\uC774 \uB418\uB294 \uBC24"
       conditionText: "\uC774\uC804 \uB0A0\uC9DC\uBD80\uD130 \uB0A8\uC544 \uC788\uB358
         \uCD94\uAC00 \uB300\uCD9C\uACFC \uC774\uC790\uB97C \uC804\uC561 \uC0C1\uD658"
@@ -734,6 +798,13 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 5728388695101129027, guid: c97ee86f682302f4e82d52dcf3a762ed, type: 3}
       useCharacterLayer: 0
+      screenOverlay: 0
+      screenRect:
+        serializedVersion: 2
+        x: 0.6
+        y: 0.4
+        width: 0.33
+        height: 0.35
       hint: "\uC544\uC8FC \uC870\uAE08\uC774\uB77C\uB3C4"
       conditionText: "\uC2DC\uC791 \uBD80\uCC44\uB97C \uCC98\uC74C\uC73C\uB85C \uC0C1\uD658"
       conditions:
@@ -762,6 +833,13 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 3f9a104ae67d45640b8d6cb042dffcd0, type: 3}
       useCharacterLayer: 1
+      screenOverlay: 0
+      screenRect:
+        serializedVersion: 2
+        x: 0.6
+        y: 0.4
+        width: 0.33
+        height: 0.35
       hint: "\uC54C\uB78C\uC744 \uD55C \uBC88 \uB354 \uD655\uC778\uD558\uB294 \uBC24"
       conditionText: "\uAC70\uB798 \uC885\uB8CC \uC2DC \uD22C\uC790 \uAC00\uB2A5
         \uC790\uC0B0 50,000\uC6D0 \uC774\uD558\uC774\uACE0 \uCD94\uAC00 \uB300\uCD9C\uC774
@@ -799,6 +877,13 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 3f9a104ae67d45640b8d6cb042dffcd0, type: 3}
       useCharacterLayer: 1
+      screenOverlay: 0
+      screenRect:
+        serializedVersion: 2
+        x: 0.6
+        y: 0.4
+        width: 0.33
+        height: 0.35
       hint: "\uC9C0\uCF1C\uBCF4\uAE30\uB9CC \uD55C \uBC24"
       conditionText: "\uAC70\uB798 \uC138\uC158\uC744 120\uBD84 \uC774\uC0C1 \uC9C0\uCF1C\uBCF4\uACE0
         \uD55C \uBC88\uB3C4 \uB9E4\uB9E4\uD558\uC9C0 \uC54A\uC74C"
@@ -831,6 +916,13 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 3f9a104ae67d45640b8d6cb042dffcd0, type: 3}
       useCharacterLayer: 1
+      screenOverlay: 0
+      screenRect:
+        serializedVersion: 2
+        x: 0.6
+        y: 0.4
+        width: 0.33
+        height: 0.35
       hint: "\uB208\uAEBC\uD480\uC774 \uBB34\uAC70\uC6B4 \uBC24"
       conditionText: "\uCEE8\uB514\uC158 20 \uBBF8\uB9CC \uC0C1\uD0DC\uB85C \uAC70\uB798\uB97C
         \uB9C8\uCE68"
@@ -860,6 +952,13 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 3f9a104ae67d45640b8d6cb042dffcd0, type: 3}
       useCharacterLayer: 1
+      screenOverlay: 0
+      screenRect:
+        serializedVersion: 2
+        x: 0.6
+        y: 0.4
+        width: 0.33
+        height: 0.35
       hint: "\uC18D\uC0C1\uD55C \uB0A0\uC758 \uBC25"
       conditionText: "\uC190\uC2E4\uC774 \uB09C \uBC24\uC5D0 \uC2DD\uC0AC\uB85C \uCEE8\uB514\uC158\uC744
         \uD68C\uBCF5"
@@ -892,6 +991,13 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 3f9a104ae67d45640b8d6cb042dffcd0, type: 3}
       useCharacterLayer: 1
+      screenOverlay: 0
+      screenRect:
+        serializedVersion: 2
+        x: 0.6
+        y: 0.4
+        width: 0.33
+        height: 0.35
       hint: "\uC2A4\uC2A4\uB85C \uBA48\uCD98 \uBC24"
       conditionText: "\uD53C\uACE4\uD55C \uC0C1\uD0DC(\uCEE8\uB514\uC158 45 \uBBF8\uB9CC)\uC5D0\uC11C
         \uC7A5 \uB9C8\uAC10 \uC804\uC5D0 \uAC70\uB798\uB97C \uB9C8\uCE68"
@@ -924,14 +1030,20 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 3f9a104ae67d45640b8d6cb042dffcd0, type: 3}
       useCharacterLayer: 1
+      screenOverlay: 0
+      screenRect:
+        serializedVersion: 2
+        x: 0.6
+        y: 0.4
+        width: 0.33
+        height: 0.35
       hint: "\uC9D1 \uC0AC\uC9C4 \uB300\uC2E0 \uACC4\uD68D\uC744 \uC801\uB294 \uBC24"
-      conditionText: "\uBC24 \uC885\uB8CC \uC2DC \uC2DC\uC791 \uBD80\uCC44\uB97C
-        \uC81C\uC678\uD55C \uC21C\uC790\uAE08 3,000,000\uC6D0 \uC774\uC0C1 (\uC774\uC0AC
-        \uBAA9\uD45C \uC784\uC2DC\uAC12)"
+      conditionText: "\uBC24 \uC885\uB8CC \uC2DC \uC0DD\uD65C \uC9C4\uCC99\uC561
+        3,000,000\uC6D0 \uC774\uC0C1 (\uC774\uC0AC \uBAA9\uD45C \uC784\uC2DC\uAC12)"
       conditions:
         mode: 0
         items:
-        - stat: net_financial_assets_excluding_starting_debt
+        - stat: life_progress
           op: 0
           value: 3000000
       lines:
@@ -955,6 +1067,13 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 0}
       useCharacterLayer: 0
+      screenOverlay: 0
+      screenRect:
+        serializedVersion: 2
+        x: 0.6
+        y: 0.4
+        width: 0.33
+        height: 0.35
       hint: "\uC120\uBB3C \uAC70\uB798 \uB3C4\uC785 \uD6C4"
       conditionText: "\uCCAB \uC120\uBB3C \uAC15\uC81C \uCCAD\uC0B0 (\uC120\uBB3C
         \uC2DC\uC2A4\uD15C \uB3C4\uC785 \uC804\uC774\uB77C \uBE44\uD65C\uC131)"
@@ -973,13 +1092,20 @@ MonoBehaviour:
     - id: CS_daily_first_night
       title: "\uCCAB\uB0A0\uC758 \uB05D"
       category: "\uC77C\uC0C1"
-      priority: 40
+      priority: 100
       repeatable: 0
       enabled: 1
       countsForCollection: 1
       secret: 0
       image: {fileID: 21300000, guid: 3f9a104ae67d45640b8d6cb042dffcd0, type: 3}
       useCharacterLayer: 1
+      screenOverlay: 0
+      screenRect:
+        serializedVersion: 2
+        x: 0.6
+        y: 0.4
+        width: 0.33
+        height: 0.35
       hint: "\uCC98\uC74C\uC73C\uB85C \uD558\uB8E8\uB97C \uB9C8\uCE5C \uBC24"
       conditionText: "\uCCAB \uACB0\uC0B0\uC744 \uB9C8\uCE5C \uBC24 (\uD22C\uC790
         \uACB0\uACFC\uC640 \uC0C1\uAD00\uC5C6\uC74C)"
@@ -997,7 +1123,7 @@ MonoBehaviour:
         image: {fileID: 0}
       - speaker: 
         text: "\uCC45\uC0C1 \uC704\uC5D0\uB294 \uC624\uB298 \uBC1B\uC740 \uC601\uC218\uC99D\uACFC,
-          \uC544\uC9C1 \uADF8\uB300\uB85C\uC778 10\uC5B5\uC774\uB77C\uB294 \uC22B\uC790."
+          \uC544\uC9C1 \uADF8\uB300\uB85C\uC778 3\uC5B5\uC774\uB77C\uB294 \uC22B\uC790."
         expression: 
         image: {fileID: 0}
       - speaker: "\uC11C\uD558"
@@ -1025,6 +1151,13 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 624c78ca1bc51d243ad97a680c012020, type: 3}
       useCharacterLayer: 0
+      screenOverlay: 0
+      screenRect:
+        serializedVersion: 2
+        x: 0.6
+        y: 0.4
+        width: 0.33
+        height: 0.35
       hint: "\uADFC\uBB34 \uC5C6\uB294 \uC544\uCE68, \uD3B8\uC758\uC810 \uC55E\uC5D0\uC11C"
       conditionText: "3\uC77C\uCC28 \uC774\uD6C4 \uC544\uCE68\uC5D0 \uCD9C\uADFC
         \uB300\uC2E0 \uB9CC\uB0A8\uC744 \uACE0\uB974\uBA74"
@@ -1080,6 +1213,13 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 8032078125815313456, guid: 6b26ec3235079ce4b8ce3996868ddd7d, type: 3}
       useCharacterLayer: 0
+      screenOverlay: 0
+      screenRect:
+        serializedVersion: 2
+        x: 0.6
+        y: 0.4
+        width: 0.33
+        height: 0.35
       hint: "\uC791\uC740 \uC0DD\uD65C \uAC1C\uC120\uC744 \uACE0\uB978 \uBC24"
       conditionText: "\uC791\uC740 \uC0DD\uD65C \uAC1C\uC120\uC744 \uACE0\uB978 \uBC24
         (\uC0DD\uD65C \uC131\uC7A5 \uC120\uD0DD\uC9C0\uC5D0\uC11C \uC7AC\uC0DD)"
@@ -1108,6 +1248,13 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 5044987795156496866, guid: 1b8cbf30315fe294ab16e1bbe97f053e, type: 3}
       useCharacterLayer: 0
+      screenOverlay: 0
+      screenRect:
+        serializedVersion: 2
+        x: 0.6
+        y: 0.4
+        width: 0.33
+        height: 0.35
       hint: "\uB2E4\uC74C \uBAA9\uD45C\uB97C \uC704\uD55C \uC900\uBE44\uB97C \uACE0\uB978
         \uBC24"
       conditionText: "\uB2E4\uC74C \uBAA9\uD45C\uB97C \uC704\uD55C \uC900\uBE44\uB97C
@@ -1127,7 +1274,7 @@ MonoBehaviour:
         text: "\uC548 \uC0AC\uB294 \uAC8C \uC544\uB2C8\uB77C, \uC870\uAE08 \uB4A4\uC5D0
           \uC0AC\uB294 \uAC70\uC57C."
         expression: happy
-        image: {fileID: 6669537034217637729, guid: cf1bbeb81771c574c907ccf25d8be4c6, type: 3}
+        image: {fileID: -7425537308808661590, guid: 039951b82ae5e894886f3281e89eefa7, type: 3}
     meetings:
     - id: manager_first_visit
       enabled: 1
@@ -1463,6 +1610,13 @@ MonoBehaviour:
           \uC54C\uB824 \uC8FC\uC9C4 \uC54A\uC544."
         expression: normal
         image: {fileID: 0}
+      - speaker: 
+        text: "\uAE00\uC744 \uC77D\uB294 \uB3D9\uC548\uC5D0\uB3C4 \uC2DC\uC7A5\uC740
+          \uBA48\uCD94\uC9C0 \uC54A\uACE0 \uB290\uB9AC\uAC8C \uD758\uB7EC\uAC00.
+          \uC8FC\uBB38\uC740 \uC99D\uAD8C \uC571\uC73C\uB85C \uB3CC\uC544\uAC00\uC11C
+          \uD574."
+        expression: normal
+        image: {fileID: 0}
     intro:
       id: INTRO
       title: "\uB450\uADFC\uB450\uADFC \uD2B8\uB808\uC774\uB529"
@@ -1474,6 +1628,13 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 3f9a104ae67d45640b8d6cb042dffcd0, type: 3}
       useCharacterLayer: 1
+      screenOverlay: 0
+      screenRect:
+        serializedVersion: 2
+        x: 0.6
+        y: 0.4
+        width: 0.33
+        height: 0.35
       hint: 
       conditionText: 
       conditions:
@@ -1491,7 +1652,7 @@ MonoBehaviour:
         image: {fileID: 0}
       - speaker: 
         text: "\uCC45\uC0C1 \uC704 \uC0C1\uD658 \uC548\uB0B4\uC11C. \uB0A8\uC740
-          \uAE08\uC561 1,000,000,000\uC6D0."
+          \uAE08\uC561 300,000,000\uC6D0."
         expression: 
         image: {fileID: 0}
       - speaker: "\uC11C\uD558"
@@ -1835,6 +1996,9 @@ MonoBehaviour:
     - key: settings
       name: "\uC124\uC815"
       icon: {fileID: 21300000, guid: c70dec1614a036c40ba8ff49a42bd255, type: 3}
+    - key: journal
+      name: "\uD22C\uC790\uC77C\uC9C0"
+      icon: {fileID: 21300000, guid: f10cb0f4582c4974c97f98a32180227f, type: 3}
   names:
     sites:
       news:
@@ -1842,11 +2006,13 @@ MonoBehaviour:
         url: news.pastel-econ.example
         tagline: "\uAE30\uC5C5 \uBC1C\uD45C\xB7\uC2E4\uC801\xB7\uACC4\uC57D \uB4F1
           \uD655\uC778\uB41C \uC18C\uC2DD"
+        logo: {fileID: 21300000, guid: 6f0a85ed3a77f744db9a3cf03af04cde, type: 3}
       community:
         name: "\uAC1C\uBBF8\uAD11\uC7A5"
         url: ant-square.example
         tagline: "\uC885\uBAA9 \uC774\uC57C\uAE30, \uC18C\uBB38, \uC77C\uC0C1, \uC720\uBA38\uAC00
           \uC11E\uC778 \uCEE4\uBBA4\uB2C8\uD2F0"
+        logo: {fileID: 21300000, guid: 55e13933de09d2d45a8c1c060e60bd26, type: 3}
     newsOutlets:
     - "\uD30C\uC2A4\uD154\uACBD\uC81C"
     - "\uC624\uB298\uC758\uC2DC\uC7A5"

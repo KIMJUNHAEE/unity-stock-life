@@ -74,6 +74,8 @@ namespace StockGame.EditorTools
             AddDesktopGuide(desktop.transform);
             AddSettlementReview(settlement.transform);
             StyleJobCounter(job.transform);
+            AddCutsceneScreen(cutscene.transform);
+            AddJournalApp(desktop.transform);
             if (System.IO.File.Exists("Assets/Art/mvp_art_manifest.json")) MvpArtSetup.Apply();
             ShowOnly(ScreenId.Title);
             Undo.RegisterCreatedObjectUndo(canvasGo, "StockGame UI");

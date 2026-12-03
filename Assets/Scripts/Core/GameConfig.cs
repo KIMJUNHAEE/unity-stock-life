@@ -187,10 +187,10 @@ namespace StockGame
     }
 
     [Serializable] public class RunCfg { [Label("고정 시드", "0 = 매번 다른 시장")] public long fixedSeed; }
-    [Serializable] public class EconomyCfg { [Label("시작 현금", "새 게임부터")] public long startingCash = 300000; }
+    [Serializable] public class EconomyCfg { [Label("시작 현금", "새 게임부터")] public long startingCash = 3000000; }
     [Serializable] public class DebtCfg
     {
-        [Label("시작 부채 금액", "새 게임부터")] public long startingDebt = 1000000000;
+        [Label("시작 부채 금액", "새 게임부터")] public long startingDebt = 300000000;
         [Label("상환 버튼 금액")] public List<long> repayOptions = new List<long> { 10000, 50000, 100000 };
     }
     [Serializable] public class TradingCfg
@@ -216,6 +216,7 @@ namespace StockGame
         [Label("캔들 내부 단계 수", "새 게임부터")] public int substepsPerTick = 5;
         [Label("시장 1분 = 실제 몇 초", "작을수록 빠름"), Range(0.05f, 10f)] public float secondsPerTick = 1.2f;
         [Label("배속 버튼")] public List<float> speedOptions = new List<float> { 1, 2, 4 };
+        [Label("정보 탐색 중 시장 속도", "브라우저가 앞에 있을 때 기본 1배속 대비 배율 (배속 버튼과 곱하지 않음). 0 = 정지. 확정 규칙은 감속 진행, 배율은 시험값 (기획서: 25~50% 비교)"), Range(0f, 1f)] public float browseSpeed = 0.35f;
         [Label("선택형 연장 거래 (분)", "0 = 연장 없음. 새 게임부터")] public int extensionTicks = 60;
         [Label("연장 제안 시점 (기본 마감 몇 분 전)")] public int extensionOfferBeforeTicks = 10;
         [Label("시작가 범위")] public Vector2 initialPriceRange = new Vector2(1000, 8000);
@@ -438,6 +439,8 @@ namespace StockGame
         [Label("비밀 장면")] public bool secret;
         [Label("일러스트")] public Sprite image;
         [Label("공용 배경 위 서하 입상 사용")] public bool useCharacterLayer;
+        [Label("화면 합성", "그림 속 빈 화면에 그날 뉴스 추격 손실 종목의 차트와 기사 제목을 겹쳐 표시")] public bool screenOverlay;
+        [Label("화면 영역", "그림 기준 비율 좌표 (왼쪽 아래 0,0)")] public Rect screenRect = new Rect(0.6f, 0.4f, 0.33f, 0.35f);
         [Label("미해금 힌트")] public string hint;
         [Label("조건 설명 문구")] public string conditionText;
         [Label("해금 조건")] public ConditionSet conditions = new ConditionSet();
@@ -594,6 +597,7 @@ namespace StockGame
         public string name;
         public string url;
         public string tagline;
+        [Label("로고 (브라우저 즐겨찾기)")] public Sprite logo;
     }
 
     [Serializable] public class SitesCfg

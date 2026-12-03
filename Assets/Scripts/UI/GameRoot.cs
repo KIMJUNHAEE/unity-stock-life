@@ -151,22 +151,38 @@ namespace StockGame
             if (BlinkTimer > 0) BlinkTimer -= dt;
 
             var g = Game.I;
-            if (g.S != null && MarketShouldRun()) g.Advance(dt, desktop != null ? desktop.Speed : 1);
+            if (g.S != null && MarketShouldRun()) g.Advance(dt, MarketSpeed());
             if (g.S != null && Screen != ScreenId.Title) g.CheckGuideProgress();
 
             if (modalLayer != null && modalLayer.gameObject.activeSelf != (modals.Count > 0)) modalLayer.gameObject.SetActive(modals.Count > 0);
         }
 
         /// <summary>시장 시계가 흐르는 조건: 증권 앱이 앞에 있고, 모달·안내가 없고, 일시정지가 아닐 때.</summary>
+        /// <summary>
+        /// 시장이 흐르는가. 증권 앱이 앞이면 배속대로, 브라우저(뉴스·커뮤니티)가 앞이면 감속해서 계속 흐른다(사용자 확정 규칙).
+        /// 그 밖의 앱·바탕화면·메뉴·회복 창·모달·수동 정지에서는 멈춘다 (규칙 미정 부분은 기존 정지 유지).
+        /// </summary>
         public bool MarketShouldRun()
         {
-            var g = Game.I;
-            if (g == null || g.S == null || desktop == null) return false;
-            if (Screen != ScreenId.Desktop || modals.Count > 0) return false;
-            if (desktop.Overlay != null || !desktop.StockInFront) return false;
-            if (g.UserPaused) return false;
-            return g.MarketOpenNow();
+            return MarketSpeed() > 0;
         }
+
+        /// <summary>지금 시장 진행 배율. 0 이면 정지.</summary>
+        public float MarketSpeed()
+        {
+            var g = Game.I;
+            if (g == null || g.S == null || desktop == null) return 0;
+            if (Screen != ScreenId.Desktop || modals.Count > 0) return 0;
+            if (desktop.Overlay != null || g.UserPaused || !g.MarketOpenNow()) return 0;
+            if (desktop.StockInFront) return desktop.Speed;
+            if (desktop.BrowserInFront) return BrowseSpeed;
+            return 0;
+        }
+
+        /// <summary>정보 탐색 중 배율 (GameConfig ▸ 시장 ▸ 정보 탐색 중 시장 속도).</summary>
+        public static float BrowseSpeed { get { return Mathf.Clamp01(Cfg.F("balance", "market.browse_speed", 0.35f)); } }
+
+        public bool BrowsingSlowly { get { return desktop != null && desktop.BrowserInFront && MarketSpeed() > 0; } }
 
         // ───────────────────────── 화면 ─────────────────────────
 
@@ -184,12 +200,21 @@ namespace StockGame
             if (id == ScreenId.Home && home != null) home.OnEnter();
         }
 
+        static bool TypingInField()
+        {
+            var es = UnityEngine.EventSystems.EventSystem.current;
+            var go = es != null ? es.currentSelectedGameObject : null;
+            var input = go != null ? go.GetComponent<UnityEngine.UI.InputField>() : null;
+            return input != null && input.isFocused;
+        }
+
         static void Set(Component c, bool on) { if (c != null && c.gameObject.activeSelf != on) c.gameObject.SetActive(on); }
 
         void OnGUI()
         {
             var e = Event.current;
             if (e == null || e.type != EventType.KeyDown) return;
+            if (TypingInField()) return;   // 투자일지 메모 등 입력 중에는 단축키를 쓰지 않는다
             switch (e.keyCode)
             {
                 case KeyCode.F5: ReloadAll(); e.Use(); break;

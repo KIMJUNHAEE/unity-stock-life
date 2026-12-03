@@ -6,7 +6,7 @@ namespace StockGame
     /// <summary>
     /// 인터넷 브라우저 (가상 뉴스·커뮤니티). 내부 사건 결과는 화면에 나오지 않는다.
     /// 탭: 행동 site:home / site:news / site:community, 참거짓 site_is:&lt;사이트&gt;
-    /// 글자: tab_news, tab_community, url, clock, news_name, news_tagline, comm_name, comm_tagline, hint
+    /// 글자: tab_news, tab_community, url, clock, news_name, news_tagline, comm_name, comm_tagline, hint / 스프라이트: news_logo, comm_logo
     /// 참거짓: only_watch / 행동 toggle_watch
     /// 목록 news: n_title, n_meta, n_unread, n_selected / 행동 n_open
     /// 기사: news_has_sel, nd_title, nd_meta, nd_body, nd_company, nd_has_stock / 행동 nd_chart
@@ -72,7 +72,7 @@ namespace StockGame
                 case "tab_news": { int u = Unread("news"); return N.sites.news.name + (u > 0 ? "  •" + u : ""); }
                 case "tab_community": { int u = Unread("post"); return N.sites.community.name + (u > 0 ? "  •" + u : ""); }
                 case "url": return site == "home" ? "about:home" : (site == "news" ? N.sites.news.url : N.sites.community.url);
-                case "clock": return "게임 내 시각 " + S.Day + "일차 " + g.NowClock() + " · 시장 정지 중";
+                case "clock": return "게임 내 시각 " + S.Day + "일차 " + g.NowClock() + (GameRoot.I != null && GameRoot.I.BrowsingSlowly ? " · 시장 느리게 진행 중 (×" + GameRoot.BrowseSpeed.ToString("0.##") + ")" : " · 시장 정지 중");
                 case "news_name": return N.sites.news.name;
                 case "news_tagline": return N.sites.news.tagline;
                 case "comm_name": return N.sites.community.name;
@@ -107,6 +107,16 @@ namespace StockGame
                 case "pd_chart_label": { var f = Post(); return f != null && f.CompanyId != null ? Game.CompanyName(f.CompanyId) + " 차트" : ""; }
                 case "cm_meta": { var cm = c.Index < comments.Count ? comments[c.Index] : null; return cm != null ? cm.Nick + " · " + g.ClockOfTick(cm.Tick) + " · 추천 " + cm.Likes : ""; }
                 case "cm_text": { var cm = c.Index < comments.Count ? comments[c.Index] : null; return cm != null ? cm.Text : ""; }
+            }
+            return null;
+        }
+
+        public override Sprite SpriteOf(string key, Ctx c)
+        {
+            switch (key)
+            {
+                case "news_logo": return N.sites.news.logo;
+                case "comm_logo": return N.sites.community.logo;
             }
             return null;
         }

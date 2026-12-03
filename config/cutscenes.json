@@ -475,9 +475,9 @@
       "repeatable": false,
       "image": "cs_next_home",
       "hint": "집 사진 대신 계획을 적는 밤",
-      "condition_text": "밤 종료 시 시작 부채를 제외한 순자금 3,000,000원 이상 (이사 목표 임시값)",
+      "condition_text": "밤 종료 시 생활 진척액 3,000,000원 이상 (이사 목표 임시값)",
       "conditions": {
-        "stat": "net_financial_assets_excluding_starting_debt",
+        "stat": "life_progress",
         "op": ">=",
         "value": 3000000
       },
@@ -519,7 +519,7 @@
       "id": "CS_daily_first_night",
       "title": "첫날의 끝",
       "category": "일상",
-      "priority": 40,
+      "priority": 100,
       "repeatable": false,
       "use_character_layer": true,
       "hint": "처음으로 하루를 마친 밤",
@@ -541,7 +541,7 @@
         },
         {
           "speaker": "",
-          "text": "책상 위에는 오늘 받은 영수증과, 아직 그대로인 10억이라는 숫자."
+          "text": "책상 위에는 오늘 받은 영수증과, 아직 그대로인 3억이라는 숫자."
         },
         {
           "speaker": "서하",

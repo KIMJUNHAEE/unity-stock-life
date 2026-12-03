@@ -99,7 +99,12 @@ namespace StockGame
                 if (early.Tone == "positive" && realized > 0) S.Today.RumorEarlyProfit += realized;
                 if (early.Tone == "negative" && realized < 0) S.Today.FalseRumorLoss += -realized;
             }
-            if (EventById(h.NewsChaseEvent) != null && realized < 0) S.Today.NewsChaseLoss += -realized;
+            if (EventById(h.NewsChaseEvent) != null && realized < 0)
+            {
+                S.Today.NewsChaseLoss += -realized;
+                S.Today.NewsChaseCompanyId = id;
+                S.Today.NewsChaseEventId = h.NewsChaseEvent;
+            }
             if (h.Qty <= 0) S.Holdings.Remove(id);
 
             S.Trades.Add(new TradeRecord { Day = S.Day, Tick = S.CurrentTick, CompanyId = id, Side = "sell", Qty = qty, Price = price, Amount = amount, Fee = fee, Realized = realized });

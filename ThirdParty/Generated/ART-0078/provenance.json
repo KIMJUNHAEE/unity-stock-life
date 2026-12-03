@@ -1,0 +1,59 @@
+{
+  "asset_id": "ART-0078",
+  "key": "cg_first_goal_b_sticker_v002",
+  "status": "review_candidate",
+  "created_on": "2026-12-03",
+  "purpose": "cg",
+  "target_size_px": [
+    3840,
+    2160
+  ],
+  "actual_generated_size_px": [
+    1671,
+    941
+  ],
+  "transparent_background_requested": false,
+  "png_color_type": 2,
+  "alpha_channel_present": false,
+  "tool": "Codex built-in image_gen (codex exec, requested by Claude via tools/codex_art.py)",
+  "model": null,
+  "seed": null,
+  "reference_files_and_hashes": [
+    {
+      "file": "Assets/Art/Cutscenes/cg_first_goal_b_memo_v001.png",
+      "sha256": "9003c1ebc7342e68cc59e013f6a681b967f8c5bb53e8c653cbbb11c7b49029cb"
+    },
+    {
+      "file": "docs/concepts/chr_yoon_seoha_sheet_v001.png",
+      "sha256": "2ce6939d86bb70079f673f852f4241c2c72a39e39f7b6d6549e01e1e341610b4"
+    }
+  ],
+  "prompt_file": "prompt.txt",
+  "prompt_sha256": "9ac2cdf5d79ed59119f53ea98fc9829b760e8b518e463556606aecb6523a57b5",
+  "codex_request_file": "codex_request.txt",
+  "original_file": "generated_original.png",
+  "original_sha256": "2c8c66d381548337976f8bc174dafb1845ec56881371e92452876e00e9bdd68c",
+  "generator_saved_output": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23b4c-afa0-7671-8a5c-04f4228d6aab\\exec-e62acfc4-c599-4c3a-9b39-597117581260.png",
+  "candidate_index": 1,
+  "candidates_generated": 2,
+  "project_file": "Assets/Art/Cutscenes/cg_first_goal_b_sticker_v002.png",
+  "project_sha256": "2c8c66d381548337976f8bc174dafb1845ec56881371e92452876e00e9bdd68c",
+  "transformations": [],
+  "terms_evidence": [
+    {
+      "file": "ThirdParty/Generated/ART-0001/terms/openai_terms_of_use_20261125.html",
+      "sha256": "82eac147f0161c0015cfec27f17e472bd6112be45b824341ab5bb900bf4badf6"
+    },
+    {
+      "file": "ThirdParty/Generated/ART-0001/terms/openai_service_terms_20261125.html",
+      "sha256": "934b8ca82062097727ac72c438f10c0ac5da2460ab753b00c14957d7d7c3defe"
+    }
+  ],
+  "terms_note": "Reuses the tool terms archived on 2026-11-25 for ART-0001; no new legal clearance claimed.",
+  "release_clearance": "not established; development candidate",
+  "review_notes": [
+    "Native output retained; no enlargement, retouch or color-profile conversion.",
+    "Appearance is a generated proposal, not automatic user approval.",
+    "Retry of ART-0077 whose edit drifted to a closer camera; stricter in-place edit."
+  ]
+}

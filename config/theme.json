@@ -1,16 +1,41 @@
 {
   "_about": "GameConfig 최초 생성·명시적 다시 가져오기용 원본. 실행 설정은 Assets/Resources/GameConfig.asset, 화면 배치는 Main 씬에서 편집. 좌표는 1920x1080 기준 [x, y, 너비, 높이].",
-  "reference_resolution": [1920, 1080],
+  "reference_resolution": [
+    1920,
+    1080
+  ],
   "game_title": "두근두근 트레이딩",
   "game_subtitle": "",
   "toast_seconds": 3.5,
-
   "fonts": {
-    "light":   { "library_name": "GyeonggiTitle-Light",  "editor_path": "Assets/Art/Fonts/GyeonggiTitle/GyeonggiTitle-Light.ttf",  "os_fallback": ["Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR"] },
-    "regular": { "library_name": "GyeonggiTitle-Medium", "editor_path": "Assets/Art/Fonts/GyeonggiTitle/GyeonggiTitle-Medium.ttf", "os_fallback": ["Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR"] },
-    "bold":    { "library_name": "GyeonggiTitle-Bold",   "editor_path": "Assets/Art/Fonts/GyeonggiTitle/GyeonggiTitle-Bold.ttf",   "os_fallback": ["Malgun Gothic Bold", "Malgun Gothic", "Apple SD Gothic Neo"] }
+    "light": {
+      "library_name": "GyeonggiTitle-Light",
+      "editor_path": "Assets/Art/Fonts/GyeonggiTitle/GyeonggiTitle-Light.ttf",
+      "os_fallback": [
+        "Malgun Gothic",
+        "Apple SD Gothic Neo",
+        "Noto Sans CJK KR"
+      ]
+    },
+    "regular": {
+      "library_name": "GyeonggiTitle-Medium",
+      "editor_path": "Assets/Art/Fonts/GyeonggiTitle/GyeonggiTitle-Medium.ttf",
+      "os_fallback": [
+        "Malgun Gothic",
+        "Apple SD Gothic Neo",
+        "Noto Sans CJK KR"
+      ]
+    },
+    "bold": {
+      "library_name": "GyeonggiTitle-Bold",
+      "editor_path": "Assets/Art/Fonts/GyeonggiTitle/GyeonggiTitle-Bold.ttf",
+      "os_fallback": [
+        "Malgun Gothic Bold",
+        "Malgun Gothic",
+        "Apple SD Gothic Neo"
+      ]
+    }
   },
-
   "font_sizes": {
     "tiny": 16,
     "small": 19,
@@ -20,21 +45,37 @@
     "large": 34,
     "huge": 56
   },
-
   "chart": {
     "default_visible_candles": 60,
     "min_visible_candles": 20,
     "max_visible_candles": 300
   },
-
   "apps": {
-    "stock":    { "name": "증권",     "icon": "icon_stock" },
-    "browser":  { "name": "인터넷",   "icon": "icon_browser" },
-    "finance":  { "name": "금융",     "icon": "icon_finance" },
-    "album":    { "name": "밤의 기록", "icon": "icon_album" },
-    "settings": { "name": "설정",     "icon": "icon_settings" }
+    "stock": {
+      "name": "증권",
+      "icon": "icon_stock"
+    },
+    "browser": {
+      "name": "인터넷",
+      "icon": "icon_browser"
+    },
+    "finance": {
+      "name": "금융",
+      "icon": "icon_finance"
+    },
+    "album": {
+      "name": "밤의 기록",
+      "icon": "icon_album"
+    },
+    "settings": {
+      "name": "설정",
+      "icon": "icon_settings"
+    },
+    "journal": {
+      "name": "투자일지",
+      "icon": "icon_journal"
+    }
   },
-
   "default_theme": "pastel_day",
   "themes": {
     "pastel_day": {
@@ -106,7 +147,11 @@
     "sakura_night": {
       "name": "벚꽃 밤",
       "description": "분홍 노을과 연보라 창. 첫 번째 거래 성과 보상.",
-      "unlock": { "stat": "cumulative_realized_profit", "op": ">=", "value": 100000 },
+      "unlock": {
+        "stat": "cumulative_realized_profit",
+        "op": ">=",
+        "value": 100000
+      },
       "unlock_hint": "누적 실현 순수익 100,000원",
       "radius": 16,
       "wallpaper": "desktop_wallpaper_sakura",
@@ -128,27 +173,96 @@
       }
     }
   },
-
   "layout": {
     "desktop": {
-      "window": [136, 64, 1764, 952],
-      "portrait": [22, 880, 96, 96]
+      "window": [
+        136,
+        64,
+        1764,
+        952
+      ],
+      "portrait": [
+        22,
+        880,
+        96,
+        96
+      ]
     },
     "home": {
-      "info_panel": [1400, 40, 480, 1000]
+      "info_panel": [
+        1400,
+        40,
+        480,
+        1000
+      ]
     },
     "room": {
-      "area": [0, 0, 1380, 1080],
-      "window": [150, 110, 380, 290],
-      "door": [1170, 250, 170, 520],
-      "bed": [720, 640, 580, 230],
-      "desk": [100, 560, 440, 220],
-      "pc": [170, 420, 270, 150],
-      "light": [450, 400, 90, 170],
-      "deco": [40, 470, 110, 100],
-      "chair": [300, 700, 170, 200],
-      "seoha": [600, 250, 300, 600],
-      "computer_hotspot": [100, 400, 450, 380]
+      "area": [
+        0,
+        0,
+        1380,
+        1080
+      ],
+      "window": [
+        150,
+        110,
+        380,
+        290
+      ],
+      "door": [
+        1170,
+        250,
+        170,
+        520
+      ],
+      "bed": [
+        720,
+        640,
+        580,
+        230
+      ],
+      "desk": [
+        100,
+        560,
+        440,
+        220
+      ],
+      "pc": [
+        170,
+        420,
+        270,
+        150
+      ],
+      "light": [
+        450,
+        400,
+        90,
+        170
+      ],
+      "deco": [
+        40,
+        470,
+        110,
+        100
+      ],
+      "chair": [
+        300,
+        700,
+        170,
+        200
+      ],
+      "seoha": [
+        600,
+        250,
+        300,
+        600
+      ],
+      "computer_hotspot": [
+        100,
+        400,
+        450,
+        380
+      ]
     }
   }
 }

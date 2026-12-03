@@ -20,6 +20,7 @@ namespace StockGame
         public GameObject appFinance;
         public GameObject appAlbum;
         public GameObject appSettings;
+        public GameObject appJournal;
         public StockApp stock;
         [Tooltip("피곤할 때 가장자리 흐림")] public CanvasGroup vignette;
 
@@ -35,6 +36,7 @@ namespace StockGame
         readonly List<string> itemKeys = new List<string>();
 
         public bool StockInFront { get { return Active == "stock" && !Minimized && Running.Contains("stock"); } }
+        public bool BrowserInFront { get { return Active == "browser" && !Minimized && Running.Contains("browser"); } }
 
         static string AppName(string id)
         {
@@ -93,6 +95,7 @@ namespace StockGame
             SetApp(appFinance, "finance");
             SetApp(appAlbum, "album");
             SetApp(appSettings, "settings");
+            SetApp(appJournal, "journal");
             if (vignette != null) vignette.alpha = s.Phase == "evening" ? (float)J.D(g.Stage(), "vignette", 0) : 0;
 
             itemKeys.Clear();
@@ -168,10 +171,11 @@ namespace StockGame
                     if (s.Phase == "morning") return "장 시작 전";
                     if (s.Today.Settled || s.Phase == "night") return "오늘 거래 종료";
                     if (s.CurrentTick >= s.SessionEnd) return s.Today.Extended ? "연장 거래 마감" : "장 마감";
+                    if (GameRoot.I.BrowsingSlowly) return "정보 탐색 중 · 시장 ×" + GameRoot.BrowseSpeed.ToString("0.##") + " 진행";
                     if (s.InExtension && GameRoot.I.MarketShouldRun()) return "연장 거래 중";
                     if (GameRoot.I.MarketShouldRun()) return "거래 진행 중";
                     if (g.UserPaused) return "일시정지 (Space)";
-                    return "시장 정지 (증권 앱 밖)";
+                    return "시장 정지 (증권·인터넷 앱 밖)";
                 case "pause_label": return g.UserPaused ? "▶ 재개" : "❚❚ 정지";
                 case "window_title": return Active != null ? AppName(Active) : "";
                 case "bubble_text": return GameRoot.I.BubbleText ?? "";
