@@ -140,3 +140,16 @@ Source references remain development references; release clearance is not establ
 UI-MVP-001 through 005: original code-drawn OS icons, no third-party artwork.
 Source: Assets/Scripts/Editor/MvpArtSetup.cs; PNGs: Assets/Art/UI/Icons/.
 MVP_ART_V001_END
+
+
+CODEX_ART_BEGIN
+Development art candidates generated with Codex built-in image_gen, requested via tools/codex_art.py.
+ART-0050: docs/concepts/chr_moon_chaerin_sheet_v001.png
+ART-0051: Assets/Art/Cutscenes/cg_first_night_desk_focus_v001.png
+ART-0052: Assets/Art/Cutscenes/cg_first_night_desk_tired_v001.png
+ART-0053: Assets/Art/Cutscenes/cg_first_night_desk_relief_v001.png
+ART-0054: Assets/Art/Cutscenes/cg_first_night_desk_small_joy_v001.png
+Original output, exact prompt, references and hashes: ThirdParty/Generated/<AssetID>/provenance.json
+Release clearance is not established.
+
+CODEX_ART_END

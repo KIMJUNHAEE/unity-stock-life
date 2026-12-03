@@ -121,6 +121,7 @@ namespace StockGame.EditorTools
                 meetScene.useCharacterLayer = false;
                 changed = true;
             }
+            changed |= ApplyFirstNightCg(cfg, log);
             bool hasMeeting = false;
             foreach (var m in cs.meetings) if (m != null && m.id == MeetingId) hasMeeting = true;
             if (!hasMeeting)
@@ -133,6 +134,49 @@ namespace StockGame.EditorTools
                 log.Add("아침 만남: 점장님");
                 changed = true;
             }
+            return changed;
+        }
+
+        const string CgFolder = "Assets/Art/Cutscenes/";
+        const string NightBgPath = "Assets/Art/Backgrounds/bg_story_room_night_v001.png";
+
+        /// <summary>
+        /// 첫날 밤 장면에 전용 CG(책상 집중 + 표정 차분 3장, ART-0051~0054)를 연결한다.
+        /// 장면 그림이 비었거나 공용 밤 방 배경일 때만 바꾸고, 줄별 그림은 빈 칸만 채운다(사용자가 넣은 그림은 유지).
+        /// 줄의 표정으로 고르고, 표정이 없는 줄은 앞 줄의 그림을 이어 쓴다.
+        /// </summary>
+        public static bool ApplyFirstNightCg(GameConfig cfg, List<string> log)
+        {
+            var sc = cfg.Scene(DailySceneId);
+            if (sc == null) return false;
+            var focus = AssetDatabase.LoadAssetAtPath<Sprite>(CgFolder + "cg_first_night_desk_focus_v001.png");
+            if (focus == null) return false;
+            var byExpression = new Dictionary<string, Sprite>
+            {
+                { "tired", AssetDatabase.LoadAssetAtPath<Sprite>(CgFolder + "cg_first_night_desk_tired_v001.png") },
+                { "normal", AssetDatabase.LoadAssetAtPath<Sprite>(CgFolder + "cg_first_night_desk_relief_v001.png") },
+                { "focus", focus },
+                { "happy", AssetDatabase.LoadAssetAtPath<Sprite>(CgFolder + "cg_first_night_desk_small_joy_v001.png") },
+            };
+            bool changed = false;
+            var nightBg = AssetDatabase.LoadAssetAtPath<Sprite>(NightBgPath);
+            if (sc.image == null || sc.image == nightBg)
+            {
+                sc.image = focus;
+                sc.useCharacterLayer = false;
+                changed = true;
+            }
+            if (sc.image != focus) return changed;
+            Sprite carry = focus;
+            foreach (var line in sc.lines)
+            {
+                if (line == null) continue;
+                Sprite pick;
+                if (!string.IsNullOrEmpty(line.expression) && byExpression.TryGetValue(line.expression, out pick) && pick != null) carry = pick;
+                if (line.image == null) { line.image = carry; changed = true; }
+                else carry = line.image;
+            }
+            if (changed) log.Add("첫날 밤 장면: 전용 CG 연결");
             return changed;
         }
 
