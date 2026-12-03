@@ -156,6 +156,11 @@ ART-0058: Assets/Art/Cutscenes/cg_news_was_true_compare_v001.png
 ART-0059: Assets/Art/Cutscenes/cg_first_repay_record_v001.png
 ART-0060: Assets/Art/Cutscenes/cg_news_was_true_sad_v001.png
 ART-0061: Assets/Art/Cutscenes/cg_news_was_true_deflated_v001.png
+ART-0062: Assets/Art/Cutscenes/cg_first_loan_hesitate_v001.png
+ART-0064: Assets/Art/Cutscenes/cg_manager_first_visit_neutral_v001.png
+ART-0063: Assets/Art/Cutscenes/cg_first_loan_resolve_v001.png
+ART-0065: Assets/Art/Cutscenes/cg_manager_first_visit_smile_v001.png
+ART-0066: Assets/Art/Cutscenes/cg_manager_first_visit_concerned_v001.png
 Original output, exact prompt, references and hashes: ThirdParty/Generated/<AssetID>/provenance.json
 Release clearance is not established.
 

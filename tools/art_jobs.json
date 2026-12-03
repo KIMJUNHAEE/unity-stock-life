@@ -363,5 +363,156 @@
     ],
     "adopted_on": "2026-12-03",
     "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23ae9-820b-7891-b93a-4c92031167cc\\exec-97b8406d-7a4e-46d9-a5ad-8052b4bbda25.png"
+  },
+  {
+    "id": "ART-0062",
+    "key": "cg_first_loan_hesitate",
+    "kind": "cg",
+    "target": [
+      3840,
+      2160
+    ],
+    "alpha": false,
+    "path": "Assets/Art/Cutscenes/cg_first_loan_hesitate_v001.png",
+    "references": [
+      "docs/concepts/chr_yoon_seoha_sheet_v001.png",
+      "Assets/Art/Cutscenes/cg_first_night_desk_focus_v001.png"
+    ],
+    "prompt": "Use case: game event CG, base layer for scene CS_first_loan the weight of borrowed money. ONE landscape 16:9 full-screen illustration, target 3840x2160, opaque.\nInput 1: Yoon Seoha character sheet = identity, outfit, line style. Input 2: approved night desk CG = her event-CG rendering and the room, desk, laptop and lamp to keep.\nBright soft pastel Korean 2D anime life-sim game art matching the supplied Yoon Seoha references exactly: same thin crisp dark linework, layered cel shading, blue-black layered shoulder-length hair with blue highlights and irregular bangs, gold-amber eyes, faint blush, adult 6.5-7 head proportions, near-white pale sky-blue short-sleeve T-shirt and blue indoor shorts with light-blue piping and drawstring, barefoot. Do not change her face, hair, outfit or proportions. Original art; no brands, logos, watermark.\nCamera: seated eye level from her right-front, close medium shot from the chest up, tighter than Input 2, so her face, both hands and the mouse are large and clear. The laptop screen faces away; only a cool blank glow on her face. Pose P16 hesitation right before an order: she has leaned close to the screen and then stopped; her right hand rests on the mouse with the index finger lifted and frozen just above the button, not clicking; her left hand grips the hem of her own T-shirt sleeve near the shoulder. Expression EX08 hesitation: eyes moving between the screen and her hand, brows slightly asymmetric, lips lightly pressed, a faint tension in the jaw. Quiet, heavy moment; not panic.\nNight lighting: soft blue window shadows, warm lamp glow, cool screen light; face and hands well lit. No readable text, numbers or UI anywhere. FRAMING IS STRICT: her face in the upper half, both hands and the mouse between 40% and 66% of the frame height, nothing important below 72% (dialogue box). No other people.",
+    "status": "adopted",
+    "scene": "CS_first_loan",
+    "pose": "P16",
+    "expression": "EX08",
+    "mvp_expression": "",
+    "review_notes": [
+      "Base CG for CS_first_loan line 1; EX12 variant for line 2."
+    ],
+    "actual_size": [
+      1672,
+      941
+    ],
+    "adopted_on": "2026-12-03",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23af1-78c1-7382-b5e4-942b7195d00b\\exec-24517c78-81f2-4a67-b7e1-815e0d2bb8f5.png"
+  },
+  {
+    "id": "ART-0064",
+    "key": "cg_manager_first_visit_neutral",
+    "kind": "cg",
+    "target": [
+      3840,
+      2160
+    ],
+    "alpha": false,
+    "path": "Assets/Art/Cutscenes/cg_manager_first_visit_neutral_v001.png",
+    "references": [
+      "docs/concepts/chr_moon_chaerin_sheet_v001.png",
+      "Assets/Art/Backgrounds/bg_store_morning_v001.png",
+      "Assets/Art/Cutscenes/cg_first_night_desk_focus_v001.png"
+    ],
+    "prompt": "Use case: game event CG, base layer for meeting scene MT_manager_first_visit the manager's morning. ONE landscape 16:9 full-screen illustration, target 3840x2160, opaque.\nInput 1: Moon Chaerin character sheet = her exact identity, face, hair, outfit and colors (chin-length blue-black bob tucked behind one ear, slate-gray eyes, mole under the left eye, light gray shirt with rolled sleeves under a mint-and-white store vest, blank name tag, black slacks, white sneakers, thin silver watch). Input 2: the game convenience store interior = store style reference; show the OUTSIDE of this store. Input 3: Yoon Seoha event CG = rendering style reference only (Seoha herself does NOT appear).\nBright soft pastel Korean 2D anime life-sim game art with thin crisp dark linework and layered cel shading matching Input 3. Adult 29-year-old woman, 7-head proportions. Original art; no real store brand, logos, signage text or watermark.\nScene: a calm sunny weekday morning in front of a small neighborhood convenience store. The glass sliding door behind her is half open, pastel milky white, mint and pale sky-blue tones, soft morning light, a few potted plants by the entrance. Camera: first-person view of Seoha at the SAME eye level as Chaerin (no looking down or up), medium shot from the thighs up, Chaerin slightly right of center facing the viewer in 3/4 view. Pose C01: back straight, both hands resting relaxed in front of her at waist height, one loosely over the other, waiting and listening. Expression: neutral calm, quiet attentive eyes, mouth closed, the faint hint of care. Not stern, not smiling broadly.\nNo readable text anywhere (door, posters, name tag all blank). FRAMING: her face in the upper half, hands around 50-62% of frame height, nothing important below 72% (dialogue box). Leave some open space on the left. No other people.",
+    "status": "adopted",
+    "scene": "MT_manager_first_visit",
+    "pose": "C01",
+    "expression": "neutral",
+    "mvp_expression": "",
+    "review_notes": [
+      "Base CG for MT_manager_first_visit; smile and concerned variants follow. First-person view of Seoha."
+    ],
+    "actual_size": [
+      1672,
+      941
+    ],
+    "adopted_on": "2026-12-03",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23af1-7897-7c61-b289-da1a3dc90314\\exec-024c12ef-bb68-44dd-8eee-742c3737c9a9.png"
+  },
+  {
+    "id": "ART-0063",
+    "key": "cg_first_loan_resolve",
+    "kind": "cg",
+    "target": [
+      3840,
+      2160
+    ],
+    "alpha": false,
+    "path": "Assets/Art/Cutscenes/cg_first_loan_resolve_v001.png",
+    "references": [
+      "Assets/Art/Cutscenes/cg_first_loan_hesitate_v001.png",
+      "docs/concepts/chr_yoon_seoha_sheet_v001.png"
+    ],
+    "prompt": "Use case: expression variant of an existing game event CG (scene CS_first_loan). EDIT Input 1, the approved base CG. Keep EVERYTHING identical to Input 1: exact composition and camera, framing, background, props, lighting and colors, her hair, outfit, body size and position, line style and rendering. Same 16:9 canvas, opaque. Input 2: Yoon Seoha character sheet = face identity reference only. No readable text, numbers, UI, logos or signage. Keep the face above the bottom 28% of the frame.\nChange: Expression EX12 quiet resolve: eyes steady and focused on the screen, brows level (not overly raised or angry), mouth closed and firm. Body: she straightens her back, releases the grip on her sleeve and lays that hand flat on the desk edge, the right hand rests on the mouse calmly with the finger down but not clicking. She is reminding herself this is borrowed money; serious and composed.",
+    "status": "adopted",
+    "scene": "CS_first_loan",
+    "pose": "P16",
+    "expression": "EX12",
+    "mvp_expression": "focus",
+    "review_notes": [
+      "Expression variant generated as an edit of cg_first_loan_hesitate_v001.png."
+    ],
+    "actual_size": [
+      1672,
+      941
+    ],
+    "adopted_on": "2026-12-03",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23af5-65a2-73d1-9a2e-fca3d60d1b4f\\exec-233b45e2-a737-4f0f-a687-a627b1e87a23.png"
+  },
+  {
+    "id": "ART-0065",
+    "key": "cg_manager_first_visit_smile",
+    "kind": "cg",
+    "target": [
+      3840,
+      2160
+    ],
+    "alpha": false,
+    "path": "Assets/Art/Cutscenes/cg_manager_first_visit_smile_v001.png",
+    "references": [
+      "Assets/Art/Cutscenes/cg_manager_first_visit_neutral_v001.png",
+      "docs/concepts/chr_moon_chaerin_sheet_v001.png"
+    ],
+    "prompt": "Use case: expression variant of an existing game event CG (scene MT_manager_first_visit). EDIT Input 1, the approved base CG. Keep EVERYTHING identical to Input 1: exact composition and camera, framing, background, props, lighting and colors, her hair, outfit, body size and position, line style and rendering. Same 16:9 canvas, opaque. Input 2: Moon Chaerin character sheet = face identity reference only. No readable text, numbers, UI, logos or signage. Keep the face above the bottom 28% of the frame.\nChange: Expression: a small warm closed-mouth smile, eyes softened, head tilted very slightly; quiet and reserved kindness, not a big grin. Same pose and hands.",
+    "status": "adopted",
+    "scene": "MT_manager_first_visit",
+    "pose": "C01",
+    "expression": "smile",
+    "mvp_expression": "",
+    "review_notes": [
+      "Expression variant generated as an edit of cg_manager_first_visit_neutral_v001.png."
+    ],
+    "actual_size": [
+      1672,
+      941
+    ],
+    "adopted_on": "2026-12-03",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23af5-6584-7591-bf46-161fc7b23e7a\\exec-808224f1-2d3a-4a29-b34d-8633fc0d4a88.png"
+  },
+  {
+    "id": "ART-0066",
+    "key": "cg_manager_first_visit_concerned",
+    "kind": "cg",
+    "target": [
+      3840,
+      2160
+    ],
+    "alpha": false,
+    "path": "Assets/Art/Cutscenes/cg_manager_first_visit_concerned_v001.png",
+    "references": [
+      "Assets/Art/Cutscenes/cg_manager_first_visit_neutral_v001.png",
+      "docs/concepts/chr_moon_chaerin_sheet_v001.png"
+    ],
+    "prompt": "Use case: expression variant of an existing game event CG (scene MT_manager_first_visit). EDIT Input 1, the approved base CG. Keep EVERYTHING identical to Input 1: exact composition and camera, framing, background, props, lighting and colors, her hair, outfit, body size and position, line style and rendering. Same 16:9 canvas, opaque. Input 2: Moon Chaerin character sheet = face identity reference only. No readable text, numbers, UI, logos or signage. Keep the face above the bottom 28% of the frame.\nChange: Expression: gently concerned, inner ends of the brows slightly raised, eyes looking straight at the viewer and studying their face, lips closed. Body: she leans her upper body forward a few degrees. Caring worry, not scolding, not sad.",
+    "status": "adopted",
+    "scene": "MT_manager_first_visit",
+    "pose": "C01",
+    "expression": "concerned",
+    "mvp_expression": "",
+    "review_notes": [
+      "Expression variant generated as an edit of cg_manager_first_visit_neutral_v001.png."
+    ],
+    "actual_size": [
+      1672,
+      941
+    ],
+    "adopted_on": "2026-12-03",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23af5-65a1-7151-a417-56d5852bc386\\exec-f418c544-0dde-4953-80e1-1cdd04e26c5f.png"
   }
 ]

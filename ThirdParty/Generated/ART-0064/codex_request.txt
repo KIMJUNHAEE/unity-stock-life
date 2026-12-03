@@ -1,0 +1,18 @@
+너는 Unity 2D 게임 프로젝트의 이미지 생성 단계만 맡는다.
+내장 이미지 생성 도구(image_gen)로 아래 요청에 맞는 이미지를 정확히 2장 만든다.
+
+규칙:
+- 저장소의 파일을 만들거나 고치지 않는다. 셸 명령도 실행하지 않는다.
+- 코드로 그린 그림, 다른 도구, 다운로드 같은 대체 수단을 쓰지 않는다. image_gen이 실패하면 실패했다고만 답한다.
+- 첨부 이미지는 참고 자료다. 역할은 요청문에 적힌 대로만 쓴다.
+- 이미지 안에 실제 UI 글자, 숫자, 가격, 차트, 로고, 워터마크를 그리지 않는다(요청문이 명시한 글자만 예외).
+- 불투명한 배경으로 만든다.
+- 목표 크기 3840x2160 (비율 16:9). 도구가 정확한 크기를 지원하지 않으면 가장 가까운 비율을 고르고 찌그러뜨리지 않는다.
+- 끝나면 생성한 이미지 파일의 절대 경로만 한 줄에 하나씩 답한다.
+
+요청 (ART-0064 / cg_manager_first_visit_neutral / cg):
+Use case: game event CG, base layer for meeting scene MT_manager_first_visit the manager's morning. ONE landscape 16:9 full-screen illustration, target 3840x2160, opaque.
+Input 1: Moon Chaerin character sheet = her exact identity, face, hair, outfit and colors (chin-length blue-black bob tucked behind one ear, slate-gray eyes, mole under the left eye, light gray shirt with rolled sleeves under a mint-and-white store vest, blank name tag, black slacks, white sneakers, thin silver watch). Input 2: the game convenience store interior = store style reference; show the OUTSIDE of this store. Input 3: Yoon Seoha event CG = rendering style reference only (Seoha herself does NOT appear).
+Bright soft pastel Korean 2D anime life-sim game art with thin crisp dark linework and layered cel shading matching Input 3. Adult 29-year-old woman, 7-head proportions. Original art; no real store brand, logos, signage text or watermark.
+Scene: a calm sunny weekday morning in front of a small neighborhood convenience store. The glass sliding door behind her is half open, pastel milky white, mint and pale sky-blue tones, soft morning light, a few potted plants by the entrance. Camera: first-person view of Seoha at the SAME eye level as Chaerin (no looking down or up), medium shot from the thighs up, Chaerin slightly right of center facing the viewer in 3/4 view. Pose C01: back straight, both hands resting relaxed in front of her at waist height, one loosely over the other, waiting and listening. Expression: neutral calm, quiet attentive eyes, mouth closed, the faint hint of care. Not stern, not smiling broadly.
+No readable text anywhere (door, posters, name tag all blank). FRAMING: her face in the upper half, hands around 50-62% of frame height, nothing important below 72% (dialogue box). Leave some open space on the left. No other people.

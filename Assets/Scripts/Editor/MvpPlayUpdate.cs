@@ -115,7 +115,7 @@ namespace StockGame.EditorTools
             }
             // config JSON 에서 다시 가져온 뒤에는 그림 칸이 비어 밤 방 배경이 들어갈 수 있으니 만남 장면 배경을 바로잡는다.
             var meetScene = cfg.Scene(MeetingSceneId);
-            if (meetScene != null && storeBg != null && (meetScene.image != storeBg || meetScene.useCharacterLayer))
+            if (meetScene != null && storeBg != null && (meetScene.image == null || meetScene.image == nightBg || meetScene.useCharacterLayer))
             {
                 meetScene.image = storeBg;
                 meetScene.useCharacterLayer = false;
@@ -157,6 +157,13 @@ namespace StockGame.EditorTools
                 "cg_news_was_true_sad_v001", "cg_news_was_true_compare_v001", "cg_news_was_true_deflated_v001"
             }),
             new KeyValuePair<string, string[]>("CS_first_repay", new[] { "cg_first_repay_record_v001" }),
+            new KeyValuePair<string, string[]>("CS_first_loan", new[] { "cg_first_loan_hesitate_v001", "cg_first_loan_resolve_v001" }),
+            new KeyValuePair<string, string[]>(MeetingSceneId, new[]
+            {
+                "cg_manager_first_visit_neutral_v001", "cg_manager_first_visit_smile_v001", null,
+                "cg_manager_first_visit_concerned_v001", null, "cg_manager_first_visit_neutral_v001",
+                "cg_manager_first_visit_smile_v001", null
+            }),
         };
 
         /// <summary>
@@ -167,6 +174,7 @@ namespace StockGame.EditorTools
         {
             bool changed = false;
             var nightBg = AssetDatabase.LoadAssetAtPath<Sprite>(NightBgPath);
+            var storeBgDefault = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Backgrounds/bg_store_morning_v001.png");
             foreach (var entry in SceneCgs)
             {
                 var sc = cfg.Scene(entry.Key);
@@ -181,7 +189,8 @@ namespace StockGame.EditorTools
                 }
                 if (missing || sprites.Length == 0 || sprites[0] == null) continue;
                 bool sceneChanged = false;
-                if (sc.image == null || sc.image == nightBg)
+                // 공용 배경(밤 방·편의점 아침)일 때만 전용 CG로 바꾼다.
+                if (sc.image == null || sc.image == nightBg || sc.image == storeBgDefault)
                 {
                     sc.image = sprites[0];
                     sc.useCharacterLayer = false;
