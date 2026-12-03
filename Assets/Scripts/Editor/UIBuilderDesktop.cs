@@ -459,7 +459,6 @@ namespace StockGame.EditorTools
             Txt(l, "SpeedLabel", 32, 440, 790, 30, "대사 속도", 22, TextC);
             var ts = RowList(l, "Speeds", 32, 478, 790, 44, "speeds", 150, 10);
             MakeTab(ts.gameObject, "×1", "ts", "ts_selected", 18, "ts_label");
-            Txt(l, "Note", 32, 550, 790, 120, "수치·문구·이미지는 Assets/Resources/GameConfig.asset 에서, 화면 배치·색은 씬의 UI 오브젝트에서 고칩니다.", 18, Dim, TextAnchor.UpperLeft);
 
             var r = Box(root.transform, "Themes", 878, 0, 854, 872, P("panel", Color.white)).transform;
             Txt(r, "Title", 32, 26, 790, 40, "컴퓨터 테마", 28, TextC, TextAnchor.MiddleLeft, true);

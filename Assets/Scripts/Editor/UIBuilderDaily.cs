@@ -204,8 +204,9 @@ namespace StockGame.EditorTools
             bg.raycastTarget = true;
             Txt(cover.transform, "Title", 460, 360, 1000, 70, "일시정지", 44, TextC, TextAnchor.MiddleCenter, true);
             Txt(cover.transform, "Body", 460, 440, 1000, 64, "시장과 정보 화면을 가렸어요. 재개하면 보던 화면과 배속으로 돌아가요.", 22, Dim, TextAnchor.MiddleCenter);
-            Btn(cover.transform, "Btn_Resume", 660, 540, 280, 64, "▶ 재개", "resume", Kind.Primary, 24);
-            Btn(cover.transform, "Btn_SaveHome", 980, 540, 280, 64, "저장 후 집으로", "pause_save_home", Kind.Normal, 22);
+            Btn(cover.transform, "Btn_Resume", 520, 540, 280, 64, "▶ 재개", "resume", Kind.Primary, 24);
+            Btn(cover.transform, "Btn_Settings", 820, 540, 280, 64, "시스템 설정", "pause_settings", Kind.Normal, 22);
+            Btn(cover.transform, "Btn_SaveHome", 1120, 540, 280, 64, "저장 후 집으로", "pause_save_home", Kind.Normal, 22);
             // 오버레이(회복·메뉴·안내)보다 아래, 나머지 화면보다 위
             int idx = cover.transform.GetSiblingIndex();
             for (int i = 0; i < desktop.childCount; i++)
@@ -224,6 +225,59 @@ namespace StockGame.EditorTools
             Show(b.gameObject, "can_start_trading");
             Undo.RegisterCreatedObjectUndo(b.gameObject, "start trading");
             return true;
+        }
+
+        /// <summary>2026-12-04 보강: 정지 화면 설정 버튼, 장중 집 안내, 컴퓨터 버튼 문구, 장중 식사 버튼 숨김.</summary>
+        public static bool PolishDailyFlow(Transform desktop, Transform home)
+        {
+            bool changed = false;
+            var cover = FindDeep(desktop, "PauseCover");
+            if (cover != null && FindDeep(cover, "Btn_Settings") == null)
+            {
+                At(FindDeep(cover, "Btn_Resume"), 520, 540, 280, 64);
+                Btn(cover, "Btn_Settings", 820, 540, 280, 64, "시스템 설정", "pause_settings", Kind.Normal, 22);
+                At(FindDeep(cover, "Btn_SaveHome"), 1120, 540, 280, 64);
+                changed = true;
+            }
+            var room = FindDeep(home, "Room");
+            if (room != null && FindDeep(room, "MarketNotice") == null)
+            {
+                var box = Box(room, "MarketNotice", 300, 28, 780, 118, new Color(1, 1, 1, 0.94f), true, 2f);
+                box.raycastTarget = false;
+                Show(box.gameObject, "market_paused_home");
+                Txt(box.transform, "Title", 28, 14, 724, 36, "장이 열려 있어요 · 집에 있는 동안 시장은 멈춰 있어요", 22, TextC, TextAnchor.MiddleLeft, true);
+                Txt(box.transform, "Body", 28, 54, 724, 52, "컴퓨터로 돌아가 계속하거나, 「오늘 거래 마치고 결산」으로 결산할 수 있어요. 보유 주식은 자동으로 팔지 않고 다음 날로 이어져요.", 18, Dim, TextAnchor.UpperLeft);
+                changed = true;
+            }
+            var ip = FindDeep(home, "InfoPanel");
+            if (ip != null)
+            {
+                foreach (var g in new[] { "Buttons_Morning", "Buttons_Evening", "Buttons_Night" })
+                {
+                    var lab = FindDeep(ip, g + "/Btn_Computer/Label");
+                    if (lab == null) continue;
+                    var bt = lab.GetComponent<BindText>();
+                    if (bt == null) { bt = Undo.AddComponent<BindText>(lab.gameObject); changed = true; }
+                    if (bt.key != "computer_label") { bt.key = "computer_label"; changed = true; }
+                }
+                var food = FindDeep(ip, "Buttons_Evening/Btn_Food");
+                if (food != null && food.GetComponent<BindShow>() == null) { Show(food.gameObject, "food_allowed"); changed = true; }
+                // 장 중 귀가 시 식사 버튼이 숨으면 가운데가 비지 않도록 결산 버튼을 바로 아래에 둔다
+                var endBtn = FindDeep(ip, "Buttons_Evening/Btn_End") as RectTransform;
+                if (endBtn != null && food != null && endBtn.anchoredPosition.y < (food as RectTransform).anchoredPosition.y)
+                {
+                    At(endBtn, 0, 62, 424, 52);
+                    At(food, 0, 124, 424, 52);
+                    changed = true;
+                }
+                var noticeBody = FindDeep(home, "Room/MarketNotice/Body");
+                var nbt = noticeBody != null ? noticeBody.GetComponent<Text>() : null;
+                if (nbt != null && nbt.text.Contains("오늘 거래 끝내기")) { Undo.RecordObject(nbt, "notice"); nbt.text = nbt.text.Replace("「오늘 거래 끝내기」로", "「오늘 거래 마치고 결산」으로"); changed = true; }
+            }
+            if (desktop != null)
+                foreach (var t in desktop.GetComponentsInChildren<Text>(true))
+                    if (t.text.Contains("GameConfig.asset")) { Undo.DestroyObjectImmediate(t.gameObject); changed = true; }
+            return changed;
         }
 
         // ───────────────────────── 편의점 ─────────────────────────

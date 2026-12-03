@@ -99,6 +99,11 @@ namespace StockGame
                     }
                 case "life_progress": return "생활 진척 " + Fmt.SignedWon(g.LifeProgress());
                 case "happiness_text": return "행복도  " + Mathf.RoundToInt((float)S.Happiness) + " · " + g.HappinessStageName();
+                case "computer_label":
+                    if (S.Phase == "morning") return "컴퓨터 켜기 (장 시작 전)";
+                    if (S.Phase == "evening" && !S.Today.TradingStarted) return "컴퓨터 켜기 (거래 준비)";
+                    if (S.Phase == "evening" && !S.Today.Settled) return "컴퓨터로 돌아가기 (거래 계속)";
+                    return "컴퓨터 켜기 (기록 보기)";
                 case "food_label": return g.MealDoneToday() ? "식사 완료" : "식사하기 (아직 안 먹음)";
                 case "life_label": return string.IsNullOrEmpty(S.Today.LifeAction) ? "생활 행동 (산책·휴식·취미)" : "생활 행동 완료";
                 case "care_title": return careMode == "food" ? "오늘의 식사" : careMode == "job" ? "오늘 아침 알바" : "마감 후 생활 행동";
@@ -203,6 +208,9 @@ namespace StockGame
                 case "life_allowed": return S.Phase == "night";
                 // 장이 열려 있는 동안 집에서는 쇼핑을 숨긴다 (시장은 정지 상태)
                 case "shop_allowed": return !(S.Phase == "evening" && S.Today.TradingStarted && !S.Today.Settled);
+                case "food_allowed": return !(S.Phase == "evening" && S.Today.TradingStarted && !S.Today.Settled);
+                // 장중 집: 시장은 정지, 회복·쇼핑 숨김, 돌아가거나 오늘 거래를 끝낼 수 있게 안내
+                case "market_paused_home": return S.Phase == "evening" && S.Today.TradingStarted && !S.Today.Settled && Game.I.MarketOpenNow();
                 case "slot_selected": return Cfgx != null && c.Index < Cfgx.shop.slots.Count && Cfgx.shop.slots[c.Index].id == shopSlot;
                 case "i_equipped": { var it = ItemAt(c); string e; return it != null && S.Equipped.TryGetValue(it.slot, out e) && e == it.id; }
                 case "i_owned": { var it = ItemAt(c); return it != null && S.OwnedItems.Contains(it.id) && !Flag("i_equipped", c); }

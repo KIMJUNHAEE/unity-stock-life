@@ -138,12 +138,10 @@ namespace StockGame
                 {
                     s.SetFlag("tutorial_" + tutorialKey);
                     Overlay = null;
-                    // 처음 보는 거래 안내가 끝나면 바로 시장을 돌리지 않고, 플레이어가 직접 재개하게 한다.
+                    // 「오늘 거래 시작」을 직접 누른 뒤 보는 안내라, 끝나면 바로 시장이 흐른다.
+                    // (예전엔 여기서 일시정지했는데, 정지 화면이 차트를 가려 첫 화면이 빈 화면으로 보였다)
                     if (tutorialKey == "stock" && g.MarketOpenNow())
-                    {
-                        g.UserPaused = true;
-                        root.Toast("준비되면 위쪽 ▶ 재개 (또는 Space)로 시장을 움직이세요.");
-                    }
+                        root.Toast("시장이 움직이기 시작했어요 · 멈추려면 위쪽 ❚❚ 정지 (또는 Space)");
                 }
             }
         }
@@ -246,7 +244,7 @@ namespace StockGame
                 case "ov_menu": return Overlay == "menu";
                 case "ov_tutorial": return Overlay == "tutorial";
                 case "can_start_trading": return s.Phase == "evening" && !s.Today.TradingStarted && !s.Today.Settled && s.Condition > 0;
-                case "paused_cover": return g.UserPaused && g.MarketOpenNow() && s.Today.TradingStarted && Overlay != "tutorial";
+                case "paused_cover": return g.UserPaused && g.MarketOpenNow() && s.Today.TradingStarted && Overlay != "tutorial" && Active != "settings";
                 case "can_end_day": return s.Phase != "night" && !s.Today.Settled;
                 case "guide_visible": return g.GuideVisible;
                 case "run_active": return c.Index < Running.Count && Running[c.Index] == Active && !Minimized;
@@ -323,6 +321,7 @@ namespace StockGame
                     });
                     break;
                 case "pause_save_home": g.Save(); Overlay = null; root.Go(ScreenId.Home); break;
+                case "pause_settings": Overlay = null; Open("settings"); break;   // 정지 상태 유지, 설정 창만 보임 (다른 앱으로 가면 다시 가려짐)
                 case "run":
                     if (c.Index < Running.Count)
                     {

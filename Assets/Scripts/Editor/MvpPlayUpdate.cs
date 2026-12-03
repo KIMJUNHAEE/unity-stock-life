@@ -43,6 +43,7 @@ namespace StockGame.EditorTools
             if (UIBuilder.ReworkRoom(t.Find("Screen_Home"), cfg.shop.roomDay)) log.Add("집: 방 배경·가구 바닥 기준 배치");
             if (UIBuilder.AddPauseCover(t.Find("Screen_Desktop"))) log.Add("컴퓨터: 장중 정지 화면");
             if (UIBuilder.AddStartTradingButton(t.Find("Screen_Desktop"))) log.Add("컴퓨터: 오늘 거래 시작 버튼");
+            if (UIBuilder.PolishDailyFlow(t.Find("Screen_Desktop"), t.Find("Screen_Home"))) log.Add("하루 흐름 보강: 정지 화면 설정·장중 집 안내");
             if (UIBuilder.ReworkJobScreen(t.Find("Screen_Job"), AssetDatabase.LoadAssetAtPath<Sprite>(CounterFrontPath))) log.Add("편의점: 계산대·타이머·결제 안내");
             var gr = Object.FindFirstObjectByType<GameRoot>();
             if (UIBuilder.AddDeliveryScreen(t, gr, cfg.job.delivery)) log.Add("알바: 배달 화면");

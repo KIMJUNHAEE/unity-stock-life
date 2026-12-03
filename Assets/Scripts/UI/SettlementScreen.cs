@@ -37,7 +37,8 @@ namespace StockGame
             if (S == null) return;
             var g = Game.I;
             var t = S.Today;
-            left.Add(new Row("알바 수입", t.JobDone ? Fmt.Won(t.JobPay) : (t.JobSkipped ? "쉼" : "-"), "text"));
+            string jobLabel = "알바 수입" + (t.JobDone && !string.IsNullOrEmpty(t.JobKind) ? " (" + g.JobName(t.JobKind) + ")" : "");
+            left.Add(new Row(jobLabel, t.JobDone ? (t.JobQuit ? "중도 포기 · 0원" : Fmt.Won(t.JobPay)) : (t.JobSkipped ? "쉼" : "-"), "text"));
             if (t.JobGarnish > 0) left.Add(new Row("  └ 연체 대출 자동 상환", "−" + Fmt.Won(t.JobGarnish), "text_dim"));
             left.Add(new Row("거래 실현 순손익 (수수료 반영)", Fmt.SignedWon(t.Realized), Palette.UpDown(t.Realized) == "text_dim" ? "text" : Palette.UpDown(t.Realized)));
             left.Add(new Row("  └ 오늘 낸 거래 수수료", Fmt.Won(t.FeesPaid), "text_dim"));
@@ -52,6 +53,20 @@ namespace StockGame
             foreach (var kv in t.ItemUses) items += kv.Value * J.L(g.RecoveryItem(kv.Key), "price", 0);
             if (items > 0) left.Add(new Row("식사·간식·음료", Fmt.Won(items), "text"));
             if (t.TradingStarted && S.CurrentTick < S.SessionEnd) left.Add(new Row("장 마감 전 거래 종료", "예 (" + t.TicksWatched + "분 지켜봄)", "text_dim"));
+
+            // 오늘의 생활 (하루 플레이 상세 설계 1장: 생활 단계 전에 결산 요약)
+            left.Add(new Row("", "", "text_dim"));
+            int dh = (int)Math.Round(S.Happiness - t.HappyMorning);
+            left.Add(new Row("행복도 (" + g.HappinessStageName() + ")", "아침 " + Math.Round(t.HappyMorning) + " → 지금 " + Math.Round(S.Happiness) + " (" + (dh >= 0 ? "+" : "") + dh + ")", dh < 0 ? "warning" : "text"));
+            if (t.HappyLog.Count > 0)
+            {
+                int from = Math.Max(0, t.HappyLog.Count - 3);
+                left.Add(new Row("  └ 오늘 변화", string.Join(" · ", t.HappyLog.GetRange(from, t.HappyLog.Count - from).ToArray()), "text_dim"));
+            }
+            string meal = null;
+            if (!string.IsNullOrEmpty(t.MealKind)) { var it = g.RecoveryItem(t.MealKind); meal = it != null ? J.S(it, "name", t.MealKind) : t.MealKind; }
+            left.Add(new Row("오늘 식사", g.MealDoneToday() ? (meal ?? "먹음") : "아직 · 생활 시간에 챙겨요 (무료 비상식 있음)", g.MealDoneToday() ? "text" : "warning"));
+            left.Add(new Row("컨디션", Math.Round(S.Condition) + " / 100 · 잠자면 회복", "text_dim"));
 
             right.Add(new Row("현금", Fmt.Won(S.Cash), "text"));
             right.Add(new Row("투자 가능 자산", Fmt.Won(g.InvestableAssets()), "text"));
