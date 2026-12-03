@@ -136,6 +136,13 @@ namespace StockGame
         public long Owed { get { return Principal + Interest; } }
     }
 
+    /// <summary>주간 근무표의 하루 칸. Jobs 가 둘이면 고르는 날.</summary>
+    public class ScheduleDay
+    {
+        public int Day;
+        public List<string> Jobs = new List<string>();
+    }
+
     /// <summary>하루 기록. 컷신·결산 판정에 쓰인다.</summary>
     public class DayRecord
     {
@@ -195,7 +202,7 @@ namespace StockGame
         public bool HappyProfitApplied, HappyCondEmptyApplied, HappyExtensionApplied, HappyRestApplied, HappyFurnitureApplied, HappyMealJudged;
         public List<string> HappyLog = new List<string>();
         public string MealKind;
-        public string JobKind;                      // 오늘 한 알바 (store/delivery/tutor)
+        public string JobKind;                      // 오늘 한 알바 (store/construction/delivery/tutor)
         public bool JobQuit;                        // 중도 포기 (수입 0, 완료 횟수 제외)                     // 오늘 먹은 기본 식사 (비면 결식)
         public string LifeAction;                   // 오늘 한 생활 행동 (산책·휴식·취미)
         /// <summary>잠자리 판정(결식·밤 장면 선택)을 마쳤는지. 불러오기로 벌점·해금이 중복되지 않게 한다.</summary>
@@ -245,6 +252,8 @@ namespace StockGame
         /// <summary>알바 종류별 끝까지 마친 횟수 (해금 조건).</summary>
         public Dictionary<string, int> JobCounts = new Dictionary<string, int>();
         public List<string> UnlockedJobs = new List<string>();
+        /// <summary>주간 근무표 (주마다 처음 필요할 때 만들어 저장, 불러오기로 다시 뽑지 않음).</summary>
+        public List<ScheduleDay> JobSchedule = new List<ScheduleDay>();
         public int DrainSuppressUntil;
         public int DrainReduceUntil;
         public double DrainReduceMult = 1;

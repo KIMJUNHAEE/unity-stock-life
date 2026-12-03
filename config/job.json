@@ -189,7 +189,7 @@
     "name": "배달",
     "description": "작은 동네 지도에서 길을 골라 주문을 마감 전에 배달해요.",
     "unlock_day": 3,
-    "unlock_jobs_done": 1,
+    "unlock_jobs_done": 0,
     "duration_seconds": 75,
     "base_pay": 45000,
     "on_time_bonus": 10000,
@@ -217,7 +217,7 @@
     "name": "과외",
     "description": "성인 수강생의 풀이에서 틀린 줄을 찾고 설명해요.",
     "unlock_day": 5,
-    "unlock_jobs_done": 3,
+    "unlock_jobs_done": 0,
     "duration_seconds": 90,
     "base_pay": 50000,
     "set_bonus": 10000,
@@ -449,5 +449,51 @@
         "hint": "0.1시간은 6분이에요."
       }
     ]
+  },
+  "construction": {
+    "_about": "공사장 일용직 (하루 플레이 상세 설계 3장). 목록 값은 1·2·3포대 순서.",
+    "name": "공사장 일용직",
+    "description": "자재를 지고 공사장 길을 날라요. 많이 질수록 많이 벌지만 휘청이기 쉬워요.",
+    "unlock_day": 2,
+    "duration_seconds": 75,
+    "base_pay": 70000,
+    "bag_bonus": 2500,
+    "bonus_cap": 45000,
+    "condition_cost": 28,
+    "walk_seconds": [
+      3.0,
+      4.0,
+      5.2
+    ],
+    "return_seconds": 1.6,
+    "stamina_max": 100,
+    "stamina_cost": [
+      15,
+      36,
+      45
+    ],
+    "stamina_regen": 9,
+    "wobble_count": [
+      0,
+      1,
+      2
+    ],
+    "wobble_zone": [
+      0.34,
+      0.26,
+      0.18
+    ],
+    "wobble_sweep_seconds": 0.9,
+    "wobble_max_sweeps": 3,
+    "drop_stun_seconds": 1.2
+  },
+  "schedule": {
+    "_about": "주간 근무표 (하루 플레이 상세 설계 3장). 배정하는 사람·시스템은 미정이라 제목은 중립적으로 둔다.",
+    "week_days": 7,
+    "choice_days_per_week": 2,
+    "max_same_streak": 2,
+    "first_day_kind": "store",
+    "title": "이번 주 근무표",
+    "note": "미리 정해진 이번 주 아침 알바예요. 고르는 날은 둘 중 하나를 하고, 쉬는 건 언제든 할 수 있어요."
   }
 }

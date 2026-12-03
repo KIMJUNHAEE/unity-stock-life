@@ -1,0 +1,923 @@
+fileFormatVersion: 2
+guid: 1fc1a5da73c3dee438f60e0618bb3177
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8389356262006706948
+    second: construction_icons_sheet_v001_0
+  - first:
+      213: 2210011712997447777
+    second: construction_icons_sheet_v001_1
+  - first:
+      213: 4049971757487652897
+    second: construction_icons_sheet_v001_2
+  - first:
+      213: -5761854995939594468
+    second: construction_icons_sheet_v001_3
+  - first:
+      213: -5823534022028485509
+    second: construction_icons_sheet_v001_4
+  - first:
+      213: 8378178773590917406
+    second: construction_icons_sheet_v001_5
+  - first:
+      213: -2020546692094367563
+    second: construction_icons_sheet_v001_6
+  - first:
+      213: -3144457104349538421
+    second: construction_icons_sheet_v001_7
+  - first:
+      213: 4421756767822247952
+    second: construction_icons_sheet_v001_8
+  - first:
+      213: 9142724534822103618
+    second: construction_icons_sheet_v001_9
+  - first:
+      213: -5938135630740039473
+    second: construction_icons_sheet_v001_10
+  - first:
+      213: 5391708545941323839
+    second: construction_icons_sheet_v001_11
+  - first:
+      213: -8028865856467458561
+    second: construction_icons_sheet_v001_12
+  - first:
+      213: 2592670844637134925
+    second: construction_icons_sheet_v001_13
+  - first:
+      213: 3706269483803467727
+    second: construction_icons_sheet_v001_14
+  - first:
+      213: 438808518653559634
+    second: construction_icons_sheet_v001_15
+  - first:
+      213: -2043392148837990506
+    second: construction_icons_sheet_v001_16
+  - first:
+      213: 3767607440085827658
+    second: construction_icons_sheet_v001_17
+  - first:
+      213: -3710473791228451370
+    second: construction_icons_sheet_v001_18
+  - first:
+      213: -1595351015522513150
+    second: construction_icons_sheet_v001_19
+  - first:
+      213: -2763820029920819898
+    second: construction_icons_sheet_v001_20
+  - first:
+      213: 4802772440608342997
+    second: construction_icons_sheet_v001_21
+  - first:
+      213: 5030309012652899327
+    second: construction_icons_sheet_v001_22
+  - first:
+      213: 2582892548351191124
+    second: construction_icons_sheet_v001_23
+  - first:
+      213: 7646687811651193818
+    second: construction_icons_sheet_v001_24
+  - first:
+      213: -2757673847126305131
+    second: construction_icons_sheet_v001_25
+  - first:
+      213: -1497508522133067966
+    second: construction_icons_sheet_v001_26
+  - first:
+      213: 8877184512318676561
+    second: construction_icons_sheet_v001_27
+  - first:
+      213: 5440702850243466404
+    second: construction_icons_sheet_v001_28
+  - first:
+      213: 569397783736101750
+    second: construction_icons_sheet_v001_29
+  - first:
+      213: -7759840243929502113
+    second: construction_icons_sheet_v001_30
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_0
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 851
+        width: 77
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 403db13521bfc6470800000000000000
+      internalID: 8389356262006706948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_1
+      rect:
+        serializedVersion: 2
+        x: 723
+        y: 916
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1685aae91f98bae10800000000000000
+      internalID: 2210011712997447777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_2
+      rect:
+        serializedVersion: 2
+        x: 743
+        y: 893
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1208a631bd3643830800000000000000
+      internalID: 4049971757487652897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_3
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 834
+        width: 65
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1fe5b7a867c900b0800000000000000
+      internalID: -5761854995939594468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_4
+      rect:
+        serializedVersion: 2
+        x: 1449
+        y: 821
+        width: 87
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7c179f49a6ae2fa0800000000000000
+      internalID: -5823534022028485509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_5
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 348
+        width: 606
+        height: 555
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e11ca908435454470800000000000000
+      internalID: 8378178773590917406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_6
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 894
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b8ef952d7395f3e0800000000000000
+      internalID: -2020546692094367563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_7
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 761
+        width: 138
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b87dac37ce4ac54d0800000000000000
+      internalID: -3144457104349538421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_8
+      rect:
+        serializedVersion: 2
+        x: 1053
+        y: 332
+        width: 588
+        height: 459
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01879355a5c3d5d30800000000000000
+      internalID: 4421756767822247952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_9
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 816
+        width: 17
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24ae151368b71ee70800000000000000
+      internalID: 9142724534822103618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_10
+      rect:
+        serializedVersion: 2
+        x: 1537
+        y: 818
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc856adfa11879da0800000000000000
+      internalID: -5938135630740039473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_11
+      rect:
+        serializedVersion: 2
+        x: 1543
+        y: 843
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3045452b5233da40800000000000000
+      internalID: 5391708545941323839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_12
+      rect:
+        serializedVersion: 2
+        x: 1571
+        y: 786
+        width: 38
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff5aef3da0db39090800000000000000
+      internalID: -8028865856467458561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_13
+      rect:
+        serializedVersion: 2
+        x: 1588
+        y: 834
+        width: 35
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d40cb1a85640bf320800000000000000
+      internalID: 2592670844637134925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_14
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 455
+        width: 494
+        height: 281
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcfd9f775705f6330800000000000000
+      internalID: 3706269483803467727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_15
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 485
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 253c2c6d506f61600800000000000000
+      internalID: 438808518653559634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_16
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 492
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69f70bfbaa964a3e0800000000000000
+      internalID: -2043392148837990506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_17
+      rect:
+        serializedVersion: 2
+        x: 1612
+        y: 484
+        width: 25
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a404f6f410b394430800000000000000
+      internalID: 3767607440085827658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_18
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 419
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d56e6deebfb18cc0800000000000000
+      internalID: -3710473791228451370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_19
+      rect:
+        serializedVersion: 2
+        x: 1358
+        y: 413
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20fc8b334bc2cd9e0800000000000000
+      internalID: -1595351015522513150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_20
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 394
+        width: 60
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 645c57d7350f4a9d0800000000000000
+      internalID: -2763820029920819898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_21
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 68
+        width: 449
+        height: 296
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d30f7ba610e6a240800000000000000
+      internalID: 4802772440608342997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_22
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 329
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffb3f91356f3fc540800000000000000
+      internalID: 5030309012652899327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_23
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 315
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 458e975861748d320800000000000000
+      internalID: 2582892548351191124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_24
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 56
+        width: 624
+        height: 303
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adb47c10d0e7e1a60800000000000000
+      internalID: 7646687811651193818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_25
+      rect:
+        serializedVersion: 2
+        x: 1443
+        y: 261
+        width: 60
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 596d6af2f36cab9d0800000000000000
+      internalID: -2757673847126305131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_26
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 309
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 247632aeee7c73be0800000000000000
+      internalID: -1497508522133067966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_27
+      rect:
+        serializedVersion: 2
+        x: 1168
+        y: 56
+        width: 296
+        height: 251
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15e9a56d748123b70800000000000000
+      internalID: 8877184512318676561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_28
+      rect:
+        serializedVersion: 2
+        x: 1466
+        y: 74
+        width: 123
+        height: 210
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a4973d8a62418b40800000000000000
+      internalID: 5440702850243466404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_29
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 58
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67b2c7b7448e6e700800000000000000
+      internalID: 569397783736101750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: construction_icons_sheet_v001_30
+      rect:
+        serializedVersion: 2
+        x: 1103
+        y: 35
+        width: 34
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5e2dca59628f4490800000000000000
+      internalID: -7759840243929502113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      construction_icons_sheet_v001_0: 8389356262006706948
+      construction_icons_sheet_v001_1: 2210011712997447777
+      construction_icons_sheet_v001_10: -5938135630740039473
+      construction_icons_sheet_v001_11: 5391708545941323839
+      construction_icons_sheet_v001_12: -8028865856467458561
+      construction_icons_sheet_v001_13: 2592670844637134925
+      construction_icons_sheet_v001_14: 3706269483803467727
+      construction_icons_sheet_v001_15: 438808518653559634
+      construction_icons_sheet_v001_16: -2043392148837990506
+      construction_icons_sheet_v001_17: 3767607440085827658
+      construction_icons_sheet_v001_18: -3710473791228451370
+      construction_icons_sheet_v001_19: -1595351015522513150
+      construction_icons_sheet_v001_2: 4049971757487652897
+      construction_icons_sheet_v001_20: -2763820029920819898
+      construction_icons_sheet_v001_21: 4802772440608342997
+      construction_icons_sheet_v001_22: 5030309012652899327
+      construction_icons_sheet_v001_23: 2582892548351191124
+      construction_icons_sheet_v001_24: 7646687811651193818
+      construction_icons_sheet_v001_25: -2757673847126305131
+      construction_icons_sheet_v001_26: -1497508522133067966
+      construction_icons_sheet_v001_27: 8877184512318676561
+      construction_icons_sheet_v001_28: 5440702850243466404
+      construction_icons_sheet_v001_29: 569397783736101750
+      construction_icons_sheet_v001_3: -5761854995939594468
+      construction_icons_sheet_v001_30: -7759840243929502113
+      construction_icons_sheet_v001_4: -5823534022028485509
+      construction_icons_sheet_v001_5: 8378178773590917406
+      construction_icons_sheet_v001_6: -2020546692094367563
+      construction_icons_sheet_v001_7: -3144457104349538421
+      construction_icons_sheet_v001_8: 4421756767822247952
+      construction_icons_sheet_v001_9: 9142724534822103618
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

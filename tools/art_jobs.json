@@ -1157,5 +1157,114 @@
     "adopted_on": "2026-12-04",
     "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23ca9-dd0e-7c01-8d6f-619e2366b74d\\exec-80859a33-1a97-4af2-b68c-8e4be3c86ef0.png",
     "ledger_status": "검토 후보·과외 공부방 배경"
+  },
+  {
+    "id": "ART-0088",
+    "key": "bg_construction_site",
+    "kind": "background",
+    "target": [
+      1672,
+      941
+    ],
+    "alpha": false,
+    "path": "Assets/Art/Jobs/Construction/bg_construction_site_v001.png",
+    "references": [
+      "Assets/Art/Jobs/Delivery/bg_delivery_ground_v001.png",
+      "Assets/Art/Backgrounds/bg_store_morning_v001.png"
+    ],
+    "prompt": "Use case: background of a side-view 'carry the materials' minigame at a small building construction site, morning. ONE landscape 16:9 image, target 1672x941, opaque.\nBright soft pastel Korean 2D anime life-sim game art matching the references: thin crisp dark linework, flat cel shading, milky white, mint, peach, powder blue, lavender and soft wood tones. No people, no text, no letters, no numbers, no logos, no brand names, no warning signs with words, no watermark, no UI.\nStraight side view like a 2D side-scrolling game. Bright clear morning sky in the top half with soft clouds. A flat, clean packed-dirt walking path runs horizontally across the whole image in the lower 30% (the game draws a worker walking left to right along it, so keep the path empty and even). Left 20%: an open material yard area behind the path (wooden pallets, a few stacked pipes, a small blue tarp) but leave the front of the path clear. Right 25%: the lower floors of a small building under construction with light grey concrete, a pastel blue scaffold, and a ground-level unloading spot with a wooden platform beside the path. Middle: a low temporary fence in the far background, a small site office container, two orange traffic cones far from the path. Cheerful, tidy, not dirty or dangerous-looking. Keep low contrast behind the path so sprites stay readable.",
+    "status": "adopted",
+    "scene": "job_construction",
+    "review_notes": [],
+    "actual_size": [
+      1672,
+      941
+    ],
+    "adopted_on": "2026-12-04",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23cd3-b97f-7562-beed-8f363f04632d\\exec-6ef27e63-632c-49f7-88e4-1a593ec9a368.png",
+    "ledger_status": "검토 후보·공사장 일용직 배경"
+  },
+  {
+    "id": "ART-0089",
+    "key": "construction_icons",
+    "kind": "ui_icon_sheet",
+    "target": [
+      1672,
+      941
+    ],
+    "alpha": true,
+    "path": "Assets/Art/Jobs/Construction/construction_icons_sheet_v001.png",
+    "references": [
+      "Assets/Art/Jobs/Delivery/delivery_icons_sheet_v001.png"
+    ],
+    "prompt": "Use case: item icons for a side-view 'carry the materials' minigame at a construction site. ONE landscape image, target 1672x941, TRANSPARENT background.\nBright soft pastel Korean 2D anime life-sim game art matching the references: thin crisp dark linework, flat cel shading, milky white, mint, peach, powder blue, lavender and soft wood tones. No people, no text, no letters, no numbers, no logos, no brand names, no watermark, no UI.\nDraw EXACTLY SIX separate icons in a clean 3 columns x 2 rows grid, each centered in its own cell with wide transparent gaps between them, all at the same scale, straight side view:\nrow 1: (1) a tall neat stack of cream-colored cement bags on a wooden pallet, (2) ONE single plain cream cement bag lying flat (no printing on it), (3) a small neat stack of terracotta bricks.\nrow 2: (4) a yellow safety hard hat, (5) a low wooden unloading platform with a few cement bags already stacked on it, (6) a small round sweat-drop / dust puff effect shape in white with a thin outline.\nEach icon is a compact readable silhouette with a thin dark outline, no ground shadow plate, no frame, no background tile.",
+    "status": "adopted",
+    "scene": "job_construction",
+    "review_notes": [
+      "Cropped into separate sprites (icon_construction_*_v001)."
+    ],
+    "actual_size": [
+      1672,
+      941
+    ],
+    "adopted_on": "2026-12-04",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23cd3-b99d-73e0-96cf-cf389626e1f7\\exec-d6861f29-55ca-435b-b84e-12fd1a45e5b8.png",
+    "ledger_status": "검토 후보·공사장 아이콘 6종 (시트를 개별 그림으로 분리해 사용)"
+  },
+  {
+    "id": "ART-0090",
+    "key": "seoha_construction_worker",
+    "kind": "character_pose",
+    "target": [
+      1024,
+      1536
+    ],
+    "alpha": true,
+    "path": "Assets/Art/Jobs/Construction/chr_yoon_seoha_construction_carry_v001.png",
+    "references": [
+      "Assets/Art/Characters/Seoha/chr_yoon_seoha_default_normal_v001.png",
+      "Assets/Art/Characters/Seoha/chr_yoon_seoha_default_focus_v001.png"
+    ],
+    "prompt": "Use case: the player character walking in a side-view construction-site carrying minigame. ONE portrait image, target 1024x1536, TRANSPARENT background.\nThe SAME adult woman as the references (Yoon Seo-ha, 24 years old): keep her face, eye color, hairstyle and hair color exactly. Bright soft pastel Korean 2D anime life-sim game art matching the references: thin crisp dark linework, flat cel shading, milky white, mint, peach, powder blue, lavender and soft wood tones. No text, no letters, no logos, no watermark, no UI, no background.\nFull body, strict side view facing RIGHT, mid walking stride, slightly leaning forward with effort but a determined small smile. She wears a yellow safety hard hat, a bright mint safety vest over a plain light grey long-sleeve t-shirt, practical beige work pants, work gloves and sturdy boots. She carries ONE plain cream cement bag (no printing) on her right shoulder, holding it with both hands, leaving the top of the bag clearly visible (the game stacks extra bags above it). Modest, practical outfit, non-sexualized, natural proportions matching the references. Thin dark outline, no ground shadow.",
+    "status": "adopted",
+    "scene": "job_construction",
+    "review_notes": [
+      "Adult character (24). Extra bags are stacked in game from icon (2)."
+    ],
+    "actual_size": [
+      1024,
+      1536
+    ],
+    "adopted_on": "2026-12-04",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23cd3-b99d-70b1-a1c9-cf2e6992f3f9\\exec-9d5ebc14-0de2-4c5c-9e98-95f1d510d477.png",
+    "ledger_status": "검토 후보·공사장 서하 (짐 진 모습)"
+  },
+  {
+    "id": "ART-0091",
+    "key": "seoha_construction_walk",
+    "kind": "character_pose",
+    "target": [
+      1024,
+      1536
+    ],
+    "alpha": true,
+    "path": "Assets/Art/Jobs/Construction/chr_yoon_seoha_construction_walk_v001.png",
+    "references": [
+      "Assets/Art/Characters/Seoha/chr_yoon_seoha_default_normal_v001.png",
+      "Assets/Art/Characters/Seoha/chr_yoon_seoha_default_happy_v001.png"
+    ],
+    "prompt": "Use case: the player character walking back empty-handed in a side-view construction-site carrying minigame. ONE portrait image, target 1024x1536, TRANSPARENT background.\nThe SAME adult woman as the references (Yoon Seo-ha, 24 years old): keep her face, eye color, hairstyle and hair color exactly. Bright soft pastel Korean 2D anime life-sim game art matching the references: thin crisp dark linework, flat cel shading, milky white, mint, peach, powder blue, lavender and soft wood tones. No text, no letters, no logos, no watermark, no UI, no background.\nFull body, strict side view facing RIGHT, relaxed mid walking stride, arms swinging naturally, empty hands, a light cheerful expression. Same outfit as a construction day laborer: yellow safety hard hat, bright mint safety vest over a plain light grey long-sleeve t-shirt, practical beige work pants, work gloves and sturdy boots. Modest, practical outfit, non-sexualized, natural proportions matching the references. Thin dark outline, no ground shadow. Same scale and framing as a matching 'carrying a cement bag' pose (head near the top, boots near the bottom).",
+    "status": "adopted",
+    "scene": "job_construction",
+    "review_notes": [
+      "Pair with ART-0090 (carrying pose)."
+    ],
+    "actual_size": [
+      1024,
+      1536
+    ],
+    "adopted_on": "2026-12-04",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23cd9-3413-73b2-9617-0957d1abbaca\\exec-7879e013-d6ca-4eaa-a131-0aa3ff3d083a.png",
+    "ledger_status": "검토 후보·공사장 서하 (빈손)"
   }
 ]

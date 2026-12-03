@@ -1,0 +1,6 @@
+Use case: item icons for a side-view 'carry the materials' minigame at a construction site. ONE landscape image, target 1672x941, TRANSPARENT background.
+Bright soft pastel Korean 2D anime life-sim game art matching the references: thin crisp dark linework, flat cel shading, milky white, mint, peach, powder blue, lavender and soft wood tones. No people, no text, no letters, no numbers, no logos, no brand names, no watermark, no UI.
+Draw EXACTLY SIX separate icons in a clean 3 columns x 2 rows grid, each centered in its own cell with wide transparent gaps between them, all at the same scale, straight side view:
+row 1: (1) a tall neat stack of cream-colored cement bags on a wooden pallet, (2) ONE single plain cream cement bag lying flat (no printing on it), (3) a small neat stack of terracotta bricks.
+row 2: (4) a yellow safety hard hat, (5) a low wooden unloading platform with a few cement bags already stacked on it, (6) a small round sweat-drop / dust puff effect shape in white with a thin outline.
+Each icon is a compact readable silhouette with a thin dark outline, no ground shadow plate, no frame, no background tile.

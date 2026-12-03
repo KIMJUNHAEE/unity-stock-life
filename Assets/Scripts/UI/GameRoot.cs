@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace StockGame
 {
-    public enum ScreenId { Title, Home, Job, Desktop, Settlement, Story, Cutscene, Delivery, Tutor }
+    public enum ScreenId { Title, Home, Job, Desktop, Settlement, Story, Cutscene, Delivery, Tutor, Construction }
 
     public class ModalButton
     {
@@ -35,6 +35,7 @@ namespace StockGame
         public JobScreen job;
         public DeliveryGame delivery;
         public TutorGame tutor;
+        public ConstructionGame construction;
         public DesktopScreen desktop;
         public SettlementScreen settlement;
         public StoryScreen story;
@@ -205,6 +206,7 @@ namespace StockGame
             Set(job, id == ScreenId.Job);
             Set(delivery, id == ScreenId.Delivery);
             Set(tutor, id == ScreenId.Tutor);
+            Set(construction, id == ScreenId.Construction);
             Set(desktop, id == ScreenId.Desktop);
             Set(settlement, id == ScreenId.Settlement);
             Set(story, id == ScreenId.Story);
@@ -243,6 +245,17 @@ namespace StockGame
                 case KeyCode.Space:
                     if (Screen == ScreenId.Desktop && modals.Count == 0 && Game.I.S != null) { Game.I.UserPaused = !Game.I.UserPaused; e.Use(); }
                     else if (Screen == ScreenId.Cutscene && cutscene != null) { cutscene.Advance(); e.Use(); }
+                    else if (Screen == ScreenId.Construction && construction != null && modals.Count == 0) { construction.Hold(); e.Use(); }
+                    break;
+                case KeyCode.Alpha1: case KeyCode.Keypad1:
+                case KeyCode.Alpha2: case KeyCode.Keypad2:
+                case KeyCode.Alpha3: case KeyCode.Keypad3:
+                    if (Screen == ScreenId.Construction && construction != null && modals.Count == 0)
+                    {
+                        int n = e.keyCode == KeyCode.Alpha1 || e.keyCode == KeyCode.Keypad1 ? 1 : (e.keyCode == KeyCode.Alpha2 || e.keyCode == KeyCode.Keypad2 ? 2 : 3);
+                        construction.ChooseLoad(n);
+                        e.Use();
+                    }
                     break;
                 case KeyCode.Return:
                     if (Screen == ScreenId.Cutscene && cutscene != null) { cutscene.Advance(); e.Use(); }

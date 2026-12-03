@@ -12,6 +12,7 @@ namespace StockGame
     /// 행동: go_job, skip_job, meet, computer, end_day, sleep, open_shop, close_shop, save_title, hot_computer, hot_door, hot_bed, guide_hide,
     ///       open_food, open_life, close_care / 목록 care_items: ci_name, ci_desc, ci_effect, ci_price, ci_can / 행동 ci_use
     /// 행복도: happiness_text, happiness(값), happiness_color, food_label, life_label, care_title, care_note, 참거짓 care_open, life_allowed, shop_allowed
+    /// 근무표: job_label, sch_title, sch_note, sch_day:&lt;0~6&gt;, sch_jobs:&lt;i&gt;, sch_info:&lt;i&gt;, sch_state:&lt;i&gt;, 색 sch_color:&lt;i&gt;, 참거짓 schedule_open, sch_today:&lt;i&gt;, sch_choice:&lt;i&gt; / 행동 open_schedule, close_schedule
     /// 목록 slots: slot_name, slot_selected / 행동 slot_tab
     /// 목록 items: i_name, i_desc, i_price, i_image, i_buyable, i_can_buy, i_owned, i_equipped / 행동 i_buy, i_equip
     /// </summary>
@@ -19,12 +20,13 @@ namespace StockGame
     {
         [Tooltip("피곤할 때 가장자리 흐림 (CanvasGroup)")] public CanvasGroup vignette;
         bool shopOpen;
+        bool scheduleOpen;
         string shopSlot;
         string careMode;   // null / food / life
         readonly List<string> careKeys = new List<string>();
         readonly List<ShopItemCfg> shopItems = new List<ShopItemCfg>();
 
-        public void OnEnter() { shopOpen = false; careMode = null; }
+        public void OnEnter() { shopOpen = false; careMode = null; scheduleOpen = false; }
 
         GameState S { get { return Game.I.S; } }
         static GameConfig Cfgx { get { return GameConfig.Instance; } }
@@ -36,7 +38,7 @@ namespace StockGame
             careKeys.Clear();
             if (careMode == "food") { foreach (var kv in Cfg.O("balance", "condition.items")) if (J.B(kv.Value, "is_meal", false)) careKeys.Add(kv.Key); }
             else if (careMode == "life") { foreach (var kv in Cfg.O("balance", "happiness.life_actions")) careKeys.Add(kv.Key); }
-            else if (careMode == "job") careKeys.AddRange(Game.JobKinds);
+            else if (careMode == "job") careKeys.AddRange(Game.I.TodayJobs());
             shopItems.Clear();
             if (Cfgx != null)
             {
@@ -60,6 +62,7 @@ namespace StockGame
             var g = Game.I;
             if (S == null) return null;
             if (key.StartsWith("slotname:")) { var it = Equipped(key.Substring(9)); return it != null ? it.name : ""; }
+            if (key.StartsWith("sch_")) return ScheduleText(key);
             switch (key)
             {
                 case "day_phase": return S.Day + "일차 · " + (S.Phase == "morning" ? "아침" : (S.Phase == "evening" ? "저녁" : "밤"));
@@ -80,9 +83,14 @@ namespace StockGame
                 case "standing_label": return "윤서하 입상 (" + GameRoot.I.CurrentExpression() + ")";
                 case "bubble_text": return GameRoot.I.BubbleText ?? "";
                 case "shop_cash": return "현금 " + Fmt.Won(S.Cash);
-                case "door_label": return S.Phase == "morning" ? "편의점 출근" : "문";
+                case "door_label": return S.Phase == "morning" ? "아침 알바 (" + g.ScheduleLabel(S.Day, true) + ")" : "문";
                 case "bed_label": return S.Phase == "night" ? "잠자기" : "침대";
-                case "sleep_label": return "잠자기 → " + (S.Day + 1) + "일차";
+                case "sleep_label": return "잠자기 → " + (S.Day + 1) + "일차  (내일 " + g.ScheduleLabel(S.Day + 1, true) + ")";
+                case "job_label":
+                    {
+                        var jobs = g.TodayJobs();
+                        return jobs.Count > 1 ? "아침 알바 고르기 (" + g.ScheduleLabel(S.Day, true) + ")" : "아침 알바: " + g.JobName(jobs[0]);
+                    }
                 case "meet_label": { var m = g.AvailableMeeting(); return m != null ? m.buttonLabel : ""; }
                 case "guide_title": return "오늘 할 일  " + g.GuideDoneCount() + "/" + g.GuideSteps().Count;
                 case "guide_now": { var st = g.CurrentGuideStep(); return st != null ? "▶ " + st.Label : "오늘 할 일을 모두 마쳤어요."; }
@@ -106,15 +114,15 @@ namespace StockGame
                     return "컴퓨터 켜기 (기록 보기)";
                 case "food_label": return g.MealDoneToday() ? "식사 완료" : "식사하기 (아직 안 먹음)";
                 case "life_label": return string.IsNullOrEmpty(S.Today.LifeAction) ? "생활 행동 (산책·휴식·취미)" : "생활 행동 완료";
-                case "care_title": return careMode == "food" ? "오늘의 식사" : careMode == "job" ? "오늘 아침 알바" : "마감 후 생활 행동";
+                case "care_title": return careMode == "food" ? "오늘의 식사" : careMode == "job" ? "오늘 아침 알바 (근무표에서 고르는 날)" : "마감 후 생활 행동";
                 case "care_note":
-                    if (careMode == "job") return "아침에는 하나만 할 수 있어요. 끝까지 근무하면 실수해도 기본급은 받아요.";
+                    if (careMode == "job") return "오늘은 근무표에 두 가지가 있어요. 하나만 할 수 있고, 끝까지 근무하면 실수해도 기본급은 받아요.";
                     if (careMode == "food") return g.MealDoneToday() ? "오늘 기본 식사는 이미 했어요. 하루에 한 종류만 먹을 수 있어요." : "하루 한 번, 한 종류만 먹을 수 있어요. 안 먹고 자면 행복도가 6 줄어요. 비상식은 무료예요.";
                     return string.IsNullOrEmpty(S.Today.LifeAction) ? "하루에 하나만 고를 수 있어요." : "오늘 생활 행동은 이미 했어요.";
                 case "ci_name": { if (careMode == "job") return JobAt(c) != null ? g.JobName(JobAt(c)) : ""; var it = CareAt(c); return it != null ? J.S(it, "name", "") : ""; }
                 case "ci_desc":
                     {
-                        if (careMode == "job") { var k = JobAt(c); return k == null ? "" : g.JobUnlocked(k) ? JobDesc(k) : g.JobLockHint(k); }
+                        if (careMode == "job") { var k = JobAt(c); return k == null ? "" : JobDesc(k); }
                         var it = CareAt(c); return it != null ? J.S(it, "description", "") : "";
                     }
                 case "ci_effect":
@@ -128,7 +136,7 @@ namespace StockGame
                     }
                 case "ci_price":
                     {
-                        if (careMode == "job") { var k = JobAt(c); return k == null ? "" : g.JobUnlocked(k) ? "완료 " + JobCount(k) + "회" : "잠김"; }
+                        if (careMode == "job") { var k = JobAt(c); return k == null ? "" : "완료 " + JobCount(k) + "회"; }
                         var it = CareAt(c); if (it == null) return ""; long p = J.L(it, "price", 0); return p > 0 ? Fmt.Won(p) : "무료";
                     }
                 case "slot_name": return Cfgx != null && c.Index < Cfgx.shop.slots.Count ? Cfgx.shop.slots[c.Index].name : "";
@@ -168,12 +176,13 @@ namespace StockGame
         string JobDesc(string k)
         {
             if (k == "store") return "손님 상품을 스캔하고 결제·거스름돈을 처리해요.";
+            if (k == "construction") return Cfg.S("job", "construction.description", "자재를 지고 공사장 길을 날라요.");
             return Cfg.S("job", k + ".description", "");
         }
 
         bool CareCanUse(Ctx c)
         {
-            if (careMode == "job") { var k = JobAt(c); return k != null && S.Phase == "morning" && !S.Today.JobDone && Game.I.JobUnlocked(k); }
+            if (careMode == "job") { var k = JobAt(c); return k != null && S.Phase == "morning" && !S.Today.JobDone && Game.I.JobScheduledToday(k); }
             var it = CareAt(c);
             if (it == null) return false;
             if (S.Cash < J.L(it, "price", 0)) return false;
@@ -184,6 +193,8 @@ namespace StockGame
         public override bool Flag(string key, Ctx c)
         {
             if (S == null) return false;
+            if (key.StartsWith("sch_today:")) { int i; return int.TryParse(key.Substring(10), out i) && ScheduleFirstDay() + i == S.Day; }
+            if (key.StartsWith("sch_choice:")) { int i; return int.TryParse(key.Substring(11), out i) && Game.I.JobsOn(ScheduleFirstDay() + i).Count > 1; }
             if (key.StartsWith("slot_visible:"))
             {
                 string slot = key.Substring(13);
@@ -204,6 +215,7 @@ namespace StockGame
                 case "bubble": return GameRoot.I.BubbleVisible;
                 case "shop_open": return shopOpen;
                 case "care_open": return careMode != null;
+                case "schedule_open": return scheduleOpen;
                 case "ci_can": return CareCanUse(c);
                 case "life_allowed": return S.Phase == "night";
                 // 장이 열려 있는 동안 집에서는 쇼핑을 숨긴다 (시장은 정지 상태)
@@ -229,6 +241,15 @@ namespace StockGame
 
         public override string ColorKey(string key, Ctx c)
         {
+            if (key.StartsWith("sch_color:"))
+            {
+                if (S == null) return null;
+                int i; if (!int.TryParse(key.Substring(10), out i)) return null;
+                int day = ScheduleFirstDay() + i;
+                if (day < S.Day || (day == S.Day && S.Today.JobDone)) return "panel_alt";
+                var jobs = Game.I.JobsOn(day);
+                return jobs.Count > 1 ? "#F3ECFF" : JobColor(jobs[0]);
+            }
             if (key == "loan_color") return S != null && S.Loan != null && S.Loan.Overdue ? "danger" : "text";
             if (key == "happiness_color") return S == null ? null : (S.Happiness >= 40 ? "mint" : (S.Happiness >= 20 ? "warning" : "danger"));
             return null;
@@ -277,6 +298,8 @@ namespace StockGame
                 case "sleep":
                 case "hot_bed": OnBed(); break;
                 case "open_shop": shopOpen = true; break;
+                case "open_schedule": scheduleOpen = true; careMode = null; break;
+                case "close_schedule": scheduleOpen = false; break;
                 case "open_food": careMode = "food"; break;
                 case "open_life": careMode = "life"; break;
                 case "close_care": careMode = null; break;
@@ -320,13 +343,66 @@ namespace StockGame
             });
         }
 
-        /// <summary>아침 알바 고르기: 해금된 알바가 하나뿐이면 바로 편의점으로.</summary>
+        /// <summary>아침 알바: 근무표의 그날 칸이 하나면 바로 그 알바로, 고르는 날이면 둘 중 고르기.</summary>
         void GoJob()
         {
-            int unlocked = 0;
-            foreach (var k in Game.JobKinds) if (Game.I.JobUnlocked(k)) unlocked++;
-            if (unlocked <= 1 && S.Day < Cfg.I("job", "delivery.unlock_day", 3)) { StartJob("store"); return; }
+            var jobs = Game.I.TodayJobs();
+            if (jobs.Count <= 1) { StartJob(jobs.Count == 1 ? jobs[0] : "store"); return; }
             careMode = "job";
+        }
+
+        // ───────────────────────── 주간 근무표 ─────────────────────────
+
+        /// <summary>보여 줄 주의 첫날. 밤에는 다음 날이 속한 주를 보여 준다 (7일차 밤이면 다음 주 표).</summary>
+        int ScheduleFirstDay()
+        {
+            int day = S.Phase == "night" ? S.Day + 1 : S.Day;
+            return Game.WeekFirstDay(Game.WeekOf(day));
+        }
+
+        static string JobColor(string k)
+        {
+            switch (k)
+            {
+                case "construction": return "#FFF1D6";
+                case "delivery": return "#E3F4FF";
+                case "tutor": return "#E9F8EE";
+            }
+            return "#FFE9EE";
+        }
+
+        string ScheduleText(string key)
+        {
+            var g = Game.I;
+            int first = ScheduleFirstDay();
+            if (key == "sch_title") return Cfg.S("job", "schedule.title", "이번 주 근무표") + "  ·  " + (Game.WeekOf(first) + 1) + "주차 (" + first + "~" + (first + Game.WeekDays - 1) + "일차)";
+            if (key == "sch_note") return Cfg.S("job", "schedule.note", "");
+            int colon = key.IndexOf(':');
+            int i;
+            if (colon < 0 || !int.TryParse(key.Substring(colon + 1), out i)) return "";
+            int day = first + i;
+            string kind = key.Substring(0, colon);
+            var jobs = g.JobsOn(day);
+            switch (kind)
+            {
+                case "sch_day": return day + "일차" + (day == S.Day ? "  · 오늘" : (day == S.Day + 1 ? "  · 내일" : ""));
+                case "sch_jobs": return jobs.Count > 1 ? string.Join("\n또는 ", NamesOf(jobs)) : g.JobName(jobs[0]);
+                case "sch_info":
+                    {
+                        if (jobs.Count > 1) return "둘 중 하나를 골라요";
+                        var k = jobs[0];
+                        return "최대 " + Fmt.Won(g.JobBasePay(k) + g.JobBonusCap(k)) + "\n컨디션 −" + g.JobConditionCost(k).ToString("0");
+                    }
+                case "sch_state": return g.ScheduleDoneLabel(day) ?? "";
+            }
+            return "";
+        }
+
+        string[] NamesOf(List<string> jobs)
+        {
+            var r = new string[jobs.Count];
+            for (int i = 0; i < jobs.Count; i++) r[i] = Game.I.JobName(jobs[i]);
+            return r;
         }
 
         void StartJob(string kind)
@@ -334,6 +410,7 @@ namespace StockGame
             var root = GameRoot.I;
             if (kind == "delivery" && root.delivery != null) { root.Go(ScreenId.Delivery); root.delivery.Begin(); return; }
             if (kind == "tutor" && root.tutor != null) { root.Go(ScreenId.Tutor); root.tutor.Begin(); return; }
+            if (kind == "construction" && root.construction != null) { root.Go(ScreenId.Construction); root.construction.Begin(); return; }
             root.Go(ScreenId.Job);
             root.job.Begin();
         }

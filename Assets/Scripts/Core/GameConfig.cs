@@ -456,7 +456,7 @@ namespace StockGame
         [Label("설명")] public string description = "작은 동네 지도에서 길을 골라 주문을 마감 전에 배달해요.";
         [Label("방법 안내"), TextArea(2, 5)] public string howto = "갈림길에서 다음 교차로를 눌러 이동해요. 가게(편의점 아이콘)를 지나면 새 주문을 싣고, 목적지에 닿으면 실은 주문을 배달해요. 공사 구간은 느리니 돌아갈지 고르세요. 끝까지 근무하면 기본급은 보장돼요.";
         [Label("해금 일차")] public int unlockDay = 3;
-        [Label("해금에 필요한 알바 완료 횟수")] public int unlockJobsDone = 1;
+        [Label("해금에 필요한 알바 완료 횟수", "주간 근무표에서는 쓰지 않음")] public int unlockJobsDone = 0;
         [Label("제한 시간 (초)")] public float durationSeconds = 75;
         [Label("기본급")] public long basePay = 45000;
         [Label("정시 배송 보너스")] public long onTimeBonus = 10000;
@@ -490,13 +490,53 @@ namespace StockGame
         [Label("한 줄 해설")] public string hint;
     }
 
+    [Serializable] public class ConstructionJobCfg
+    {
+        [Label("이름")] public string name = "공사장 일용직";
+        [Label("설명")] public string description = "자재를 지고 공사장 길을 날라요. 많이 질수록 많이 벌지만 휘청이기 쉬워요.";
+        [Label("방법 안내"), TextArea(2, 5)] public string howto = "자재 더미에서 몇 포대를 질지 고르면 작업 지점까지 걸어가요. 2포대 이상이면 중간에 휘청이는데, 왕복하는 표시가 초록 구간에 들어올 때 「버티기」(Space)를 누르세요. 놓치면 짐을 떨어뜨려요. 현장 체력이 모자라면 자재 더미에서 잠깐 숨을 골라요. 끝까지 근무하면 기본급은 보장돼요.";
+        [Label("해금 일차")] public int unlockDay = 2;
+        [Label("제한 시간 (초)")] public float durationSeconds = 75;
+        [Label("기본급")] public long basePay = 70000;
+        [Label("포대당 보너스")] public long bagBonus = 2500;
+        [Label("보너스 상한")] public long bonusCap = 45000;
+        [Label("컨디션 소모")] public float conditionCost = 28;
+        [Label("이동 시간 (초, 1·2·3포대)")] public List<float> walkSeconds = new List<float> { 3.0f, 4.0f, 5.2f };
+        [Label("빈손 복귀 (초)")] public float returnSeconds = 1.6f;
+        [Label("현장 체력 최대")] public float staminaMax = 100;
+        [Label("현장 체력 소모 (1·2·3포대)")] public List<float> staminaCost = new List<float> { 15, 36, 45 };
+        [Label("쉬는 동안 초당 회복")] public float staminaRegen = 9;
+        [Label("휘청임 횟수 (1·2·3포대)")] public List<int> wobbleCount = new List<int> { 0, 1, 2 };
+        [Label("버티기 초록 구간 폭 (1·2·3포대)")] public List<float> wobbleZone = new List<float> { 0.34f, 0.26f, 0.18f };
+        [Label("표시가 한 번 지나가는 시간 (초)")] public float wobbleSweepSeconds = 0.9f;
+        [Label("놓치기 전 지나가는 횟수")] public int wobbleMaxSweeps = 3;
+        [Label("떨어뜨린 뒤 멈춤 (초)")] public float dropStunSeconds = 1.2f;
+        [Label("배경")] public Sprite background;
+        [Label("자재 더미")] public Sprite pile;
+        [Label("포대 하나")] public Sprite bag;
+        [Label("작업 지점")] public Sprite platform;
+        [Label("일하는 서하 (짐을 진 모습)")] public Sprite worker;
+        [Label("일하는 서하 (빈손)")] public Sprite workerEmpty;
+        [Label("먼지·땀 효과")] public Sprite puff;
+    }
+
+    [Serializable] public class JobScheduleCfg
+    {
+        [Label("한 주 일수")] public int weekDays = 7;
+        [Label("한 주의 고르는 날 수", "그날은 두 알바 중 하나")] public int choiceDaysPerWeek = 2;
+        [Label("같은 알바 최대 연속 일수")] public int maxSameStreak = 2;
+        [Label("1일차 고정 알바")] public string firstDayKind = "store";
+        [Label("근무표 제목", "배정 주체가 정해지면 바꾼다")] public string title = "이번 주 근무표";
+        [Label("근무표 안내"), TextArea(1, 3)] public string note = "미리 정해진 이번 주 아침 알바예요. 고르는 날은 둘 중 하나를 하고, 쉬는 건 언제든 할 수 있어요.";
+    }
+
     [Serializable] public class TutorJobCfg
     {
         [Label("이름")] public string name = "과외";
         [Label("설명")] public string description = "성인 수강생의 풀이에서 틀린 줄을 찾고 설명해요.";
         [Label("방법 안내"), TextArea(2, 5)] public string howto = "수강생 풀이에서 틀린 줄을 고르고, 맞는 설명 카드를 고른 뒤 확인 문제를 풀어요. 설명과 확인 문제를 모두 맞히면 세트 보너스를 받아요. 틀리면 한 줄 해설을 보고 다음 세트로 넘어가요.";
         [Label("해금 일차")] public int unlockDay = 5;
-        [Label("해금에 필요한 알바 완료 횟수")] public int unlockJobsDone = 3;
+        [Label("해금에 필요한 알바 완료 횟수", "주간 근무표에서는 쓰지 않음")] public int unlockJobsDone = 0;
         [Label("제한 시간 (초)")] public float durationSeconds = 90;
         [Label("기본급")] public long basePay = 50000;
         [Label("세트 보너스")] public long setBonus = 10000;
@@ -521,6 +561,8 @@ namespace StockGame
         [Label("오답 뒤 입력 잠금 (초)")] public float wrongInputLockSeconds = 0.6f;
         [Label("배달 알바", "하루 플레이 상세 설계 3장")] public DeliveryJobCfg delivery = new DeliveryJobCfg();
         [Label("과외 알바", "하루 플레이 상세 설계 3장")] public TutorJobCfg tutor = new TutorJobCfg();
+        [Label("공사장 일용직", "하루 플레이 상세 설계 3장")] public ConstructionJobCfg construction = new ConstructionJobCfg();
+        [Label("주간 근무표", "하루 플레이 상세 설계 3장")] public JobScheduleCfg schedule = new JobScheduleCfg();
         [Label("알바 컨디션 소모")] public float conditionCost = 10;
         [Label("손님 인내심 (초)")] public Vector2 customerPatienceSeconds = new Vector2(14, 20);
         [Label("다음 손님까지 (초)")] public float nextCustomerDelay = 0.6f;

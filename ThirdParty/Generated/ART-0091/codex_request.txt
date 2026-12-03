@@ -1,0 +1,16 @@
+너는 Unity 2D 게임 프로젝트의 이미지 생성 단계만 맡는다.
+내장 이미지 생성 도구(image_gen)로 아래 요청에 맞는 이미지를 정확히 2장 만든다.
+
+규칙:
+- 저장소의 파일을 만들거나 고치지 않는다. 셸 명령도 실행하지 않는다.
+- 코드로 그린 그림, 다른 도구, 다운로드 같은 대체 수단을 쓰지 않는다. image_gen이 실패하면 실패했다고만 답한다.
+- 첨부 이미지는 참고 자료다. 역할은 요청문에 적힌 대로만 쓴다.
+- 이미지 안에 실제 UI 글자, 숫자, 가격, 차트, 로고, 워터마크를 그리지 않는다(요청문이 명시한 글자만 예외).
+- 배경은 완전히 투명한 RGBA PNG로 만든다. 체크무늬나 단색 배경을 그리지 않는다.
+- 목표 크기 1024x1536 (비율 2:3). 도구가 정확한 크기를 지원하지 않으면 가장 가까운 비율을 고르고 찌그러뜨리지 않는다.
+- 끝나면 생성한 이미지 파일의 절대 경로만 한 줄에 하나씩 답한다.
+
+요청 (ART-0091 / seoha_construction_walk / character_pose):
+Use case: the player character walking back empty-handed in a side-view construction-site carrying minigame. ONE portrait image, target 1024x1536, TRANSPARENT background.
+The SAME adult woman as the references (Yoon Seo-ha, 24 years old): keep her face, eye color, hairstyle and hair color exactly. Bright soft pastel Korean 2D anime life-sim game art matching the references: thin crisp dark linework, flat cel shading, milky white, mint, peach, powder blue, lavender and soft wood tones. No text, no letters, no logos, no watermark, no UI, no background.
+Full body, strict side view facing RIGHT, relaxed mid walking stride, arms swinging naturally, empty hands, a light cheerful expression. Same outfit as a construction day laborer: yellow safety hard hat, bright mint safety vest over a plain light grey long-sleeve t-shirt, practical beige work pants, work gloves and sturdy boots. Modest, practical outfit, non-sexualized, natural proportions matching the references. Thin dark outline, no ground shadow. Same scale and framing as a matching 'carrying a cement bag' pose (head near the top, boots near the bottom).

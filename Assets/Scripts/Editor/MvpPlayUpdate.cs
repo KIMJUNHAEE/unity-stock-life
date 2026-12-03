@@ -48,6 +48,9 @@ namespace StockGame.EditorTools
             var gr = Object.FindFirstObjectByType<GameRoot>();
             if (UIBuilder.AddDeliveryScreen(t, gr, cfg.job.delivery)) log.Add("알바: 배달 화면");
             if (UIBuilder.AddTutorScreen(t, gr, cfg.job.tutor)) log.Add("알바: 과외 화면");
+            if (UIBuilder.AddConstructionScreen(t, gr, cfg.job.construction)) log.Add("알바: 공사장 일용직 화면");
+            if (UIBuilder.RenameJobBackButtons(t)) log.Add("알바 안내: 돌아가기 버튼");
+            if (UIBuilder.AddWeeklySchedule(t.Find("Screen_Home"))) log.Add("집: 주간 근무표");
             var jobLabel = t.Find("Screen_Home") != null ? FindChildDeep(t.Find("Screen_Home"), "Btn_Job/Label") : null;
             var jl = jobLabel != null ? jobLabel.GetComponent<UnityEngine.UI.Text>() : null;
             if (jl != null && jl.text.StartsWith("편의점 출근")) { Undo.RecordObject(jl, "label"); jl.text = "아침 알바 하러 가기"; }
@@ -404,6 +407,21 @@ namespace StockGame.EditorTools
             cfg.job.tutor.student = load(cfg.job.tutor.student, "Assets/Art/Characters/Customers/chr_baek_soeun_customer_v001.png");
             var after = new Object[] { dc.ground, dc.store, dc.apartment, dc.office, dc.house, dc.rider, dc.cone, cfg.job.tutor.background, cfg.job.tutor.student };
             for (int i = 0; i < before.Length; i++) if (before[i] != after[i]) { changed = true; }
+            // 공사장 일용직 (ART-0088~0091)
+            var cc = cfg.job.construction;
+            const string cdir = "Assets/Art/Jobs/Construction/";
+            var cb = new Object[] { cc.background, cc.pile, cc.bag, cc.platform, cc.worker, cc.workerEmpty, cc.puff };
+            cc.background = load(cc.background, cdir + "bg_construction_site_v001.png");
+            cc.pile = load(cc.pile, cdir + "icon_construction_pile_v001.png");
+            cc.bag = load(cc.bag, cdir + "icon_construction_bag_v001.png");
+            cc.platform = load(cc.platform, cdir + "icon_construction_platform_v001.png");
+            cc.worker = load(cc.worker, cdir + "chr_yoon_seoha_construction_carry_v001.png");
+            cc.workerEmpty = load(cc.workerEmpty, cdir + "chr_yoon_seoha_construction_walk_v001.png");
+            cc.puff = load(cc.puff, cdir + "icon_construction_puff_v001.png");
+            var ca = new Object[] { cc.background, cc.pile, cc.bag, cc.platform, cc.worker, cc.workerEmpty, cc.puff };
+            for (int i = 0; i < cb.Length; i++) if (cb[i] != ca[i]) { changed = true; }
+            // 근무표 방식에서는 완료 횟수 해금을 쓰지 않는다 (설정 에셋의 예전 값 정리)
+            if (cfg.job.delivery.unlockJobsDone != 0 || cfg.job.tutor.unlockJobsDone != 0) { cfg.job.delivery.unlockJobsDone = 0; cfg.job.tutor.unlockJobsDone = 0; changed = true; }
             return changed;
         }
 

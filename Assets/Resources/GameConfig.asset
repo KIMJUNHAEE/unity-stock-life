@@ -412,7 +412,7 @@ MonoBehaviour:
         \uACE0\uB974\uC138\uC694. \uB05D\uAE4C\uC9C0 \uADFC\uBB34\uD558\uBA74 \uAE30\uBCF8\uAE09\uC740
         \uBCF4\uC7A5\uB3FC\uC694."
       unlockDay: 3
-      unlockJobsDone: 1
+      unlockJobsDone: 0
       durationSeconds: 75
       basePay: 45000
       onTimeBonus: 10000
@@ -448,7 +448,7 @@ MonoBehaviour:
         \uBCF4\uB108\uC2A4\uB97C \uBC1B\uC544\uC694. \uD2C0\uB9AC\uBA74 \uD55C \uC904
         \uD574\uC124\uC744 \uBCF4\uACE0 \uB2E4\uC74C \uC138\uD2B8\uB85C \uB118\uC5B4\uAC00\uC694."
       unlockDay: 5
-      unlockJobsDone: 3
+      unlockJobsDone: 0
       durationSeconds: 90
       basePay: 50000
       setBonus: 10000
@@ -657,6 +657,61 @@ MonoBehaviour:
         - "1\uC2DC\uAC04 50\uBD84"
         - "2\uC2DC\uAC04 40\uBD84"
         hint: "0.1\uC2DC\uAC04\uC740 6\uBD84\uC774\uC5D0\uC694."
+    construction:
+      name: "\uACF5\uC0AC\uC7A5 \uC77C\uC6A9\uC9C1"
+      description: "\uC790\uC7AC\uB97C \uC9C0\uACE0 \uACF5\uC0AC\uC7A5 \uAE38\uC744
+        \uB0A0\uB77C\uC694. \uB9CE\uC774 \uC9C8\uC218\uB85D \uB9CE\uC774 \uBC8C\uC9C0\uB9CC
+        \uD718\uCCAD\uC774\uAE30 \uC26C\uC6CC\uC694."
+      howto: "\uC790\uC7AC \uB354\uBBF8\uC5D0\uC11C \uBA87 \uD3EC\uB300\uB97C \uC9C8\uC9C0
+        \uACE0\uB974\uBA74 \uC791\uC5C5 \uC9C0\uC810\uAE4C\uC9C0 \uAC78\uC5B4\uAC00\uC694.
+        2\uD3EC\uB300 \uC774\uC0C1\uC774\uBA74 \uC911\uAC04\uC5D0 \uD718\uCCAD\uC774\uB294\uB370,
+        \uC655\uBCF5\uD558\uB294 \uD45C\uC2DC\uAC00 \uCD08\uB85D \uAD6C\uAC04\uC5D0
+        \uB4E4\uC5B4\uC62C \uB54C \u300C\uBC84\uD2F0\uAE30\u300D(Space)\uB97C \uB204\uB974\uC138\uC694.
+        \uB193\uCE58\uBA74 \uC9D0\uC744 \uB5A8\uC5B4\uB728\uB824\uC694. \uD604\uC7A5
+        \uCCB4\uB825\uC774 \uBAA8\uC790\uB77C\uBA74 \uC790\uC7AC \uB354\uBBF8\uC5D0\uC11C
+        \uC7A0\uAE50 \uC228\uC744 \uACE8\uB77C\uC694. \uB05D\uAE4C\uC9C0 \uADFC\uBB34\uD558\uBA74
+        \uAE30\uBCF8\uAE09\uC740 \uBCF4\uC7A5\uB3FC\uC694."
+      unlockDay: 2
+      durationSeconds: 75
+      basePay: 70000
+      bagBonus: 2500
+      bonusCap: 45000
+      conditionCost: 28
+      walkSeconds:
+      - 3
+      - 4
+      - 5.2
+      returnSeconds: 1.6
+      staminaMax: 100
+      staminaCost:
+      - 15
+      - 36
+      - 45
+      staminaRegen: 9
+      wobbleCount: 000000000100000002000000
+      wobbleZone:
+      - 0.34
+      - 0.26
+      - 0.18
+      wobbleSweepSeconds: 0.9
+      wobbleMaxSweeps: 3
+      dropStunSeconds: 1.2
+      background: {fileID: 21300000, guid: 9b90ea33f29557e449fcf6f303126f31, type: 3}
+      pile: {fileID: 21300000, guid: 76924993ea58c3f46861076075883a7d, type: 3}
+      bag: {fileID: 21300000, guid: 8418ac8eb7d3e784eab1106ea6711495, type: 3}
+      platform: {fileID: 21300000, guid: f430cbe6b4626884486f0757a11a3ad2, type: 3}
+      worker: {fileID: 21300000, guid: 6c67b2b8f343aa34b986a0c05893ccf1, type: 3}
+      workerEmpty: {fileID: 21300000, guid: 0ae3336432d1cf94abdcbe4376c8fae1, type: 3}
+      puff: {fileID: 21300000, guid: 7758bbaac9be60941bc92667e312fa6a, type: 3}
+    schedule:
+      weekDays: 7
+      choiceDaysPerWeek: 2
+      maxSameStreak: 2
+      firstDayKind: store
+      title: "\uC774\uBC88 \uC8FC \uADFC\uBB34\uD45C"
+      note: "\uBBF8\uB9AC \uC815\uD574\uC9C4 \uC774\uBC88 \uC8FC \uC544\uCE68 \uC54C\uBC14\uC608\uC694.
+        \uACE0\uB974\uB294 \uB0A0\uC740 \uB458 \uC911 \uD558\uB098\uB97C \uD558\uACE0,
+        \uC26C\uB294 \uAC74 \uC5B8\uC81C\uB4E0 \uD560 \uC218 \uC788\uC5B4\uC694."
     conditionCost: 10
     customerPatienceSeconds: {x: 14, y: 20}
     nextCustomerDelay: 0.6
