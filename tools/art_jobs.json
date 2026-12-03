@@ -151,5 +151,217 @@
     ],
     "adopted_on": "2026-12-03",
     "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23ad4-7fe0-76e3-bd89-2e1884cace7f\\exec-8b51d86c-696b-4871-a4c7-e8f8bec0a0f3.png"
+  },
+  {
+    "id": "ART-0055",
+    "key": "cg_first_night_desk_surprised",
+    "kind": "cg",
+    "target": [
+      3840,
+      2160
+    ],
+    "alpha": false,
+    "path": "Assets/Art/Cutscenes/cg_first_night_desk_surprised_v001.png",
+    "references": [
+      "Assets/Art/Cutscenes/cg_first_night_desk_focus_v001.png",
+      "docs/concepts/chr_yoon_seoha_sheet_v001.png"
+    ],
+    "prompt": "Use case: expression variant of an existing game event CG (scene SCN_M01). EDIT Input 1, the approved base CG. Keep EVERYTHING identical to Input 1: exact composition and camera, framing, room, window, curtains, desk, chair, laptop, lamp, lighting and colors, her hair, outfit, body size and position, line style and rendering. Same 16:9 canvas, opaque. Input 2: Yoon Seoha character sheet = face identity reference only. Change ONLY her facial expression and the small body language described below. No text, numbers, UI or icons; the laptop screen stays a plain glow. Keep her face and hands above the bottom 22% of the frame.\nChange: Expression EX05 surprised: eyes open wider and brows lift, a small open 'oh' mouth, faint blush. Body: she pauses mid-motion, upper body straightens a little and leans slightly toward the screen, right hand stays on the mouse but frozen. Pleasant disbelief at an unexpected small result, not shock or fear.",
+    "status": "adopted",
+    "scene": "CS_first_profit",
+    "pose": "P03",
+    "expression": "EX05",
+    "mvp_expression": "surprised",
+    "review_notes": [
+      "Expression variant of ART-0051 (EX05) for CS_first_profit line 1."
+    ],
+    "actual_size": [
+      1672,
+      941
+    ],
+    "adopted_on": "2026-12-03",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23ae0-bb23-77d0-ad34-e88462a918ba\\exec-9e4aea13-2199-457a-aa0b-a85d70b9144b.png"
+  },
+  {
+    "id": "ART-0056",
+    "key": "cg_first_profit_dessert_compare",
+    "kind": "cg",
+    "target": [
+      3840,
+      2160
+    ],
+    "alpha": false,
+    "path": "Assets/Art/Cutscenes/cg_first_profit_dessert_compare_v001.png",
+    "references": [
+      "docs/concepts/chr_yoon_seoha_sheet_v001.png",
+      "Assets/Art/Cutscenes/cg_first_night_desk_focus_v001.png",
+      "Assets/Art/Backgrounds/bg_store_morning_v001.png"
+    ],
+    "prompt": "Use case: game event CG, base layer for scene CS_first_profit 'two desserts today'. ONE landscape 16:9 full-screen illustration, target 3840x2160, opaque.\nInput 1: Yoon Seoha character sheet = identity, outfit and line style. Input 2: approved night desk CG of Seoha = how she is rendered in event CGs (match this rendering, face and coloring). Input 3: the game's convenience store interior = store style reference only; show a different part of the store (the dessert fridge aisle) at night.\nBright soft pastel Korean 2D anime life-sim game art matching the supplied Yoon Seoha references exactly: same thin crisp dark linework, layered cel shading, blue-black layered shoulder-length hair with blue highlights and irregular bangs, gold-amber eyes, faint blush, adult 6.5-7 head proportions. Outfit unchanged from her references: near-white pale sky-blue short-sleeve round-neck T-shirt and blue indoor shorts with light-blue piping and front drawstring; for this outing she only adds plain white slide sandals. No jacket, no bag, no jewelry. Do not change her face, hair length or proportions. Original art; no copied characters, brands, logos, watermark.\nScene: late evening inside a small bright neighborhood convenience store, after she finished her day. She stands in front of a glass-door refrigerated dessert shelf. Camera at her eye level, medium shot from the hips up, 3/4 front view, shelf beside and behind her. Pose P04 small reward: she leans her upper body slightly toward the shelf, holding a plastic-packed slice of strawberry roll cake in her right hand and a small caramel pudding cup in her left hand, both raised near chest-to-chin height, comparing them. Her eyes look at the roll cake while the pudding waits in the other hand. Expression: playful hesitation (EX08 light): brows slightly asymmetric, lips gently pressed with a hint of a smile, cheeks faintly pink; enjoying the dilemma, not anxious.\nLighting: clean soft white store lighting with cool fridge glow on her face and hands, pastel milky white, mint and pale blue tones; dark blue night visible through a window at the far side.\nProducts and shelf: generic original packaging with NO readable text, logos, prices or brand marks; price tags blank. No other people. Keep her face, both hands and both desserts above the bottom 22% of the frame (dialogue box area): head in the upper half, hands around the middle. Correct hand anatomy holding the items.",
+    "status": "adopted",
+    "scene": "CS_first_profit",
+    "pose": "P04",
+    "expression": "EX08",
+    "mvp_expression": "",
+    "review_notes": [
+      "Base CG for CS_first_profit lines 2-3. Outing outfit adds only plain slide sandals (minor outfit proposal)."
+    ],
+    "actual_size": [
+      1672,
+      941
+    ],
+    "adopted_on": "2026-12-03",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23ae0-bb3d-7a31-aab6-128251da86f8\\exec-bbba9815-cd0c-48a8-91d2-de2ae1bfbfcd.png"
+  },
+  {
+    "id": "ART-0057",
+    "key": "cg_first_profit_dessert_small_joy",
+    "kind": "cg",
+    "target": [
+      3840,
+      2160
+    ],
+    "alpha": false,
+    "path": "Assets/Art/Cutscenes/cg_first_profit_dessert_small_joy_v001.png",
+    "references": [
+      "Assets/Art/Cutscenes/cg_first_profit_dessert_compare_v001.png",
+      "docs/concepts/chr_yoon_seoha_sheet_v001.png"
+    ],
+    "prompt": "Use case: expression variant of an existing game event CG (scene CS_first_profit). EDIT Input 1, the approved base CG. Keep EVERYTHING identical to Input 1: exact composition and camera, framing, the convenience store aisle, fridges, desserts on the shelves, plant, window, lighting and colors, her hair, outfit, body size and position, the strawberry roll cake pack and the pudding cup, line style and rendering. Same 16:9 canvas, opaque. Input 2: Yoon Seoha character sheet = face identity reference only. No text, numbers, logos or price marks; price tags stay blank. Keep her face, hands and both desserts above the bottom 22% of the frame.\nChange: she has decided to buy BOTH. Expression EX03 small private joy: outer corners of the eyes soften and curve, a small happy closed-mouth smile with both corners raised, cheeks a little pinker; restrained and warm, not ecstatic, mouth not wide open. Body: she brings the two desserts slightly closer together in front of her upper chest, head tilts a little to one side, shoulders lift lightly as if giving herself permission. Same hands holding the same items with correct anatomy.",
+    "status": "adopted",
+    "scene": "CS_first_profit",
+    "pose": "P04",
+    "expression": "EX03",
+    "mvp_expression": "happy",
+    "review_notes": [
+      "Expression variant of ART-0056 (EX03) for CS_first_profit line 3."
+    ],
+    "actual_size": [
+      1672,
+      941
+    ],
+    "adopted_on": "2026-12-03",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23ae4-d844-73e1-a3b8-2ab42fcf24ff\\exec-1e4486af-5d33-4440-b7be-bc8948e04007.png"
+  },
+  {
+    "id": "ART-0058",
+    "key": "cg_news_was_true_compare",
+    "kind": "cg",
+    "target": [
+      3840,
+      2160
+    ],
+    "alpha": false,
+    "path": "Assets/Art/Cutscenes/cg_news_was_true_compare_v001.png",
+    "references": [
+      "docs/concepts/chr_yoon_seoha_sheet_v001.png",
+      "Assets/Art/Cutscenes/cg_first_night_desk_focus_v001.png"
+    ],
+    "prompt": "Use case: game event CG, base layer for scene CS_news_was_true 'the news was true'. ONE landscape 16:9 full-screen illustration, target 3840x2160, opaque.\nInput 1: Yoon Seoha character sheet = identity, outfit, line style. Input 2: approved night desk CG = her event-CG rendering and the room, desk, laptop and lamp to keep.\nBright soft pastel Korean 2D anime life-sim game art matching the supplied Yoon Seoha references exactly: same thin crisp dark linework, layered cel shading, blue-black layered shoulder-length hair with blue highlights and irregular bangs, gold-amber eyes, faint blush, adult 6.5-7 head proportions, near-white pale sky-blue short-sleeve T-shirt and blue indoor shorts with light-blue piping and drawstring, barefoot. Do not change her face, hair, outfit or proportions. Original art; no brands, logos, watermark.\nCamera: G04 desk side view, closer than Input 2: seated eye level from her left-front side, medium close-up from the waist up, the laptop at frame right with its screen angled so only its glowing edge and a sliver of blank light show. Pose P07 screen comparison: she has turned her body slightly sideways toward the laptop, shoulders raised and tense, right index finger pointing at a spot on the screen as if comparing two places, left hand lifted off the mouse and hovering near the desk edge. Expression EX09 frustrated disbelief: brows drawn together, eyes re-checking the screen, lips slightly parted as if about to say something then stopping. Not crying, not angry shouting.\nSame small studio room, old desk, plain chair, modest older laptop and desk lamp as Input 2, at night: soft blue window shadows, warm lamp glow, cool screen light. Face and hands well lit. No readable text, numbers, charts, icons or interface anywhere; any visible screen area or paper is a plain blank glow or blank page. Keep her face, hands and key props above the bottom 22% of the frame (dialogue box). No other people.",
+    "status": "adopted",
+    "scene": "CS_news_was_true",
+    "pose": "P07",
+    "expression": "EX09",
+    "mvp_expression": "",
+    "review_notes": [
+      "Base CG for CS_news_was_true line 2 (compare); EX06 / deflated variants planned for lines 1 and 3."
+    ],
+    "actual_size": [
+      1672,
+      941
+    ],
+    "adopted_on": "2026-12-03",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23ae5-79b4-7d43-877a-be2eb641d7c3\\exec-534a45b9-8213-4dc0-a65e-7115837ac528.png"
+  },
+  {
+    "id": "ART-0059",
+    "key": "cg_first_repay_record",
+    "kind": "cg",
+    "target": [
+      3840,
+      2160
+    ],
+    "alpha": false,
+    "path": "Assets/Art/Cutscenes/cg_first_repay_record_v001.png",
+    "references": [
+      "docs/concepts/chr_yoon_seoha_sheet_v001.png",
+      "Assets/Art/Cutscenes/cg_first_night_desk_focus_v001.png"
+    ],
+    "prompt": "Use case: game event CG for scene CS_first_repay 'the number got smaller'. ONE landscape 16:9 full-screen illustration, target 3840x2160, opaque.\nInput 1: Yoon Seoha character sheet = identity, outfit, line style. Input 2: approved night desk CG = her event-CG rendering and the room, desk, laptop and lamp to keep.\nBright soft pastel Korean 2D anime life-sim game art matching the supplied Yoon Seoha references exactly: same thin crisp dark linework, layered cel shading, blue-black layered shoulder-length hair with blue highlights and irregular bangs, gold-amber eyes, faint blush, adult 6.5-7 head proportions, near-white pale sky-blue short-sleeve T-shirt and blue indoor shorts with light-blue piping and drawstring, barefoot. Do not change her face, hair, outfit or proportions. Original art; no brands, logos, watermark.\nCamera: low seated eye level, 3/4 front view, tight medium close-up from the chest up. FRAMING IS STRICT: the desk surface line sits at about 60% of the frame height; the notebook, the notice paper, the pen and both hands are all inside the band between 38% and 68% of the frame height, and NOTHING important is below 72% (that lower area is covered by the dialogue box). Her head is in the upper third. Leave only the desk edge and wood grain in the bottom quarter. The laptop is pushed a little aside and half closed. Pose P06 recording: she sits at the desk holding a printed loan repayment notice (blank paper, no readable text) flat with her left hand, and with a pen in her right hand she writes a short line in a small open notebook kept close to her body; eyes moving between the notice and the notebook. Expression EX10 quiet relief mixed with a tiny smile: eyelids soft, mouth corners lifted only slightly, shoulders relaxed, as if thinking 'it barely shows, but it went down'. Not a big celebration.\nSame small studio room, old desk, plain chair, modest older laptop and desk lamp as Input 2, at night: soft blue window shadows, warm lamp glow, cool screen light. Face and hands well lit. No readable text, numbers, charts, icons or interface anywhere; any visible screen area or paper is a plain blank glow or blank page. Keep her face, hands and key props above the bottom 22% of the frame (dialogue box). No other people.",
+    "status": "adopted",
+    "scene": "CS_first_repay",
+    "pose": "P06",
+    "expression": "EX10",
+    "mvp_expression": "normal",
+    "review_notes": [
+      "Single CG for both lines of CS_first_repay.",
+      "Regenerated: first 2 candidates placed hands and notebook inside the dialogue box area."
+    ],
+    "actual_size": [
+      1672,
+      941
+    ],
+    "adopted_on": "2026-12-03",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23ae9-31b1-7821-8eb7-fb5de0285176\\exec-be934790-956a-42e0-bc41-3917d0f9ddc9.png"
+  },
+  {
+    "id": "ART-0060",
+    "key": "cg_news_was_true_sad",
+    "kind": "cg",
+    "target": [
+      3840,
+      2160
+    ],
+    "alpha": false,
+    "path": "Assets/Art/Cutscenes/cg_news_was_true_sad_v001.png",
+    "references": [
+      "Assets/Art/Cutscenes/cg_news_was_true_compare_v001.png",
+      "docs/concepts/chr_yoon_seoha_sheet_v001.png"
+    ],
+    "prompt": "Use case: expression variant of an existing game event CG (scene CS_news_was_true). EDIT Input 1, the approved base CG. Keep EVERYTHING identical to Input 1: exact composition and camera, framing, room, window, curtains, desk, chair, laptop, mouse, lamp, lighting and colors, her hair, outfit, body size and position, line style. Same 16:9 canvas, opaque. Input 2: Yoon Seoha character sheet = face identity reference only. No text, numbers, UI or icons; screen stays a plain glow. Keep her face and hands above the bottom 28% of the frame.\nChange: Expression EX06 quietly disappointed: eyes lowered toward the desk, inner ends of the brows slightly raised, mouth closed and pressed. Body: shoulders drop, she lowers her pointing hand and rests that forearm on the desk, the other hand loosely on the desk edge. Swallowing the disappointment alone, no tears.",
+    "status": "adopted",
+    "scene": "CS_news_was_true",
+    "pose": "P07",
+    "expression": "EX06",
+    "mvp_expression": "sad",
+    "review_notes": [
+      "Expression variant of ART-0058 (EX06)."
+    ],
+    "actual_size": [
+      1672,
+      941
+    ],
+    "adopted_on": "2026-12-03",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23ae9-820b-72b1-90dc-e2d4036a35f4\\exec-30715c32-ff29-40b8-ac01-685798bf151a.png"
+  },
+  {
+    "id": "ART-0061",
+    "key": "cg_news_was_true_deflated",
+    "kind": "cg",
+    "target": [
+      3840,
+      2160
+    ],
+    "alpha": false,
+    "path": "Assets/Art/Cutscenes/cg_news_was_true_deflated_v001.png",
+    "references": [
+      "Assets/Art/Cutscenes/cg_news_was_true_compare_v001.png",
+      "docs/concepts/chr_yoon_seoha_sheet_v001.png"
+    ],
+    "prompt": "Use case: expression variant of an existing game event CG (scene CS_news_was_true). EDIT Input 1, the approved base CG. Keep EVERYTHING identical to Input 1: exact composition and camera, framing, room, window, curtains, desk, chair, laptop, mouse, lamp, lighting and colors, her hair, outfit, body size and position, line style. Same 16:9 canvas, opaque. Input 2: Yoon Seoha character sheet = face identity reference only. No text, numbers, UI or icons; screen stays a plain glow. Keep her face and hands above the bottom 28% of the frame.\nChange: Expression: deflated and drained (EX06 with EX07): heavy upper eyelids, unfocused gaze at the screen, lips slightly parted as if trailing off mid-sentence. Body: she leans back a little from the laptop, both hands have left the mouse and keyboard and rest limply on her lap edge or the desk edge (still above the bottom 28%), neck and shoulders sagging. No tears.",
+    "status": "adopted",
+    "scene": "CS_news_was_true",
+    "pose": "P07",
+    "expression": "EX06+EX07",
+    "mvp_expression": "tired",
+    "review_notes": [
+      "Expression variant of ART-0058 (EX06+EX07)."
+    ],
+    "actual_size": [
+      1672,
+      941
+    ],
+    "adopted_on": "2026-12-03",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23ae9-820b-7891-b93a-4c92031167cc\\exec-97b8406d-7a4e-46d9-a5ad-8052b4bbda25.png"
   }
 ]

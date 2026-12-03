@@ -1,0 +1,19 @@
+너는 Unity 2D 게임 프로젝트의 이미지 생성 단계만 맡는다.
+내장 이미지 생성 도구(image_gen)로 아래 요청에 맞는 이미지를 정확히 2장 만든다.
+
+규칙:
+- 저장소의 파일을 만들거나 고치지 않는다. 셸 명령도 실행하지 않는다.
+- 코드로 그린 그림, 다른 도구, 다운로드 같은 대체 수단을 쓰지 않는다. image_gen이 실패하면 실패했다고만 답한다.
+- 첨부 이미지는 참고 자료다. 역할은 요청문에 적힌 대로만 쓴다.
+- 이미지 안에 실제 UI 글자, 숫자, 가격, 차트, 로고, 워터마크를 그리지 않는다(요청문이 명시한 글자만 예외).
+- 불투명한 배경으로 만든다.
+- 목표 크기 3840x2160 (비율 16:9). 도구가 정확한 크기를 지원하지 않으면 가장 가까운 비율을 고르고 찌그러뜨리지 않는다.
+- 끝나면 생성한 이미지 파일의 절대 경로만 한 줄에 하나씩 답한다.
+
+요청 (ART-0056 / cg_first_profit_dessert_compare / cg):
+Use case: game event CG, base layer for scene CS_first_profit 'two desserts today'. ONE landscape 16:9 full-screen illustration, target 3840x2160, opaque.
+Input 1: Yoon Seoha character sheet = identity, outfit and line style. Input 2: approved night desk CG of Seoha = how she is rendered in event CGs (match this rendering, face and coloring). Input 3: the game's convenience store interior = store style reference only; show a different part of the store (the dessert fridge aisle) at night.
+Bright soft pastel Korean 2D anime life-sim game art matching the supplied Yoon Seoha references exactly: same thin crisp dark linework, layered cel shading, blue-black layered shoulder-length hair with blue highlights and irregular bangs, gold-amber eyes, faint blush, adult 6.5-7 head proportions. Outfit unchanged from her references: near-white pale sky-blue short-sleeve round-neck T-shirt and blue indoor shorts with light-blue piping and front drawstring; for this outing she only adds plain white slide sandals. No jacket, no bag, no jewelry. Do not change her face, hair length or proportions. Original art; no copied characters, brands, logos, watermark.
+Scene: late evening inside a small bright neighborhood convenience store, after she finished her day. She stands in front of a glass-door refrigerated dessert shelf. Camera at her eye level, medium shot from the hips up, 3/4 front view, shelf beside and behind her. Pose P04 small reward: she leans her upper body slightly toward the shelf, holding a plastic-packed slice of strawberry roll cake in her right hand and a small caramel pudding cup in her left hand, both raised near chest-to-chin height, comparing them. Her eyes look at the roll cake while the pudding waits in the other hand. Expression: playful hesitation (EX08 light): brows slightly asymmetric, lips gently pressed with a hint of a smile, cheeks faintly pink; enjoying the dilemma, not anxious.
+Lighting: clean soft white store lighting with cool fridge glow on her face and hands, pastel milky white, mint and pale blue tones; dark blue night visible through a window at the far side.
+Products and shelf: generic original packaging with NO readable text, logos, prices or brand marks; price tags blank. No other people. Keep her face, both hands and both desserts above the bottom 22% of the frame (dialogue box area): head in the upper half, hands around the middle. Correct hand anatomy holding the items.

@@ -149,6 +149,13 @@ ART-0051: Assets/Art/Cutscenes/cg_first_night_desk_focus_v001.png
 ART-0052: Assets/Art/Cutscenes/cg_first_night_desk_tired_v001.png
 ART-0053: Assets/Art/Cutscenes/cg_first_night_desk_relief_v001.png
 ART-0054: Assets/Art/Cutscenes/cg_first_night_desk_small_joy_v001.png
+ART-0055: Assets/Art/Cutscenes/cg_first_night_desk_surprised_v001.png
+ART-0056: Assets/Art/Cutscenes/cg_first_profit_dessert_compare_v001.png
+ART-0057: Assets/Art/Cutscenes/cg_first_profit_dessert_small_joy_v001.png
+ART-0058: Assets/Art/Cutscenes/cg_news_was_true_compare_v001.png
+ART-0059: Assets/Art/Cutscenes/cg_first_repay_record_v001.png
+ART-0060: Assets/Art/Cutscenes/cg_news_was_true_sad_v001.png
+ART-0061: Assets/Art/Cutscenes/cg_news_was_true_deflated_v001.png
 Original output, exact prompt, references and hashes: ThirdParty/Generated/<AssetID>/provenance.json
 Release clearance is not established.
 

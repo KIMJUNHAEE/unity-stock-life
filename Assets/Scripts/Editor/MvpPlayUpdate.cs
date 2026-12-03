@@ -121,7 +121,7 @@ namespace StockGame.EditorTools
                 meetScene.useCharacterLayer = false;
                 changed = true;
             }
-            changed |= ApplyFirstNightCg(cfg, log);
+            changed |= ApplySceneCgs(cfg, log);
             bool hasMeeting = false;
             foreach (var m in cs.meetings) if (m != null && m.id == MeetingId) hasMeeting = true;
             if (!hasMeeting)
@@ -140,43 +140,65 @@ namespace StockGame.EditorTools
         const string CgFolder = "Assets/Art/Cutscenes/";
         const string NightBgPath = "Assets/Art/Backgrounds/bg_story_room_night_v001.png";
 
-        /// <summary>
-        /// 첫날 밤 장면에 전용 CG(책상 집중 + 표정 차분 3장, ART-0051~0054)를 연결한다.
-        /// 장면 그림이 비었거나 공용 밤 방 배경일 때만 바꾸고, 줄별 그림은 빈 칸만 채운다(사용자가 넣은 그림은 유지).
-        /// 줄의 표정으로 고르고, 표정이 없는 줄은 앞 줄의 그림을 이어 쓴다.
-        /// </summary>
-        public static bool ApplyFirstNightCg(GameConfig cfg, List<string> log)
+        /// <summary>전용 CG를 줄별로 붙일 장면. 파일명(확장자 제외)을 대사 줄 순서대로, null 은 앞 줄 그림을 이어 씀.</summary>
+        static readonly KeyValuePair<string, string[]>[] SceneCgs =
         {
-            var sc = cfg.Scene(DailySceneId);
-            if (sc == null) return false;
-            var focus = AssetDatabase.LoadAssetAtPath<Sprite>(CgFolder + "cg_first_night_desk_focus_v001.png");
-            if (focus == null) return false;
-            var byExpression = new Dictionary<string, Sprite>
+            new KeyValuePair<string, string[]>(DailySceneId, new[]
             {
-                { "tired", AssetDatabase.LoadAssetAtPath<Sprite>(CgFolder + "cg_first_night_desk_tired_v001.png") },
-                { "normal", AssetDatabase.LoadAssetAtPath<Sprite>(CgFolder + "cg_first_night_desk_relief_v001.png") },
-                { "focus", focus },
-                { "happy", AssetDatabase.LoadAssetAtPath<Sprite>(CgFolder + "cg_first_night_desk_small_joy_v001.png") },
-            };
+                "cg_first_night_desk_tired_v001", null, "cg_first_night_desk_relief_v001",
+                "cg_first_night_desk_focus_v001", "cg_first_night_desk_small_joy_v001"
+            }),
+            new KeyValuePair<string, string[]>("CS_first_profit", new[]
+            {
+                "cg_first_night_desk_surprised_v001", "cg_first_profit_dessert_compare_v001", "cg_first_profit_dessert_small_joy_v001"
+            }),
+            new KeyValuePair<string, string[]>("CS_news_was_true", new[]
+            {
+                "cg_news_was_true_sad_v001", "cg_news_was_true_compare_v001", "cg_news_was_true_deflated_v001"
+            }),
+            new KeyValuePair<string, string[]>("CS_first_repay", new[] { "cg_first_repay_record_v001" }),
+        };
+
+        /// <summary>
+        /// 전용 CG가 있는 장면에 줄별 그림을 연결한다. 파일이 하나라도 없으면 그 장면은 건너뛴다.
+        /// 장면 그림이 비었거나 공용 밤 방 배경일 때만 바꾸고(입상 레이어 끔), 줄 그림은 빈 칸만 채운다. 사용자가 넣은 그림은 유지.
+        /// </summary>
+        public static bool ApplySceneCgs(GameConfig cfg, List<string> log)
+        {
             bool changed = false;
             var nightBg = AssetDatabase.LoadAssetAtPath<Sprite>(NightBgPath);
-            if (sc.image == null || sc.image == nightBg)
+            foreach (var entry in SceneCgs)
             {
-                sc.image = focus;
-                sc.useCharacterLayer = false;
-                changed = true;
+                var sc = cfg.Scene(entry.Key);
+                if (sc == null) continue;
+                var sprites = new Sprite[entry.Value.Length];
+                bool missing = false;
+                for (int i = 0; i < sprites.Length; i++)
+                {
+                    if (entry.Value[i] == null) continue;
+                    sprites[i] = AssetDatabase.LoadAssetAtPath<Sprite>(CgFolder + entry.Value[i] + ".png");
+                    if (sprites[i] == null) missing = true;
+                }
+                if (missing || sprites.Length == 0 || sprites[0] == null) continue;
+                bool sceneChanged = false;
+                if (sc.image == null || sc.image == nightBg)
+                {
+                    sc.image = sprites[0];
+                    sc.useCharacterLayer = false;
+                    sceneChanged = true;
+                }
+                if (sc.useCharacterLayer) continue;
+                Sprite carry = sprites[0];
+                for (int i = 0; i < sc.lines.Count; i++)
+                {
+                    var line = sc.lines[i];
+                    if (line == null) continue;
+                    if (i < sprites.Length && sprites[i] != null) carry = sprites[i];
+                    if (line.image == null) { line.image = carry; sceneChanged = true; }
+                    else carry = line.image;
+                }
+                if (sceneChanged) { log.Add("전용 CG 연결: " + sc.title); changed = true; }
             }
-            if (sc.image != focus) return changed;
-            Sprite carry = focus;
-            foreach (var line in sc.lines)
-            {
-                if (line == null) continue;
-                Sprite pick;
-                if (!string.IsNullOrEmpty(line.expression) && byExpression.TryGetValue(line.expression, out pick) && pick != null) carry = pick;
-                if (line.image == null) { line.image = carry; changed = true; }
-                else carry = line.image;
-            }
-            if (changed) log.Add("첫날 밤 장면: 전용 CG 연결");
             return changed;
         }
 
