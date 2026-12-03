@@ -183,12 +183,29 @@ namespace StockGame
         public Dictionary<string, int> ItemUses = new Dictionary<string, int>();
         public List<string> CutscenesUnlocked = new List<string>();
         public string CutscenePlayed;
+
+        // ── 행복도·식사·생활 (하루 플레이 상세 설계 2장) ──
+        public double HappyMorning;                 // 기상 시 행복도
+        public long HappyBase;                      // 하루 기준 자금 B (기상 시 고정)
+        public double HappyPnl;                     // 보유 노출 가격 변화 − 매매 비용 누적 P
+        public double HappyPnlMin;                  // 장중 P 최솟값
+        public int HappyLossTier;                   // 이미 적용한 손실 구간
+        public double HappyNegUsed;                 // 오늘 소비한 감소 예산 (최대 30)
+        public Dictionary<string, double> HappyMarks = new Dictionary<string, double>();
+        public bool HappyProfitApplied, HappyCondEmptyApplied, HappyExtensionApplied, HappyRestApplied, HappyFurnitureApplied, HappyMealJudged;
+        public List<string> HappyLog = new List<string>();
+        public string MealKind;                     // 오늘 먹은 기본 식사 (비면 결식)
+        public string LifeAction;                   // 오늘 한 생활 행동 (산책·휴식·취미)
+        /// <summary>잠자리 판정(결식·밤 장면 선택)을 마쳤는지. 불러오기로 벌점·해금이 중복되지 않게 한다.</summary>
+        public bool NightPrepared;
+        public string NightStoryMilestone;
+        public bool NightCutsceneIsNew;
     }
 
     /// <summary>한 회차의 전체 진행 상태. 그대로 저장 파일이 된다.</summary>
     public class GameState
     {
-        public int SaveVersion = 2;
+        public int SaveVersion = 3;
         public ulong Seed;
         public int Day;
         public string Phase = "morning";   // morning / evening / night
@@ -220,6 +237,9 @@ namespace StockGame
         public Dictionary<string, int> ReadNewsTick = new Dictionary<string, int>();
 
         public double Condition = 100;
+        /// <summary>행복도 0~100 (새 회차 65). 이전 저장에 없으면 65로 시작.</summary>
+        public double Happiness = 65;
+        public int MissedMealStreak;
         public int DrainSuppressUntil;
         public int DrainReduceUntil;
         public double DrainReduceMult = 1;

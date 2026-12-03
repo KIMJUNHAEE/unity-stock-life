@@ -254,38 +254,133 @@ MonoBehaviour:
         effectText: "\uC2DC\uC7A5\uC774 \uBA48\uCD94\uACE0, \uD68C\uBCF5\uD558\uAC70\uB098
           \uC624\uB298 \uAC70\uB798\uB97C \uB9C8\uCCD0\uC57C \uD574\uC694."
       items:
+      - key: home_basic
+        name: "\uC9D1\uC758 \uBE44\uC0C1\uC2DD"
+        price: 0
+        restore: 8
+        limitPerNight: 1
+        description: "\uC9D1\uC5D0 \uB298 \uC788\uB294 \uAC04\uB2E8\uD55C \uBA39\uAC70\uB9AC.
+          \uBB34\uB8CC, \uD558\uB8E8 \uC2DD\uC0AC\uB85C \uC778\uC815."
+        reduceDrainTicks: 0
+        reduceDrainMult: 1
+        suppressDrainTicks: 0
+        repeatDecay: 1
+        isMeal: 1
+        happiness: 0
+        happinessFirstOnly: 0
+      - key: home_cooked
+        name: "\uAC04\uB2E8\uD55C \uC9D1\uBC25"
+        price: 6000
+        restore: 18
+        limitPerNight: 1
+        description: "\uBC25\uACFC \uBC18\uCC2C \uBA87 \uAC00\uC9C0."
+        reduceDrainTicks: 0
+        reduceDrainMult: 1
+        suppressDrainTicks: 0
+        repeatDecay: 1
+        isMeal: 1
+        happiness: 2
+        happinessFirstOnly: 0
       - key: snack
         name: "\uAC04\uC2DD"
         price: 2000
         restore: 8
         limitPerNight: 3
-        description: "\uC18C\uB7C9 \uC989\uC2DC \uD68C\uBCF5."
+        description: "\uC18C\uB7C9 \uC989\uC2DC \uD68C\uBCF5. \uC2DD\uC0AC\uB85C
+          \uCE58\uC9C0 \uC54A\uC544\uC694."
         reduceDrainTicks: 0
         reduceDrainMult: 1
         suppressDrainTicks: 0
         repeatDecay: 1
+        isMeal: 0
+        happiness: 1
+        happinessFirstOnly: 1
       - key: meal
-        name: "\uC2DD\uC0AC"
+        name: "\uB530\uB73B\uD55C \uC2DD\uC0AC"
         price: 9000
         restore: 25
         limitPerNight: 1
         description: "\uD06C\uAC8C \uD68C\uBCF5\uD558\uACE0 \uD55C\uB3D9\uC548 \uC18C\uBAA8\uAC00
-          \uC904\uC5B4\uC694. \uD558\uB8FB\uBC24 1\uD68C."
+          \uC904\uC5B4\uC694."
         reduceDrainTicks: 60
         reduceDrainMult: 0.6
         suppressDrainTicks: 0
         repeatDecay: 1
+        isMeal: 1
+        happiness: 4
+        happinessFirstOnly: 0
+      - key: delivery_fav
+        name: "\uC88B\uC544\uD558\uB294 \uBC30\uB2EC \uC74C\uC2DD"
+        price: 14000
+        restore: 25
+        limitPerNight: 1
+        description: "\uC624\uB298\uC740 \uBA39\uACE0 \uC2F6\uC740 \uAC78\uB85C."
+        reduceDrainTicks: 60
+        reduceDrainMult: 0.6
+        suppressDrainTicks: 0
+        repeatDecay: 1
+        isMeal: 1
+        happiness: 8
+        happinessFirstOnly: 0
       - key: energy_drink
         name: "\uC5D0\uB108\uC9C0 \uC74C\uB8CC"
         price: 3500
         restore: 0
         limitPerNight: 3
         description: "\uC7A0\uC2DC \uCEE8\uB514\uC158 \uAC10\uC18C\uB97C \uB9C9\uC544\uC694.
-          \uC5F0\uC18D\uC73C\uB85C \uB9C8\uC2E4\uC218\uB85D \uD6A8\uACFC\uAC00 \uC904\uC5B4\uC694."
+          \uC5F0\uC18D\uC73C\uB85C \uB9C8\uC2E4\uC218\uB85D \uD6A8\uACFC\uAC00 \uC904\uACE0,
+          \uC2DD\uC0AC\uB85C \uCE58\uC9C0 \uC54A\uC544\uC694."
         reduceDrainTicks: 0
         reduceDrainMult: 1
         suppressDrainTicks: 40
         repeatDecay: 0.5
+        isMeal: 0
+        happiness: 0
+        happinessFirstOnly: 0
+    happiness:
+      startValue: 65
+      maxValue: 100
+      dailyNegativeCap: 30
+      baseFloor: 60000
+      lossTiers:
+      - minRatio: 0.01
+        total: 2
+      - minRatio: 0.03
+        total: 5
+      - minRatio: 0.05
+        total: 9
+      - minRatio: 0.1
+        total: 15
+      - minRatio: 0.2
+        total: 22
+      profitRatio: 0.01
+      profitBonus: 4
+      restBonus: 6
+      missedMeal: 6
+      missedMealStreakDays: 3
+      missedMealStreakExtra: 4
+      conditionEmpty: 3
+      extension: 2
+      firstFurniture: 6
+      lifeActions:
+      - key: walk
+        name: "\uB3D9\uB124 \uC0B0\uCC45"
+        price: 0
+        condition: 5
+        happiness: 4
+        description: "\uBC24\uACF5\uAE30\uB97C \uB9C8\uC2DC\uBA70 \uD55C \uBC14\uD034."
+      - key: rest
+        name: "\uC9D1\uC5D0\uC11C \uAC00\uBCBC\uC6B4 \uD734\uC2DD"
+        price: 0
+        condition: 10
+        happiness: 3
+        description: "\uC74C\uC545\uC744 \uD2C0\uACE0 \uC7A0\uAE50 \uB204\uC6CC \uC788\uAE30."
+      - key: hobby
+        name: "\uCDE8\uBBF8 \uC2DC\uAC04"
+        price: 12000
+        condition: 0
+        happiness: 8
+        description: "\uC88B\uC544\uD558\uB294 \uC77C\uC5D0 \uC870\uAE08 \uC368 \uBCF4\uAE30."
     dev:
       hotReloadPollSeconds: 1
       debugPanel: 1
@@ -302,7 +397,9 @@ MonoBehaviour:
     bonusPerCustomer: 3000
     mistakePenalty: 1500
     perfectBonus: 5000
-    perfectMinCustomers: 3
+    perfectMinCustomers: 1
+    bonusCap: 30000
+    wrongInputLockSeconds: 0.6
     conditionCost: 10
     customerPatienceSeconds: {x: 14, y: 20}
     nextCustomerDelay: 0.6
@@ -371,19 +468,19 @@ MonoBehaviour:
       barcode: 8801099
     payments:
     - id: card
-      label: "\uCE74\uB4DC"
+      label: "\uCE74\uB4DC \uACB0\uC81C"
       lines:
       - "\uCE74\uB4DC\uB85C \uD560\uAC8C\uC694."
       - "\uCE74\uB4DC\uC694."
-      - "\uC774\uAC78\uB85C \uACC4\uC0B0\uD574 \uC8FC\uC138\uC694."
+      - "\uCE74\uB4DC\uB85C \uACC4\uC0B0\uD574 \uC8FC\uC138\uC694."
     - id: cash
-      label: "\uD604\uAE08"
+      label: "\uD604\uAE08 \uACB0\uC81C"
       lines:
       - "\uD604\uAE08\uC774\uC694."
       - "\uD604\uAE08\uC73C\uB85C \uB0BC\uAC8C\uC694."
       - "\uC794\uB3C8 \uC788\uC5B4\uC694? \uD604\uAE08\uC774\uC694."
     - id: mobile
-      label: "\uAC04\uD3B8\uACB0\uC81C"
+      label: "\uAC04\uD3B8\uACB0\uC81C (\uD3F0\xB7\uBC14\uCF54\uB4DC)"
       lines:
       - "\uD3F0\uC73C\uB85C \uACB0\uC81C\uD560\uAC8C\uC694."
       - "\uBC14\uCF54\uB4DC \uACB0\uC81C \uB418\uC8E0?"
@@ -1686,6 +1783,8 @@ MonoBehaviour:
         \uC804\uC785\uB2C8\uB2E4. \uC120\uD0DD\uC740 \uC774\uBC88 \uD68C\uCC28\uC5D0
         \uAE30\uB85D\uB429\uB2C8\uB2E4."
   shop:
+    roomDay: {fileID: 21300000, guid: 783e41923b76afb43b1a3ae9bbcf4c40, type: 3}
+    roomNight: {fileID: 21300000, guid: 90acf25c8cea22142aa482dc46548d2a, type: 3}
     slots:
     - id: desk
       name: "\uCC45\uC0C1"
@@ -1714,6 +1813,9 @@ MonoBehaviour:
       description: "\uB2E4\uB9AC\uAC00 \uC870\uAE08 \uD754\uB4E4\uB9AC\uB294 \uCCAB
         \uCC45\uC0C1."
       purchaseLine: 
+      roomHeight: 250
+      contentMin: {x: 0.12109375, y: 0.08105469}
+      contentMax: {x: 0.8782552, y: 0.8935547}
     - id: desk_wood
       slot: desk
       name: "\uC6D0\uBAA9 \uCC45\uC0C1"
@@ -1722,15 +1824,21 @@ MonoBehaviour:
       description: "\uBAA8\uB2C8\uD130\uC640 \uB178\uD2B8\uB97C \uAC19\uC774 \uC62C\uB824\uB3C4
         \uB109\uB109\uD55C \uCC45\uC0C1."
       purchaseLine: "\uD754\uB4E4\uB9AC\uC9C0 \uC54A\uB294 \uCC45\uC0C1\uC774\uB77C\uB2C8."
+      roomHeight: 262
+      contentMin: {x: 0.059895832, y: 0.076171875}
+      contentMax: {x: 0.9401042, y: 0.8828125}
     - id: desk_l
       slot: desk
       name: "\u3131\uC790 \uC791\uC5C5 \uCC45\uC0C1"
-      price: 320000
+      price: 600000
       image: {fileID: 21300000, guid: 9ccc3544f103b024795cce9d592fa320, type: 3}
       description: "\uC791\uC5C5 \uACF5\uAC04\uACFC \uC0DD\uD65C \uACF5\uAC04\uC774
         \uB098\uB258\uB294 \uD070 \uCC45\uC0C1."
       purchaseLine: "\uC5EC\uAE30\uC11C\uB294 \uC77C\uD558\uACE0, \uC800\uAE30\uC11C\uB294
         \uC26C\uACE0."
+      roomHeight: 270
+      contentMin: {x: 0.033854168, y: 0.107421875}
+      contentMax: {x: 0.96484375, y: 0.8222656}
     - id: pc_old_laptop
       slot: pc
       name: "\uC624\uB798\uB41C \uB178\uD2B8\uBD81"
@@ -1738,6 +1846,9 @@ MonoBehaviour:
       image: {fileID: 21300000, guid: 4c18cdb281a811a4489c7444c42a0921, type: 3}
       description: "\uD32C \uC18C\uB9AC\uAC00 \uC870\uAE08 \uD070 \uB178\uD2B8\uBD81."
       purchaseLine: 
+      roomHeight: 88
+      contentMin: {x: 0.075520836, y: 0.0390625}
+      contentMax: {x: 0.8730469, y: 0.9433594}
     - id: pc_monitor
       slot: pc
       name: "\uB178\uD2B8\uBD81 + \uBAA8\uB2C8\uD130"
@@ -1747,13 +1858,19 @@ MonoBehaviour:
         \uAC19\uC9C0\uB9CC \uB208\uC774 \uD3B8\uD558\uB2E4."
       purchaseLine: "\uD654\uBA74\uC774 \uCEE4\uC9C0\uB2C8 \uB9C8\uC74C\uB3C4 \uB113\uC5B4\uC9C0\uB294
         \uAE30\uBD84."
+      roomHeight: 150
+      contentMin: {x: 0.068359375, y: 0.083984375}
+      contentMax: {x: 0.9296875, y: 0.89453125}
     - id: pc_dual
       slot: pc
       name: "\uB4C0\uC5BC \uBAA8\uB2C8\uD130 \uC138\uD2B8"
-      price: 450000
+      price: 1200000
       image: {fileID: 21300000, guid: 9592e9e7bd364fc42a0be89c8ba137ce, type: 3}
       description: "\uBC29\uC5D0\uC11C \uAC00\uC7A5 \uB208\uC5D0 \uB744\uB294 \uC7A5\uBE44."
       purchaseLine: "\u2026\uC870\uAE08 \uD504\uB85C \uAC19\uC544 \uBCF4\uC774\uB098?"
+      roomHeight: 165
+      contentMin: {x: 0.053385418, y: 0.13574219}
+      contentMax: {x: 0.96809894, y: 0.80371094}
     - id: chair_cushion
       slot: chair
       name: "\uCFE0\uC158 \uC758\uC790"
@@ -1762,39 +1879,54 @@ MonoBehaviour:
       description: "\uC624\uB798 \uC549\uC544\uB3C4 \uB35C \uC544\uD508 \uC758\uC790."
       purchaseLine: "\uCC28\uD2B8\uB294 \uADF8\uB300\uB85C\uC778\uB370 \uD5C8\uB9AC\uB294
         \uD589\uBCF5\uD558\uB124."
+      roomHeight: 300
+      contentMin: {x: 0.10058594, y: 0.088541664}
+      contentMax: {x: 0.8623047, y: 0.87630206}
     - id: chair_ergonomic
       slot: chair
       name: "\uC778\uCCB4\uACF5\uD559 \uC758\uC790"
-      price: 260000
+      price: 250000
       image: {fileID: 21300000, guid: edcbc823fe5562943bfd8c8401459797, type: 3}
       description: "\uB4F1\uBC1B\uC774\uAC00 \uBAB8\uC744 \uBC1B\uCCD0 \uC8FC\uB294
         \uC758\uC790."
       purchaseLine: "\uC774\uAC8C \uC758\uC790\uC758 \uC138\uACC4\uAD6C\uB098."
+      roomHeight: 345
+      contentMin: {x: 0.111328125, y: 0.039713543}
+      contentMax: {x: 0.8701172, y: 0.93359375}
     - id: light_stand
       slot: light
       name: "\uC2A4\uD0E0\uB4DC \uC870\uBA85"
-      price: 25000
+      price: 80000
       image: {fileID: 21300000, guid: 6f1d06e97fe33dc49b257e3530a7b1d2, type: 3}
       description: "\uCC45\uC0C1 \uC704\uB97C \uB530\uB73B\uD558\uAC8C \uBE44\uCD94\uB294
         \uC791\uC740 \uC870\uBA85."
       purchaseLine: "\uBC29\uC774 \uC870\uAE08 \uB35C \uCC28\uAC00\uC6CC\uC84C\uC5B4."
+      roomHeight: 150
+      contentMin: {x: 0.09667969, y: 0.092447914}
+      contentMax: {x: 0.8701172, y: 0.89908856}
     - id: light_mood
       slot: light
       name: "\uBB34\uB4DC\uB4F1\uACFC \uC904\uC870\uBA85"
-      price: 70000
+      price: 150000
       image: {fileID: 21300000, guid: fa4bf5b38de305c47a32c668fba3bcc3, type: 3}
       description: "\uBC24 \uAC70\uB798\uAC00 \uB35C \uC678\uB85C\uC6CC\uC9C0\uB294
         \uBD88\uBE5B."
       purchaseLine: "\uC608\uC058\uB2E4\u2026 \uC774\uAC74 \uC0AC\uCE58 \uC544\uB2C8\uC57C.
         \uC544\uB9C8\uB3C4."
+      roomHeight: 175
+      contentMin: {x: 0.21036585, y: 0.10508757}
+      contentMax: {x: 0.7644817, y: 0.85404503}
     - id: deco_plant
       slot: deco
       name: "\uC791\uC740 \uD654\uBD84"
-      price: 15000
+      price: 30000
       image: {fileID: 21300000, guid: a52e6da4be527de44a1c3c268315cdae, type: 3}
       description: "\uBB3C\uB9CC \uC798 \uC8FC\uBA74 \uB9E4\uC77C \uC870\uAE08\uC529
         \uC790\uB780\uB2E4."
       purchaseLine: "\uB108\uB3C4 \uAC19\uC774 \uD06C\uC790."
+      roomHeight: 115
+      contentMin: {x: 0.16586922, y: 0.04704944}
+      contentMax: {x: 0.83094096, y: 0.9338118}
     - id: deco_plush
       slot: deco
       name: "\uD1A0\uB07C \uC778\uD615"
@@ -1803,6 +1935,9 @@ MonoBehaviour:
       description: "\uCC45\uC0C1 \uAD6C\uC11D\uC5D0\uC11C \uCC28\uD2B8\uB97C \uAC19\uC774
         \uBD10 \uC8FC\uB294 \uC778\uD615."
       purchaseLine: "\uC624\uB298\uBD80\uD130 \uC6B0\uB9AC \uD300\uC774\uC57C."
+      roomHeight: 95
+      contentMin: {x: 0.120414674, y: 0.045454547}
+      contentMax: {x: 0.85725677, y: 0.9106858}
   theme:
     gameTitle: "\uB450\uADFC\uB450\uADFC \uD2B8\uB808\uC774\uB529"
     gameSubtitle: 

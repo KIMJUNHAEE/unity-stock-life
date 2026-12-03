@@ -184,24 +184,45 @@ namespace StockGame
             var root = GameRoot.I;
             var cfg = GameConfig.Instance;
             var res = g.FinalizeSettlement();
+            foreach (var th in res.NewThemes)
+            {
+                var t = cfg != null ? cfg.Theme(th) : null;
+                root.Toast("새 컴퓨터 테마 해금: " + (t != null ? t.name : th));
+            }
+            root.Go(ScreenId.Home);
+            root.Toast(g.MealDoneToday() ? "생활 시간이에요. 가구·생활 행동을 고르고 잠자리에 들면 오늘 밤 장면이 이어져요."
+                                         : "생활 시간이에요. 아직 저녁을 안 먹었어요. 식사·생활 행동 뒤 잠자리에 들면 밤 장면이 이어져요.");
+        }
+
+        /// <summary>
+        /// 잠자리: 결식 판정 → 스토리 구간 → 밤 장면 → 다음 날. (하루 플레이 상세 설계 1장 순서)
+        /// 이미 판정한 날은 저장된 결과로 이어 간다.
+        /// </summary>
+        public static void GoToBed()
+        {
+            var g = Game.I;
+            var root = GameRoot.I;
+            var cfg = GameConfig.Instance;
+            var res = g.PrepareNight();
             foreach (var id in res.NewUnlocks)
             {
                 if (id == res.CutsceneId) continue;
                 var sc = cfg != null ? cfg.Scene(id) : null;
                 root.Toast("새 장면 해금: " + (sc != null ? sc.title : id) + " (밤의 기록에서 다시 보기)");
             }
-            foreach (var th in res.NewThemes)
-            {
-                var t = cfg != null ? cfg.Theme(th) : null;
-                root.Toast("새 컴퓨터 테마 해금: " + (t != null ? t.name : th));
-            }
             Action afterStory = () => PlayNightScene(res);
-            if (res.StoryMilestoneId != null)
+            if (res.StoryMilestoneId != null && !g.S.StoryChoices.ContainsKey(res.StoryMilestoneId))
             {
                 root.Go(ScreenId.Story);
                 root.story.Open(res.StoryMilestoneId, afterStory);
             }
             else afterStory();
+        }
+
+        static void WakeUp()
+        {
+            Game.I.Sleep();
+            GameRoot.I.Go(ScreenId.Home);
         }
 
         static void PlayNightScene(SettleResult res)
@@ -215,11 +236,11 @@ namespace StockGame
             bool seen = res.CutsceneId != null && g.Gallery.Entries.TryGetValue(res.CutsceneId, out entry) && entry.Seen;
             if (scene == null || (isDefault && g.Settings.SkipDefaultBedtime) || (!res.CutsceneIsNew && seen && g.Settings.AutoSkipSeenCutscenes))
             {
-                root.Go(ScreenId.Home);
+                WakeUp();
                 return;
             }
             root.Go(ScreenId.Cutscene);
-            root.cutscene.Play(scene, false, () => root.Go(ScreenId.Home));
+            root.cutscene.Play(scene, false, WakeUp);
         }
     }
 }

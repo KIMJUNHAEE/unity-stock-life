@@ -348,6 +348,18 @@
       "path": "Assets/Art/UI/Icons/ui_icon_journal_v001.png",
       "label": "투자일지 앱 아이콘",
       "placeholder_color": "#FFFFFFCC"
+    },
+    "bg_home_stage01_day": {
+      "path": "Assets/Art/Backgrounds/bg_home_stage01_day_v002.png",
+      "label": "집 낮 배경 (침대·문 포함)"
+    },
+    "bg_home_stage01_night": {
+      "path": "Assets/Art/Backgrounds/bg_home_stage01_night_v002.png",
+      "label": "집 밤 배경"
+    },
+    "job_counter_front": {
+      "path": "Assets/Art/Props/Store/prop_store_counter_front_v001.png",
+      "label": "편의점 계산대 앞면"
     }
   }
 }

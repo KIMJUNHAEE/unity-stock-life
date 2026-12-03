@@ -39,6 +39,10 @@ namespace StockGame.EditorTools
             if (UIBuilder.AddCutsceneScreen(t.Find("Screen_Cutscene"))) log.Add("컷신: 그림 속 화면 합성(차트·기사)");
             if (UIBuilder.AddJournalApp(t.Find("Screen_Desktop"))) log.Add("컴퓨터: 투자일지 앱");
             if (BindSiteLogos(t.Find("Screen_Desktop"))) log.Add("브라우저: 사이트 로고 연결");
+            if (UIBuilder.ReworkHomePanel(t.Find("Screen_Home"))) log.Add("집: 행복도·식사·생활 행동");
+            if (UIBuilder.ReworkRoom(t.Find("Screen_Home"), cfg.shop.roomDay)) log.Add("집: 방 배경·가구 바닥 기준 배치");
+            if (UIBuilder.AddPauseCover(t.Find("Screen_Desktop"))) log.Add("컴퓨터: 장중 정지 화면");
+            if (UIBuilder.ReworkJobScreen(t.Find("Screen_Job"), AssetDatabase.LoadAssetAtPath<Sprite>(CounterFrontPath))) log.Add("편의점: 계산대·타이머·결제 안내");
 
             GameConfig.NotifyChanged();
             EditorSceneManager.MarkSceneDirty(ui.scene);
@@ -138,6 +142,7 @@ namespace StockGame.EditorTools
             changed |= EnsureJournalApp(cfg, log);
             changed |= EnsureSceneTuning(cfg, log);
             changed |= EnsureSiteLogos(cfg, log);
+            changed |= EnsureDailyPlay(cfg, log);
             changed |= EnsureBrowseTutorial(cfg, log);
             changed |= UpgradeLineImage(cfg, FirstGoalB, "cg_first_goal_b_sticker_v001", "cg_first_goal_b_sticker_v002", log);
             bool hasMeeting = false;
@@ -256,6 +261,95 @@ namespace StockGame.EditorTools
                         log.Add("다음 집에서는: 조건을 생활 진척액으로");
                         changed = true;
                     }
+            return changed;
+        }
+
+        const string RoomDayPath = "Assets/Art/Backgrounds/bg_home_stage01_day_v002.png";
+        const string RoomNightPath = "Assets/Art/Backgrounds/bg_home_stage01_night_v002.png";
+        const string CounterFrontPath = "Assets/Art/Props/Store/prop_store_counter_front_v001.png";
+
+        /// <summary>
+        /// 하루 플레이 상세 설계(2026-12-03): 음식 품목(비상식·집밥·배달), 편의점 결제 대사·보너스 규칙,
+        /// 방 배경과 가구 그림 내용 영역·방에서 보일 높이. 사용자가 이미 고친 값은 덮지 않는다.
+        /// </summary>
+        static bool EnsureDailyPlay(GameConfig cfg, List<string> log)
+        {
+            bool changed = false;
+            var items = cfg.balance.condition.items;
+            System.Func<string, RecoveryItemCfg> find = k => items.Find(x => x != null && x.key == k);
+            if (find("home_basic") == null)
+            {
+                items.Insert(0, new RecoveryItemCfg { key = "home_basic", name = "집의 비상식", price = 0, restore = 8, limitPerNight = 1, isMeal = true, description = "집에 늘 있는 간단한 먹거리. 무료, 하루 식사로 인정." });
+                items.Insert(1, new RecoveryItemCfg { key = "home_cooked", name = "간단한 집밥", price = 6000, restore = 18, limitPerNight = 1, isMeal = true, happiness = 2, description = "밥과 반찬 몇 가지." });
+                var meal = find("meal");
+                if (meal != null) { meal.name = "따뜻한 식사"; meal.isMeal = true; meal.happiness = 4; meal.description = "크게 회복하고 한동안 소모가 줄어요."; }
+                items.Insert(meal != null ? items.IndexOf(meal) + 1 : 2, new RecoveryItemCfg { key = "delivery_fav", name = "좋아하는 배달 음식", price = 14000, restore = 25, limitPerNight = 1, isMeal = true, happiness = 8, reduceDrainTicks = 60, reduceDrainMult = 0.6f, description = "오늘은 먹고 싶은 걸로." });
+                var snack = find("snack");
+                if (snack != null) { snack.happiness = 1; snack.happinessFirstOnly = true; snack.description = "소량 즉시 회복. 식사로 치지 않아요."; }
+                var drink = find("energy_drink");
+                if (drink != null) drink.description = "잠시 컨디션 감소를 막아요. 연속으로 마실수록 효과가 줄고, 식사로 치지 않아요.";
+                log.Add("음식: 비상식·집밥·배달, 식사 인정 표시");
+                changed = true;
+            }
+
+            var job = cfg.job;
+            foreach (var p in job.payments)
+            {
+                if (p == null) continue;
+                int k = p.lines.IndexOf("이걸로 계산해 주세요.");
+                if (k >= 0) { p.lines[k] = "카드로 계산해 주세요."; changed = true; log.Add("편의점: 카드 대사 명확화"); }
+                if (p.id == "mobile" && p.label == "간편결제") { p.label = "간편결제 (폰·바코드)"; changed = true; }
+                if (p.id == "card" && p.label == "카드") { p.label = "카드 결제"; changed = true; }
+                if (p.id == "cash" && p.label == "현금") { p.label = "현금 결제"; changed = true; }
+            }
+            if (job.perfectMinCustomers == 3) { job.perfectMinCustomers = 1; changed = true; }
+
+            if (cfg.shop.roomDay == null)
+            {
+                cfg.shop.roomDay = AssetDatabase.LoadAssetAtPath<Sprite>(RoomDayPath);
+                if (cfg.shop.roomDay != null) { changed = true; log.Add("방: 새 낮 배경"); }
+            }
+            if (cfg.shop.roomNight == null)
+            {
+                cfg.shop.roomNight = AssetDatabase.LoadAssetAtPath<Sprite>(RoomNightPath);
+                if (cfg.shop.roomNight != null) { changed = true; log.Add("방: 새 밤 배경"); }
+            }
+
+            // 가구: 그림 내용 영역과 방에서 보일 높이 (실제 크기 비율에 맞춘 시작값)
+            var heights = new Dictionary<string, float>
+            {
+                { "desk_old", 250 }, { "desk_wood", 262 }, { "desk_l", 270 },
+                { "pc_old_laptop", 88 }, { "pc_monitor", 150 }, { "pc_dual", 165 },
+                { "chair_cushion", 300 }, { "chair_ergonomic", 345 },
+                { "light_stand", 150 }, { "light_mood", 175 },
+                { "deco_plant", 115 }, { "deco_plush", 95 },
+            };
+            foreach (var it in cfg.shop.items)
+            {
+                if (it == null || it.image == null) continue;
+                if (it.contentMin == Vector2.zero && it.contentMax == Vector2.one)
+                {
+                    var r = UIBuilder.ContentRectOf(it.image);
+                    it.contentMin = r.min; it.contentMax = r.max;
+                    changed = true;
+                }
+                float h;
+                if (it.roomHeight <= 0 && heights.TryGetValue(it.id, out h)) { it.roomHeight = h; changed = true; }
+            }
+
+            // 가구 가격: 하루 플레이 상세 설계 4장 대응표 (화분 3만·스탠드 8만·좋은 의자 25만·새 책상 60만·모니터 세트 120만).
+            // 이전 기본값 그대로일 때만 바꾼다. 무드등은 표에 없어 스탠드보다 비싼 임시값.
+            var prices = new Dictionary<string, long[]>
+            {
+                { "deco_plant", new long[] { 15000, 30000 } }, { "light_stand", new long[] { 25000, 80000 } },
+                { "light_mood", new long[] { 70000, 150000 } }, { "chair_ergonomic", new long[] { 260000, 250000 } },
+                { "desk_l", new long[] { 320000, 600000 } }, { "pc_dual", new long[] { 450000, 1200000 } },
+            };
+            foreach (var it in cfg.shop.items)
+            {
+                long[] pr;
+                if (it != null && prices.TryGetValue(it.id, out pr) && it.price == pr[0]) { it.price = pr[1]; changed = true; }
+            }
             return changed;
         }
 

@@ -993,5 +993,88 @@
     "adopted_on": "2026-12-03",
     "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23ba3-28e5-7332-82e3-d07eb8bf8556\\exec-e5a59170-9df9-45c2-9e13-cd43fec463d4.png",
     "ledger_status": "검토 후보·브라우저 즐겨찾기 사이트 로고 (512 파생본 사용)"
+  },
+  {
+    "id": "ART-0082",
+    "key": "bg_home_stage01_day",
+    "kind": "background",
+    "target": [
+      1672,
+      941
+    ],
+    "alpha": false,
+    "path": "Assets/Art/Backgrounds/bg_home_stage01_day_v002.png",
+    "references": [
+      "Assets/Art/Backgrounds/bg_home_stage01_day_v001.png",
+      "Assets/Art/Backgrounds/bg_story_room_night_v001.png"
+    ],
+    "prompt": "Use case: main HOME screen background of a small one-room studio apartment (the player character's room), DAYTIME. ONE landscape 16:9 image, target 1672x941, opaque.\nInput 1 = the current daytime room: keep its wall color, window with lavender curtains, ceiling molding, light wood floor, camera height and straight-on front view.\nInput 2 = the approved night version of the same room: copy its style, the single bed design (wooden frame with drawers, powder-blue blanket, white pillow, lavender cushion) and the scale relationship between bed, window and floor.\nBright soft pastel Korean 2D anime life-sim background art, exactly matching the supplied references: thin crisp dark linework, flat layered cel shading, milky white, cream, powder blue, lavender and soft wood tones, gentle morning light from the window. No people, no characters, no text, no letters, no numbers, no logos, no brand names, no watermark, no UI.\nCOMPOSITION (horizontal positions as fractions of image width, straight-on front view, eye level about 0.45 of image height, back wall baseboard at about 0.74 of image height, floor visible below it):\n- 0.00-0.27: EMPTY back wall and EMPTY floor. Nothing here at all: no desk, no chair, no shelf, no plant, no lamp, no rug. Furniture sprites will be placed here by the game.\n- 0.15-0.38: the window with lavender curtains on the back wall (upper half), same style as input 1.\n- 0.38-0.60: the single bed against the back wall, headboard on the right side, bed seen from the front-side so its full length is visible, its front edge reaching about 0.88 of image height. Correct real-world scale: bed about 2 m long, window sill a bit above the mattress.\n- 0.61-0.71: a plain closed interior entry door (light wood, simple lever handle) set into the back wall, full height from floor to about 0.18 of image height, with a small round doormat in front of it.\n- small details only near the bed: one small wall shelf above the bed with two books and a small box.\n- 0.72-1.00: plain empty wall and floor continuation only (this strip is hidden under a UI panel).\nKeep the floor in front clear (a person will stand around 0.30-0.38). Soft sunlight patches on the floor. Clean, tidy, cozy but modest first-apartment feeling.",
+    "status": "adopted",
+    "scene": "home_day",
+    "review_notes": [
+      "Home room layout rework 2026-12-03: bed and door painted into the background; desk/pc/chair/light/deco stay as purchasable slot sprites in the empty left zone."
+    ],
+    "actual_size": [
+      1672,
+      941
+    ],
+    "adopted_on": "2026-12-03",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23bd0-7f7b-78b1-89d5-0d8e1390ec3e\\exec-bd9e40d3-ae3c-4bab-ba56-36fb79e5374b.png",
+    "ledger_status": "검토 후보·집 낮 배경 (침대·문 포함, 왼쪽 가구 슬롯)"
+  },
+  {
+    "id": "ART-0083",
+    "key": "job_counter_front",
+    "kind": "ui_prop",
+    "target": [
+      1672,
+      941
+    ],
+    "alpha": true,
+    "path": "Assets/Art/Props/Store/prop_store_counter_front_v001.png",
+    "references": [
+      "Assets/Art/Backgrounds/bg_store_morning_v001.png"
+    ],
+    "prompt": "Use case: foreground layer for a convenience-store cashier minigame. ONE landscape 16:9 image, target 1672x941, TRANSPARENT background everywhere except the counter.\nInput 1 = the store background this layer sits on: match its pastel palette, linework and lighting exactly.\nBright soft pastel Korean 2D anime life-sim game art, thin crisp dark linework, flat cel shading. No people, no text, no letters, no numbers, no logos, no brand names, no watermark.\nContent: a long checkout counter seen straight from the cashier's side (front view, slightly from above), spanning the FULL image width edge to edge. The counter occupies only the lower part of the image: its top surface starts at about 0.52 of image height and is a flat, clean, light cream laminate surface with a thin rounded edge, deep enough to place several products (keep the top surface EMPTY, no products). Below the edge, the counter front panel down to the bottom of the image: milky white with a soft mint horizontal stripe and a subtle lavender trim, simple and uncluttered. At the far left end of the counter top only, a small handheld barcode scanner in its stand. Everything above 0.50 of image height must be fully transparent.",
+    "status": "adopted",
+    "scene": "job_counter",
+    "review_notes": [
+      "Customer stands behind this counter; product cards sit on its top surface."
+    ],
+    "actual_size": [
+      1672,
+      941
+    ],
+    "adopted_on": "2026-12-03",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23bd0-7f49-7cf2-a9be-198aa567af7e\\exec-c4572c32-4998-4904-9045-8739cae9ed9d.png",
+    "ledger_status": "검토 후보·편의점 계산대 앞면 레이어"
+  },
+  {
+    "id": "ART-0084",
+    "key": "bg_home_stage01_night",
+    "kind": "background",
+    "target": [
+      1672,
+      941
+    ],
+    "alpha": false,
+    "path": "Assets/Art/Backgrounds/bg_home_stage01_night_v002.png",
+    "references": [
+      "Assets/Art/Backgrounds/bg_home_stage01_day_v002.png",
+      "Assets/Art/Backgrounds/bg_story_room_night_v001.png"
+    ],
+    "prompt": "Use case: NIGHT version of the main HOME screen background. ONE landscape 16:9 image, target 1672x941, opaque.\nInput 1 = the approved DAYTIME version. Reproduce it EXACTLY: identical camera, identical composition, identical positions and sizes of the window, curtains, wall shelf, bed, door and doormat, identical empty left area of wall and floor, identical empty right strip. Do not add, remove or move anything.\nInput 2 = an approved night room illustration: copy its night palette and lighting mood.\nChange ONLY the time of day: late evening around 23:00. The window shows a deep navy night sky with a small moon and softly lit apartment windows in the distance. The room is lit by a warm indoor ceiling light: soft cream-lavender walls with gentle warm highlights, cool blue-violet shadows, the floor slightly darker and warmer. Bright soft pastel Korean 2D anime life-sim background art, thin crisp dark linework, flat cel shading. No people, no text, no letters, no numbers, no logos, no watermark, no UI.",
+    "status": "adopted",
+    "scene": "home_night",
+    "review_notes": [
+      "Night pair of ART-0082 so the window and lighting change with the phase."
+    ],
+    "actual_size": [
+      1672,
+      941
+    ],
+    "adopted_on": "2026-12-03",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23bd9-883c-7ef1-b819-85c7c4d603f7\\exec-44fe3e4b-47e1-4287-be4d-4dd12f4f2fcf.png",
+    "ledger_status": "검토 후보·집 밤 배경 (ART-0082 짝)"
   }
 ]

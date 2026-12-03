@@ -6,13 +6,14 @@ namespace StockGame
 {
     /// <summary>
     /// 아침 편의점 알바: 상품 스캔 → 결제 방법 → (현금) 거스름돈. 수치·상품·대사는 GameConfig ▸ 편의점 알바.
-    /// 참거짓: intro, playing, result, has_customer, speaking, scanning, paying, change, flash, overdue, r_has_garnish
+    /// 참거짓: intro, playing, result, has_customer, speaking, scanning, paying, change, flash, overdue, r_has_garnish, r_quit, locked
     /// 글자: howto, intro_info1, intro_info2, overdue_note, time, stats, speech, flash_text, customer_name, pos_total, change_prompt,
     ///       r_served, r_mistakes, r_base, r_bonus, r_garnish, r_total
     /// 값: time_frac, patience / 스프라이트: customer / 색: patience_color
     /// 목록 counter: c_name, c_barcode, c_image, 색 c_color / 행동 scan
     /// 목록 pos: p_name, p_price · 목록 payments: pay_label / 행동 pay · 목록 changes: chg_label / 행동 chg
-    /// 행동: start, back, done
+    /// 글자 추가: pay_hint, r_note / 색 추가: time_color
+    /// 행동: start, back, done, quit
     /// </summary>
     public class JobScreen : UISource
     {
@@ -41,6 +42,8 @@ namespace StockGame
         readonly System.Random rng = new System.Random();
         string flash;
         float flashTimer;
+        float inputLock;   // 오답 직후 짧은 입력 잠금 (같은 오답 연타로 반복 감점 방지)
+        bool quitting;
         long resultPay, resultGarnish, resultBase, resultBonus;
         readonly List<int> counter = new List<int>();
         readonly List<int> pos = new List<int>();
@@ -64,6 +67,7 @@ namespace StockGame
             float dt = Time.unscaledDeltaTime;
             timeLeft -= dt;
             if (flashTimer > 0) flashTimer -= dt;
+            if (inputLock > 0) inputLock -= dt;
             if (timeLeft <= 0) { Finish(); return; }
             if (cur == null)
             {
@@ -89,6 +93,8 @@ namespace StockGame
 
         string Pick(List<string> list, string def) { return list == null || list.Count == 0 ? def : list[rng.Next(list.Count)]; }
         void Flash(string t) { flash = t; flashTimer = 1.6f; }
+        void Wrong(string t) { mistakes++; Flash(t); inputLock = Mathf.Max(0.1f, Cfg.F("job", "wrong_input_lock_seconds", 0.6f)); }
+        bool Locked { get { return inputLock > 0; } }
 
         Customer NewCustomer()
         {
@@ -113,11 +119,10 @@ namespace StockGame
 
         void OnPayment(PaymentCfg p)
         {
-            if (cur == null || cur.Step != Step.Paying) return;
+            if (cur == null || cur.Step != Step.Paying || Locked) return;
             if (p.id != cur.Payment.id)
             {
-                mistakes++;
-                Flash(Pick(C.lines.wrongPayment, "앗, 결제 방법이 달라요."));
+                Wrong(Pick(C.lines.wrongPayment, "앗, 결제 방법이 달라요."));
                 return;
             }
             if (p.id == "cash")
@@ -150,11 +155,10 @@ namespace StockGame
 
         void OnChange(long amount)
         {
-            if (cur == null || cur.Step != Step.Change) return;
+            if (cur == null || cur.Step != Step.Change || Locked) return;
             if (amount != cur.Paid - cur.Total)
             {
-                mistakes++;
-                Flash(Pick(C.lines.wrongChange, "거스름돈이 맞지 않아요."));
+                Wrong(Pick(C.lines.wrongChange, "거스름돈이 맞지 않아요."));
                 return;
             }
             Served();
@@ -175,10 +179,19 @@ namespace StockGame
             resultBase = cfg.basePay;
             long bonus = served * cfg.bonusPerCustomer - mistakes * cfg.mistakePenalty;
             if (mistakes == 0 && served >= cfg.perfectMinCustomers) bonus += cfg.perfectBonus;
-            resultBonus = Math.Max(0, bonus);
+            resultBonus = Math.Max(0, Math.Min(cfg.bonusCap > 0 ? cfg.bonusCap : long.MaxValue, bonus));
             resultPay = resultBase + resultBonus;
             resultGarnish = Game.I.CompleteJob(resultPay);
             Game.I.React("job_end");
+        }
+
+        /// <summary>중도 포기: 소요 시간은 되돌리지 않고 수입 0, 오늘 근무 기회 소진 (하루 플레이 상세 설계 3장).</summary>
+        void Quit()
+        {
+            phase = Phase.Result;
+            quitting = true;
+            resultBase = 0; resultBonus = 0; resultPay = 0;
+            resultGarnish = Game.I.CompleteJob(0);
         }
 
         JobItemCfg ItemOf(int custIndex) { var items = C.items; int idx = cur.Items[custIndex]; return idx < items.Count ? items[idx] : null; }
@@ -200,6 +213,8 @@ namespace StockGame
                 case "flash": return flashTimer > 0 && !string.IsNullOrEmpty(flash);
                 case "overdue": return Game.I.S != null && Game.I.S.Loan != null && Game.I.S.Loan.Overdue;
                 case "r_has_garnish": return resultGarnish > 0;
+                case "r_quit": return quitting;
+                case "locked": return phase == Phase.Playing && Locked;
             }
             return false;
         }
@@ -211,7 +226,9 @@ namespace StockGame
             {
                 case "howto": return cfg.howto;
                 case "intro_info1": return "근무 시간 " + Mathf.RoundToInt(cfg.durationSeconds) + "초 · 기본급 " + Fmt.Won(cfg.basePay);
-                case "intro_info2": return "손님당 보너스 " + Fmt.Won(cfg.bonusPerCustomer) + " · 실수당 보너스 −" + Fmt.Won(cfg.mistakePenalty);
+                case "intro_info2": return "손님당 +" + Fmt.Won(cfg.bonusPerCustomer) + " · 실수당 −" + Fmt.Won(cfg.mistakePenalty) + " · 실수 없이 끝내면 +" + Fmt.Won(cfg.perfectBonus) + " (보너스 최대 " + Fmt.Won(cfg.bonusCap) + ")";
+                case "pay_hint": return cur != null ? "손님 말: “" + cur.PaymentLine + "”" : "";
+                case "r_note": return quitting ? "근무를 중간에 그만둬서 오늘 알바 수입은 없어요." : "이제 저녁입니다. 컴퓨터에서 거래를 시작할 수 있어요.";
                 case "overdue_note": return "대출 연체 중: 수입의 " + Mathf.RoundToInt(Cfg.F("balance", "loan.overdue_job_income_ratio", 0.3f) * 100) + "%가 상환에 쓰입니다.";
                 case "time": return "남은 시간 " + Mathf.CeilToInt(Mathf.Max(0, timeLeft)) + "초";
                 case "stats": return "응대 " + served + "명 · 실수 " + mistakes + "회";
@@ -248,6 +265,7 @@ namespace StockGame
         public override string ColorKey(string key, Ctx c)
         {
             if (key == "patience_color") return Value("patience", c) > 0.35f ? "mint" : "warning";
+            if (key == "time_color") return Value("time_frac", c) > 0.2f ? "accent" : "warning";
             if (key == "c_color")
             {
                 var it = c.Index < counter.Count ? ItemOf(counter[c.Index]) : null;
@@ -280,6 +298,7 @@ namespace StockGame
             switch (action)
             {
                 case "start":
+                    quitting = false; inputLock = 0;
                     phase = Phase.Playing;
                     duration = C.durationSeconds;
                     timeLeft = duration;
@@ -288,6 +307,10 @@ namespace StockGame
                     break;
                 case "back": GameRoot.I.Go(ScreenId.Home); break;
                 case "done": GameRoot.I.Go(ScreenId.Home); break;
+                case "quit":
+                    if (phase != Phase.Playing) break;
+                    GameRoot.I.Confirm("근무 그만두기", "지금 그만두면 오늘 알바 수입은 0원이고, 오늘 근무 기회도 끝나요. 그만둘까요?", "그만두기", Quit);
+                    break;
                 case "scan":
                     if (cur != null && cur.Step == Step.Scanning && c.Index < counter.Count)
                     {

@@ -22,7 +22,7 @@ namespace StockGame.EditorTools
             public int Day;
             public long CashStart, CashEnd, JobPay, Garnish, Realized, Fees, Unrealized, LifeProgress, LifeNet, StartRepaid, LoanOwed, Spent;
             public int Trades, Ticks;
-            public double CondMin, CondEnd;
+            public double CondMin, CondEnd, Happiness;
             public bool Extended, Meal;
             public string Cutscene, Story, StoryScene, Notes = "";
             public int Owned;
@@ -100,7 +100,20 @@ namespace StockGame.EditorTools
             d.Ticks = offset;
             d.CondEnd = S.Condition;
             g.PrepareSettlement();
-            var res = g.FinalizeSettlement();
+            g.FinalizeSettlement();
+            d.Realized = S.Today.Realized;
+            d.Fees = S.Today.FeesPaid;
+            d.Trades = S.Today.Trades;
+            if (night != null) night();
+            d.CashEnd = S.Cash;
+            d.Unrealized = g.UnrealizedPnl();
+            d.LifeProgress = g.LifeProgress();
+            d.LifeNet = g.LifeNetFunds();
+            d.StartRepaid = S.CumulativeStartingDebtRepaid;
+            d.LoanOwed = g.LoanOwed();
+            d.Owned = S.OwnedItems.Count;
+            // 생활 행동 뒤 잠자리: 결식 판정 → 스토리 구간 → 밤 장면 (하루 플레이 상세 설계 1장 순서)
+            var res = g.PrepareNight();
             d.Cutscene = res.CutsceneId;
             d.Story = res.StoryMilestoneId;
             if (!string.IsNullOrEmpty(d.Story))
@@ -113,17 +126,7 @@ namespace StockGame.EditorTools
                     g.ChooseStory(d.Story, J.S(choices[0], "id", ""));
                 }
             }
-            d.Realized = S.Today.Realized;
-            d.Fees = S.Today.FeesPaid;
-            d.Trades = S.Today.Trades;
-            if (night != null) night();
-            d.CashEnd = S.Cash;
-            d.Unrealized = g.UnrealizedPnl();
-            d.LifeProgress = g.LifeProgress();
-            d.LifeNet = g.LifeNetFunds();
-            d.StartRepaid = S.CumulativeStartingDebtRepaid;
-            d.LoanOwed = g.LoanOwed();
-            d.Owned = S.OwnedItems.Count;
+            d.Happiness = S.Happiness;
             sc.Days.Add(d);
             g.Sleep();
             return d;
@@ -301,7 +304,7 @@ namespace StockGame.EditorTools
                         {"day", d.Day}, {"cash_start", d.CashStart}, {"cash_end", d.CashEnd}, {"job_pay", d.JobPay}, {"garnish", d.Garnish},
                         {"trades", d.Trades}, {"realized", d.Realized}, {"fees", d.Fees}, {"unrealized", d.Unrealized},
                         {"life_progress", d.LifeProgress}, {"life_net_funds", d.LifeNet}, {"starting_debt_repaid", d.StartRepaid}, {"loan_owed", d.LoanOwed},
-                        {"condition_min", Math.Round(d.CondMin, 1)}, {"condition_end", Math.Round(d.CondEnd, 1)}, {"ticks", d.Ticks}, {"extended", d.Extended}, {"meal", d.Meal},
+                        {"condition_min", Math.Round(d.CondMin, 1)}, {"condition_end", Math.Round(d.CondEnd, 1)}, {"happiness", Math.Round(d.Happiness, 1)}, {"ticks", d.Ticks}, {"extended", d.Extended}, {"meal", d.Meal},
                         {"cutscene", d.Cutscene}, {"story", d.Story}, {"story_scene", d.StoryScene}, {"owned_items", d.Owned}, {"notes", d.Notes.Trim()}
                     });
                 res.Add(new Dictionary<string, object>
@@ -332,11 +335,11 @@ namespace StockGame.EditorTools
                 foreach (var n in s.Notes) sb.AppendLine("- 메모: " + n);
                 if (s.Days.Count == 0) continue;
                 sb.AppendLine();
-                sb.AppendLine("| 일 | 시작 현금 | 마감 현금 | 근무 | 체결 | 실현 | 수수료 | 평가 | 생활 진척 | 컨디션 최저/마감 | 틱 | 밤 장면 | 구간 |");
-                sb.AppendLine("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: | --- | --- |");
+                sb.AppendLine("| 일 | 시작 현금 | 마감 현금 | 근무 | 체결 | 실현 | 수수료 | 평가 | 생활 진척 | 컨디션 최저/마감 | 행복도 | 틱 | 밤 장면 | 구간 |");
+                sb.AppendLine("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: | --- | --- |");
                 foreach (var d in s.Days)
                     sb.AppendLine("| " + d.Day + " | " + Fmt.N(d.CashStart) + " | " + Fmt.N(d.CashEnd) + " | " + Fmt.N(d.JobPay) + " | " + d.Trades + " | " + Fmt.SignedWon(d.Realized) + " | " + Fmt.N(d.Fees)
-                        + " | " + Fmt.SignedWon(d.Unrealized) + " | " + Fmt.N(d.LifeProgress) + " | " + d.CondMin.ToString("0.#") + " / " + d.CondEnd.ToString("0.#") + (d.Meal ? " (식사)" : "") + " | " + d.Ticks + (d.Extended ? " (연장)" : "")
+                        + " | " + Fmt.SignedWon(d.Unrealized) + " | " + Fmt.N(d.LifeProgress) + " | " + d.CondMin.ToString("0.#") + " / " + d.CondEnd.ToString("0.#") + (d.Meal ? " (식사)" : "") + " | " + d.Happiness.ToString("0.#") + " | " + d.Ticks + (d.Extended ? " (연장)" : "")
                         + " | " + (d.Cutscene ?? "-") + " | " + (d.Story ?? "-") + " |");
             }
             return sb.ToString();

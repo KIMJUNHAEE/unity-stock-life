@@ -112,6 +112,7 @@ namespace StockGame
             if (S == null || S.Today.Extended || S.ExtensionTicks <= 0) return;
             S.Today.Extended = true;
             S.Today.ExtensionDeclined = false;
+            HappyExtension();
             Save();
         }
 

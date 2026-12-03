@@ -28,7 +28,8 @@ namespace StockGame
             "job_done_today", "job_pay_today", "furniture_owned", "furniture_spent_today", "day", "nights_played",
             "story_milestones_unlocked", "forced_liquidations_today",
             "life_net_funds", "life_progress", "cumulative_furniture_spent", "cumulative_starting_debt_repaid",
-            "extended_today", "rested_today", "met_today", "meetings_done", "review_opened_today"
+            "extended_today", "rested_today", "met_today", "meetings_done", "review_opened_today",
+            "happiness", "happiness_morning", "meal_done_today", "missed_meal_streak", "life_action_done_today"
         };
 
         // ───────────────────────── 알바 ─────────────────────────
@@ -51,6 +52,7 @@ namespace StockGame
         {
             S.Today.JobSkipped = true;
             S.Today.MorningChoice = "rest";
+            HappyRest();
             StartEvening();
         }
 
@@ -99,10 +101,15 @@ namespace StockGame
             Save();
         }
 
+        /// <summary>
+        /// 결산 확정: 손익 기록·테마 해금·결과 반응. 밤 장면과 스토리 구간은 식사·생활 행동 뒤
+        /// 잠자리에 들 때(PrepareNight) 판정한다 (하루 플레이 상세 설계 1장: 생활 행동 뒤 컷신).
+        /// </summary>
         public SettleResult FinalizeSettlement()
         {
             var res = new SettleResult();
             PrepareSettlement();
+            if (S.Today.Settled) return res;
             S.Today.Settled = true;
             S.Today.EndedEarly = S.Today.TradingStarted && S.CurrentTick < S.SessionEnd;
             S.Today.EndInvestable = InvestableAssets();
@@ -111,10 +118,53 @@ namespace StockGame
             S.CumulativeRealized += S.Today.Realized;
             if (S.Today.Trades > 0)
                 S.ConsecutiveProfitNights = S.Today.Realized > 0 ? S.ConsecutiveProfitNights + 1 : 0;
+            HappySettle();
 
             var stats = ComputeStats();
+            // UI 테마 해금
+            foreach (var kv in Cfg.O("theme", "themes"))
+            {
+                if (S.UnlockedThemes.Contains(kv.Key)) continue;
+                var unlock = J.Get(kv.Value, "unlock");
+                if (unlock == null) { S.UnlockedThemes.Add(kv.Key); continue; }
+                if (EvalCondition(unlock, stats))
+                {
+                    S.UnlockedThemes.Add(kv.Key);
+                    res.NewThemes.Add(kv.Key);
+                }
+            }
 
-            // 1) 스토리 구간 (이자·상환 반영 후, 가구 구매 전)
+            long r = S.Today.Realized;
+            string outcome = S.Today.Trades == 0 ? "no_trade" : (r > 0 ? "profit" : (r < 0 ? "loss" : "flat"));
+            // 첫 결산은 결과별 전용 반응을 먼저 쓴다 (없으면 일반 반응).
+            if (S.History.Count == 0 && HasReaction("first_settle_" + outcome)) React("first_settle_" + outcome);
+            else React("settle_" + outcome);
+
+            S.Phase = "night";
+            Save();
+            SaveMeta();
+            return res;
+        }
+
+        /// <summary>
+        /// 잠자리에 들 때 하루 1회: 결식 판정 → 스토리 구간 → 조건 컷신 해금·대표 1개 선택.
+        /// 이미 판정한 날은 저장된 결과를 돌려준다 (불러오기로 벌점·해금이 중복되지 않음).
+        /// </summary>
+        public SettleResult PrepareNight()
+        {
+            var res = new SettleResult();
+            if (S.Phase != "night") return res;
+            if (S.Today.NightPrepared)
+            {
+                res.StoryMilestoneId = S.Today.NightStoryMilestone;
+                res.CutsceneId = S.Today.CutscenePlayed;
+                res.CutsceneIsNew = S.Today.NightCutsceneIsNew;
+                return res;
+            }
+            HappyMealJudgement();
+            var stats = ComputeStats();
+
+            // 1) 스토리 구간
             res.StoryMilestoneId = CheckStoryMilestone(stats);
 
             // 2) 컷신: 조건 충족 장면을 모두 해금, 대표 1개 재생
@@ -153,27 +203,9 @@ namespace StockGame
             }
             else res.CutsceneId = J.S(Cfg.O("cutscenes", "default_scene"), "id", null);
             S.Today.CutscenePlayed = res.CutsceneId;
-
-            // 3) UI 테마 해금
-            foreach (var kv in Cfg.O("theme", "themes"))
-            {
-                if (S.UnlockedThemes.Contains(kv.Key)) continue;
-                var unlock = J.Get(kv.Value, "unlock");
-                if (unlock == null) { S.UnlockedThemes.Add(kv.Key); continue; }
-                if (EvalCondition(unlock, stats))
-                {
-                    S.UnlockedThemes.Add(kv.Key);
-                    res.NewThemes.Add(kv.Key);
-                }
-            }
-
-            long r = S.Today.Realized;
-            string outcome = S.Today.Trades == 0 ? "no_trade" : (r > 0 ? "profit" : (r < 0 ? "loss" : "flat"));
-            // 첫 결산은 결과별 전용 반응을 먼저 쓴다 (없으면 일반 반응).
-            if (S.History.Count == 0 && HasReaction("first_settle_" + outcome)) React("first_settle_" + outcome);
-            else React("settle_" + outcome);
-
-            S.Phase = "night";
+            S.Today.NightStoryMilestone = res.StoryMilestoneId;
+            S.Today.NightCutsceneIsNew = res.CutsceneIsNew;
+            S.Today.NightPrepared = true;
             Save();
             SaveMeta();
             return res;
@@ -241,6 +273,11 @@ namespace StockGame
             d["met_today"] = t.MorningChoice != null && t.MorningChoice.StartsWith("meet:") ? 1 : 0;
             d["meetings_done"] = S.MeetingsDone.Count;
             d["review_opened_today"] = t.ReviewOpened ? 1 : 0;
+            d["happiness"] = S.Happiness;
+            d["happiness_morning"] = t.HappyMorning;
+            d["meal_done_today"] = MealDoneToday() ? 1 : 0;
+            d["missed_meal_streak"] = S.MissedMealStreak;
+            d["life_action_done_today"] = string.IsNullOrEmpty(t.LifeAction) ? 0 : 1;
             return d;
         }
 
@@ -373,6 +410,7 @@ namespace StockGame
             S.Equipped[J.S(item, "slot", "")] = id;
             S.Today.FurnitureSpent += price;
             S.CumulativeFurnitureSpent += price;
+            if (price > 0) HappyFurniture();
             React("buy_furniture");
             Save();
             return null;

@@ -9,7 +9,9 @@ namespace StockGame
     ///       shop_cash, slotname:&lt;id&gt;, meet_label, guide_title, guide_now, guide_next, life_progress
     /// 참거짓: morning, evening, night, has_loan, has_goal, bubble, shop_open, slot_visible:&lt;id&gt;, has_meeting, guide_visible
     /// 값: condition / 스프라이트: standing, slot:&lt;id&gt;
-    /// 행동: go_job, skip_job, meet, computer, end_day, sleep, open_shop, close_shop, save_title, hot_computer, hot_door, hot_bed, guide_hide
+    /// 행동: go_job, skip_job, meet, computer, end_day, sleep, open_shop, close_shop, save_title, hot_computer, hot_door, hot_bed, guide_hide,
+    ///       open_food, open_life, close_care / 목록 care_items: ci_name, ci_desc, ci_effect, ci_price, ci_can / 행동 ci_use
+    /// 행복도: happiness_text, happiness(값), happiness_color, food_label, life_label, care_title, care_note, 참거짓 care_open, life_allowed, shop_allowed
     /// 목록 slots: slot_name, slot_selected / 행동 slot_tab
     /// 목록 items: i_name, i_desc, i_price, i_image, i_buyable, i_can_buy, i_owned, i_equipped / 행동 i_buy, i_equip
     /// </summary>
@@ -18,9 +20,11 @@ namespace StockGame
         [Tooltip("피곤할 때 가장자리 흐림 (CanvasGroup)")] public CanvasGroup vignette;
         bool shopOpen;
         string shopSlot;
+        string careMode;   // null / food / life
+        readonly List<string> careKeys = new List<string>();
         readonly List<ShopItemCfg> shopItems = new List<ShopItemCfg>();
 
-        public void OnEnter() { shopOpen = false; }
+        public void OnEnter() { shopOpen = false; careMode = null; }
 
         GameState S { get { return Game.I.S; } }
         static GameConfig Cfgx { get { return GameConfig.Instance; } }
@@ -29,6 +33,9 @@ namespace StockGame
         {
             if (S == null) { GameRoot.I.Go(ScreenId.Title); return; }
             if (vignette != null) vignette.alpha = (float)J.D(Game.I.Stage(), "vignette", 0) * 0.6f;
+            careKeys.Clear();
+            if (careMode == "food") { foreach (var kv in Cfg.O("balance", "condition.items")) if (J.B(kv.Value, "is_meal", false)) careKeys.Add(kv.Key); }
+            else if (careMode == "life") { foreach (var kv in Cfg.O("balance", "happiness.life_actions")) careKeys.Add(kv.Key); }
             shopItems.Clear();
             if (Cfgx != null)
             {
@@ -90,6 +97,17 @@ namespace StockGame
                         return "";
                     }
                 case "life_progress": return "생활 진척 " + Fmt.SignedWon(g.LifeProgress());
+                case "happiness_text": return "행복도  " + Mathf.RoundToInt((float)S.Happiness) + " · " + g.HappinessStageName();
+                case "food_label": return g.MealDoneToday() ? "식사 완료" : "식사하기 (아직 안 먹음)";
+                case "life_label": return string.IsNullOrEmpty(S.Today.LifeAction) ? "생활 행동 (산책·휴식·취미)" : "생활 행동 완료";
+                case "care_title": return careMode == "food" ? "오늘의 식사" : "마감 후 생활 행동";
+                case "care_note":
+                    if (careMode == "food") return g.MealDoneToday() ? "오늘 기본 식사는 이미 했어요. 하루에 한 종류만 먹을 수 있어요." : "하루 한 번, 한 종류만 먹을 수 있어요. 안 먹고 자면 행복도가 6 줄어요. 비상식은 무료예요.";
+                    return string.IsNullOrEmpty(S.Today.LifeAction) ? "하루에 하나만 고를 수 있어요." : "오늘 생활 행동은 이미 했어요.";
+                case "ci_name": { var it = CareAt(c); return it != null ? J.S(it, "name", "") : ""; }
+                case "ci_desc": { var it = CareAt(c); return it != null ? J.S(it, "description", "") : ""; }
+                case "ci_effect": { var it = CareAt(c); return it != null ? CareEffect(it) : ""; }
+                case "ci_price": { var it = CareAt(c); if (it == null) return ""; long p = J.L(it, "price", 0); return p > 0 ? Fmt.Won(p) : "무료"; }
                 case "slot_name": return Cfgx != null && c.Index < Cfgx.shop.slots.Count ? Cfgx.shop.slots[c.Index].name : "";
                 case "i_name": { var it = ItemAt(c); return it != null ? it.name : ""; }
                 case "i_desc": { var it = ItemAt(c); return it != null ? it.description : ""; }
@@ -101,6 +119,32 @@ namespace StockGame
                     }
             }
             return null;
+        }
+
+        Dictionary<string, object> CareAt(Ctx c)
+        {
+            if (c.Index < 0 || c.Index >= careKeys.Count) return null;
+            return careMode == "food" ? Game.I.RecoveryItem(careKeys[c.Index]) : Game.I.LifeAction(careKeys[c.Index]);
+        }
+
+        string CareEffect(Dictionary<string, object> it)
+        {
+            var parts = new List<string>();
+            double cond = careMode == "food" ? J.D(it, "restore", 0) : J.D(it, "condition", 0);
+            if (cond > 0) parts.Add("컨디션 +" + cond.ToString("0"));
+            double h = J.D(it, "happiness", 0);
+            if (h > 0) parts.Add("행복도 +" + h.ToString("0"));
+            if (J.I(it, "reduce_drain_ticks", 0) > 0) parts.Add("이후 " + J.I(it, "reduce_drain_ticks", 0) + "분 소모 ×" + J.D(it, "reduce_drain_mult", 1).ToString("0.#"));
+            return string.Join(" · ", parts.ToArray());
+        }
+
+        bool CareCanUse(Ctx c)
+        {
+            var it = CareAt(c);
+            if (it == null) return false;
+            if (S.Cash < J.L(it, "price", 0)) return false;
+            if (careMode == "food") return !Game.I.MealDoneToday();
+            return Game.I.LifeActionAvailable();
         }
 
         public override bool Flag(string key, Ctx c)
@@ -125,6 +169,11 @@ namespace StockGame
                 case "has_goal": return Game.I.NextGoalItem() != null;
                 case "bubble": return GameRoot.I.BubbleVisible;
                 case "shop_open": return shopOpen;
+                case "care_open": return careMode != null;
+                case "ci_can": return CareCanUse(c);
+                case "life_allowed": return S.Phase == "night";
+                // 장이 열려 있는 동안 집에서는 쇼핑을 숨긴다 (시장은 정지 상태)
+                case "shop_allowed": return !(S.Phase == "evening" && S.Today.TradingStarted && !S.Today.Settled);
                 case "slot_selected": return Cfgx != null && c.Index < Cfgx.shop.slots.Count && Cfgx.shop.slots[c.Index].id == shopSlot;
                 case "i_equipped": { var it = ItemAt(c); string e; return it != null && S.Equipped.TryGetValue(it.slot, out e) && e == it.id; }
                 case "i_owned": { var it = ItemAt(c); return it != null && S.OwnedItems.Contains(it.id) && !Flag("i_equipped", c); }
@@ -137,12 +186,14 @@ namespace StockGame
         public override float Value(string key, Ctx c)
         {
             if (key == "condition" && S != null) return (float)(S.Condition / Cfg.D("balance", "condition.max_value", 100));
+            if (key == "happiness" && S != null) return (float)(S.Happiness / Cfg.D("balance", "happiness.max_value", 100));
             return 0;
         }
 
         public override string ColorKey(string key, Ctx c)
         {
             if (key == "loan_color") return S != null && S.Loan != null && S.Loan.Overdue ? "danger" : "text";
+            if (key == "happiness_color") return S == null ? null : (S.Happiness >= 40 ? "mint" : (S.Happiness >= 20 ? "warning" : "danger"));
             return null;
         }
 
@@ -151,6 +202,11 @@ namespace StockGame
             if (Cfgx == null) return null;
             if (key.StartsWith("slot:")) { var it = Equipped(key.Substring(5)); return it != null ? it.image : null; }
             if (key == "standing") return Cfgx.StandingOf(GameRoot.I.CurrentExpression());
+            if (key == "room_bg")
+            {
+                bool night = S != null && S.Phase != "morning";
+                return night && Cfgx.shop.roomNight != null ? Cfgx.shop.roomNight : Cfgx.shop.roomDay;
+            }
             if (key == "i_image") { var it = ItemAt(c); return it != null ? it.image : null; }
             return null;
         }
@@ -160,6 +216,7 @@ namespace StockGame
             if (Cfgx == null) return 0;
             if (list == "slots") return Cfgx.shop.slots.Count;
             if (list == "items") return shopItems.Count;
+            if (list == "care_items") return careKeys.Count;
             return 0;
         }
 
@@ -183,6 +240,17 @@ namespace StockGame
                 case "sleep":
                 case "hot_bed": OnBed(); break;
                 case "open_shop": shopOpen = true; break;
+                case "open_food": careMode = "food"; break;
+                case "open_life": careMode = "life"; break;
+                case "close_care": careMode = null; break;
+                case "ci_use":
+                    {
+                        if (c.Index < 0 || c.Index >= careKeys.Count) break;
+                        string err = careMode == "food" ? g.UseRecoveryItem(careKeys[c.Index]) : g.DoLifeAction(careKeys[c.Index]);
+                        if (err != null) root.Toast(err);
+                        else { g.Save(); careMode = null; }
+                        break;
+                    }
                 case "close_shop": shopOpen = false; break;
                 case "save_title": g.Save(); root.Go(ScreenId.Title); break;
                 case "slot_tab": if (Cfgx != null && c.Index < Cfgx.shop.slots.Count) shopSlot = Cfgx.shop.slots[c.Index].id; break;
@@ -225,7 +293,15 @@ namespace StockGame
         {
             var g = Game.I;
             var root = GameRoot.I;
-            if (S.Phase == "night") { g.Sleep(); return; }
+            if (S.Phase == "night")
+            {
+                if (S.Today.NightPrepared || g.MealDoneToday()) { SettlementScreen.GoToBed(); return; }
+                root.ShowModal("아직 저녁을 안 먹었어요",
+                    "이대로 자면 결식으로 행복도가 " + Cfg.D("balance", "happiness.missed_meal", 6).ToString("0") + " 줄어요.\n집에 있는 비상식은 무료예요.",
+                    new ModalButton("그냥 자기", false, SettlementScreen.GoToBed),
+                    new ModalButton("식사 고르기", true, () => { careMode = "food"; }));
+                return;
+            }
             string body = S.Phase == "morning"
                 ? "알바와 거래 없이 오늘을 마칩니다. 결산 후 잠자리에 듭니다."
                 : (S.CurrentTick < S.SessionEnd && S.Today.TradingStarted ? "장이 아직 열려 있습니다. 보유 주식은 다음 날로 넘어가며, 세션 사이 가격은 고정됩니다." : "오늘 거래를 마치고 결산합니다.");

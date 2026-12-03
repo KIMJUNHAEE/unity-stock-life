@@ -285,9 +285,9 @@ namespace StockGame.EditorTools
             Stretch(fill);
             var img = fill.AddComponent<Image>();
             img.color = fg;
-            img.type = Image.Type.Filled;
-            img.fillMethod = Image.FillMethod.Horizontal;
-            img.fillAmount = 0.7f;
+            img.sprite = rounded;
+            img.type = Image.Type.Sliced;
+            img.pixelsPerUnitMultiplier = 4f;
             img.raycastTarget = false;
             fill.AddComponent<BindFill>().key = valueKey;
             if (fgColorBind != null) fill.AddComponent<BindImage>().colorKey = fgColorBind;

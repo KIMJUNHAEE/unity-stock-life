@@ -183,6 +183,7 @@ namespace StockGame
         [Label("뉴스·커뮤니티 글 수")] public FeedCfg feed = new FeedCfg();
         [Label("추가 투자 대출")] public LoanCfg loan = new LoanCfg();
         [Label("컨디션")] public ConditionCfg condition = new ConditionCfg();
+        [Label("행복도", "하루 플레이 상세 설계 2장. 가격·정보·체결·주문·급여에는 영향 없음")] public HappinessCfg happiness = new HappinessCfg();
         [Label("개발 옵션")] public DevCfg dev = new DevCfg();
     }
 
@@ -343,6 +344,58 @@ namespace StockGame
         [Label("소모 배율 (감소 중)")] public float reduceDrainMult = 1;
         [Label("소모 정지 (분)")] public int suppressDrainTicks;
         [Label("연속 사용 효과 감소", "1 = 감소 없음")] public float repeatDecay = 1;
+        [Label("하루 기본 식사로 인정", "하루 한 종류만. 간식·음료는 끔")] public bool isMeal;
+        [Label("행복도 변화")] public float happiness;
+        [Label("행복도는 첫 사용만")] public bool happinessFirstOnly;
+    }
+
+    [Serializable] public class HappinessTierCfg
+    {
+        [Label("당일 최대 손실률 하한", "0.05 = 5%")] public float minRatio;
+        [Label("누적 차감")] public float total;
+    }
+
+    [Serializable] public class LifeActionCfg
+    {
+        [Label("행동 id")] public string key;
+        [Label("이름")] public string name;
+        [Label("비용")] public long price;
+        [Label("컨디션 회복")] public float condition;
+        [Label("행복도")] public float happiness;
+        [Label("설명")] public string description;
+    }
+
+    [Serializable] public class HappinessCfg
+    {
+        [Label("새 회차 행복도")] public float startValue = 65;
+        [Label("최대 행복도")] public float maxValue = 100;
+        [Label("하루 감소 상한")] public float dailyNegativeCap = 30;
+        [Label("하루 기준 자금 하한 (원)")] public long baseFloor = 60000;
+        [Label("투자 손실 구간", "낮은 손실률부터. 새 구간에 닿을 때 누적 차감의 차이만 적용")]
+        public List<HappinessTierCfg> lossTiers = new List<HappinessTierCfg>
+        {
+            new HappinessTierCfg { minRatio = 0.01f, total = 2 },
+            new HappinessTierCfg { minRatio = 0.03f, total = 5 },
+            new HappinessTierCfg { minRatio = 0.05f, total = 9 },
+            new HappinessTierCfg { minRatio = 0.10f, total = 15 },
+            new HappinessTierCfg { minRatio = 0.20f, total = 22 },
+        };
+        [Label("수익 보너스 기준 (B 대비)")] public float profitRatio = 0.01f;
+        [Label("수익 보너스")] public float profitBonus = 4;
+        [Label("아침 휴식")] public float restBonus = 6;
+        [Label("결식")] public float missedMeal = 6;
+        [Label("연속 결식 기준 (일)")] public int missedMealStreakDays = 3;
+        [Label("연속 결식 추가")] public float missedMealStreakExtra = 4;
+        [Label("컨디션 0 도달")] public float conditionEmpty = 3;
+        [Label("연장 거래")] public float extension = 2;
+        [Label("처음 산 가구 (하루 1회)")] public float firstFurniture = 6;
+        [AsDict, Label("마감 후 생활 행동 (하루 1회)")]
+        public List<LifeActionCfg> lifeActions = new List<LifeActionCfg>
+        {
+            new LifeActionCfg { key = "walk", name = "동네 산책", price = 0, condition = 5, happiness = 4, description = "밤공기를 마시며 한 바퀴." },
+            new LifeActionCfg { key = "rest", name = "집에서 가벼운 휴식", price = 0, condition = 10, happiness = 3, description = "음악을 틀고 잠깐 누워 있기." },
+            new LifeActionCfg { key = "hobby", name = "취미 시간", price = 12000, condition = 0, happiness = 8, description = "좋아하는 일에 조금 써 보기." },
+        };
     }
 
     [Serializable] public class ConditionCfg
@@ -405,7 +458,9 @@ namespace StockGame
         [Label("손님당 보너스")] public long bonusPerCustomer = 3000;
         [Label("실수당 보너스 감소")] public long mistakePenalty = 1500;
         [Label("무실수 보너스")] public long perfectBonus = 5000;
-        [Label("무실수 보너스 최소 손님")] public int perfectMinCustomers = 3;
+        [Label("무실수 보너스 최소 손님")] public int perfectMinCustomers = 1;
+        [Label("근무 보너스 상한", "기본급은 깎지 않음")] public long bonusCap = 30000;
+        [Label("오답 뒤 입력 잠금 (초)")] public float wrongInputLockSeconds = 0.6f;
         [Label("알바 컨디션 소모")] public float conditionCost = 10;
         [Label("손님 인내심 (초)")] public Vector2 customerPatienceSeconds = new Vector2(14, 20);
         [Label("다음 손님까지 (초)")] public float nextCustomerDelay = 0.6f;
@@ -537,10 +592,15 @@ namespace StockGame
         [Label("이미지")] public Sprite image;
         [Label("설명"), TextArea] public string description;
         [Label("구매 대사")] public string purchaseLine;
+        [Label("방에서 보일 높이 (px)", "그림 속 실제 내용의 높이. 0 = 슬롯 기본값")] public float roomHeight;
+        [Label("그림 내용 영역 왼쪽 아래 (자동)", "투명 여백을 뺀 영역. 진행 기능 추가 메뉴가 계산")] public Vector2 contentMin = Vector2.zero;
+        [Label("그림 내용 영역 오른쪽 위 (자동)")] public Vector2 contentMax = Vector2.one;
     }
 
     [Serializable] public class ShopConfig
     {
+        [Label("방 배경 (낮·아침)")] public Sprite roomDay;
+        [Label("방 배경 (저녁·밤)", "비우면 낮 배경")] public Sprite roomNight;
         [Label("슬롯")] public List<SlotCfg> slots = new List<SlotCfg>();
         [Label("시작 가구 id")] public List<string> startingItems = new List<string>();
         [Label("상품")] public List<ShopItemCfg> items = new List<ShopItemCfg>();

@@ -54,6 +54,7 @@ namespace StockGame
             long amount = (long)Math.Round(price * qty);
             long fee = FeeFor(amount, false);
             if (amount + fee > S.Cash) return "거래 가능 현금이 부족합니다.";
+            HappyMark();   // 보유 수량이 바뀌기 전까지의 가격 변화를 먼저 반영
             S.Cash -= amount + fee;
             var h = HoldingOf(id);
             if (h == null) { h = new Holding(); S.Holdings[id] = h; }
@@ -72,6 +73,7 @@ namespace StockGame
             S.Today.Trades++;
             S.Today.Buys++;
             S.Today.FeesPaid += fee;
+            HappyFee(fee);
             React(S.Today.TookLoan ? "buy_with_loan" : "buy");
             return null;
         }
@@ -89,6 +91,7 @@ namespace StockGame
             long amount = (long)Math.Round(price * qty);
             long fee = FeeFor(amount, true);
             long proceeds = amount - fee;
+            HappyMark();
             long realized = (long)Math.Round(proceeds - h.AvgCost * qty);
             S.Cash += proceeds;
             h.Qty -= qty;
@@ -111,6 +114,7 @@ namespace StockGame
             S.Today.Trades++;
             S.Today.Sells++;
             S.Today.FeesPaid += fee;
+            HappyFee(fee);
             S.Today.Realized += realized;
             if (realized > 0) React(realized >= Cfg.L("dialogue", "thresholds.big_profit", 50000) ? "sell_big_profit" : "sell_profit");
             else if (realized < 0) React(-realized >= Cfg.L("dialogue", "thresholds.big_loss", 50000) ? "sell_big_loss" : "sell_loss");

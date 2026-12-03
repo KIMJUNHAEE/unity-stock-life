@@ -41,6 +41,7 @@ namespace StockGame
             int before = StageIndex();
             S.Condition = Math.Max(0, S.Condition - CurrentDrainPerTick());
             S.Today.MinCondition = Math.Min(S.Today.MinCondition, S.Condition);
+            HappyMark();
             int after = StageIndex();
             if (after > before)
             {
@@ -58,7 +59,7 @@ namespace StockGame
                 }
                 else React("condition_down");
             }
-            if (S.Condition <= 0) { React("condition_empty"); return; }
+            if (S.Condition <= 0) { HappyConditionEmpty(); React("condition_empty"); return; }
 
             var blink = J.Get(Stage(), "blink");
             if (blink != null)
@@ -101,6 +102,8 @@ namespace StockGame
             int limit = J.I(it, "limit_per_night", 99);
             int used = ItemUsesToday(key);
             if (used >= limit) return J.S(it, "name", key) + "은(는) 오늘 더 쓸 수 없습니다.";
+            bool isMeal = J.B(it, "is_meal", false);
+            if (isMeal && MealDoneToday()) return "오늘 기본 식사는 이미 했어요. 급한 회복은 간식·음료로 할 수 있어요.";
             if (S.Cash < price) return "현금이 부족합니다.";
             double max = Cfg.D("balance", "condition.max_value", 100);
             S.Cash -= price;
@@ -116,6 +119,9 @@ namespace StockGame
                 S.DrainReduceMult = J.D(it, "reduce_drain_mult", 0.6);
             }
             if (key == "meal") S.SetFlag("meal_today_" + S.Day);
+            if (isMeal) S.Today.MealKind = key;
+            double happy = J.D(it, "happiness", 0);
+            if (happy != 0 && (!J.B(it, "happiness_first_only", false) || used == 0)) ChangeHappiness(happy, J.S(it, "name", key));
             React("use_" + key);
             return null;
         }

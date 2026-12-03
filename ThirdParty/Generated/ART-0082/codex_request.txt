@@ -1,0 +1,25 @@
+너는 Unity 2D 게임 프로젝트의 이미지 생성 단계만 맡는다.
+내장 이미지 생성 도구(image_gen)로 아래 요청에 맞는 이미지를 정확히 2장 만든다.
+
+규칙:
+- 저장소의 파일을 만들거나 고치지 않는다. 셸 명령도 실행하지 않는다.
+- 코드로 그린 그림, 다른 도구, 다운로드 같은 대체 수단을 쓰지 않는다. image_gen이 실패하면 실패했다고만 답한다.
+- 첨부 이미지는 참고 자료다. 역할은 요청문에 적힌 대로만 쓴다.
+- 이미지 안에 실제 UI 글자, 숫자, 가격, 차트, 로고, 워터마크를 그리지 않는다(요청문이 명시한 글자만 예외).
+- 불투명한 배경으로 만든다.
+- 목표 크기 1672x941 (비율 1672:941). 도구가 정확한 크기를 지원하지 않으면 가장 가까운 비율을 고르고 찌그러뜨리지 않는다.
+- 끝나면 생성한 이미지 파일의 절대 경로만 한 줄에 하나씩 답한다.
+
+요청 (ART-0082 / bg_home_stage01_day / background):
+Use case: main HOME screen background of a small one-room studio apartment (the player character's room), DAYTIME. ONE landscape 16:9 image, target 1672x941, opaque.
+Input 1 = the current daytime room: keep its wall color, window with lavender curtains, ceiling molding, light wood floor, camera height and straight-on front view.
+Input 2 = the approved night version of the same room: copy its style, the single bed design (wooden frame with drawers, powder-blue blanket, white pillow, lavender cushion) and the scale relationship between bed, window and floor.
+Bright soft pastel Korean 2D anime life-sim background art, exactly matching the supplied references: thin crisp dark linework, flat layered cel shading, milky white, cream, powder blue, lavender and soft wood tones, gentle morning light from the window. No people, no characters, no text, no letters, no numbers, no logos, no brand names, no watermark, no UI.
+COMPOSITION (horizontal positions as fractions of image width, straight-on front view, eye level about 0.45 of image height, back wall baseboard at about 0.74 of image height, floor visible below it):
+- 0.00-0.27: EMPTY back wall and EMPTY floor. Nothing here at all: no desk, no chair, no shelf, no plant, no lamp, no rug. Furniture sprites will be placed here by the game.
+- 0.15-0.38: the window with lavender curtains on the back wall (upper half), same style as input 1.
+- 0.38-0.60: the single bed against the back wall, headboard on the right side, bed seen from the front-side so its full length is visible, its front edge reaching about 0.88 of image height. Correct real-world scale: bed about 2 m long, window sill a bit above the mattress.
+- 0.61-0.71: a plain closed interior entry door (light wood, simple lever handle) set into the back wall, full height from floor to about 0.18 of image height, with a small round doormat in front of it.
+- small details only near the bed: one small wall shelf above the bed with two books and a small box.
+- 0.72-1.00: plain empty wall and floor continuation only (this strip is hidden under a UI panel).
+Keep the floor in front clear (a person will stand around 0.30-0.38). Soft sunlight patches on the floor. Clean, tidy, cozy but modest first-apartment feeling.

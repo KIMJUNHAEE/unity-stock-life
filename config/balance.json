@@ -433,21 +433,53 @@
       }
     ],
     "items": {
-      "snack": {
-        "name": "간식",
-        "price": 2000,
+      "home_basic": {
+        "name": "집의 비상식",
+        "price": 0,
         "restore": 8,
-        "limit_per_night": 3,
-        "description": "소량 즉시 회복."
+        "limit_per_night": 1,
+        "is_meal": true,
+        "description": "집에 늘 있는 간단한 먹거리. 무료, 하루 식사로 인정."
+      },
+      "home_cooked": {
+        "name": "간단한 집밥",
+        "price": 6000,
+        "restore": 18,
+        "limit_per_night": 1,
+        "is_meal": true,
+        "happiness": 2,
+        "description": "밥과 반찬 몇 가지."
       },
       "meal": {
-        "name": "식사",
+        "name": "따뜻한 식사",
         "price": 9000,
         "restore": 25,
         "reduce_drain_ticks": 60,
         "reduce_drain_mult": 0.6,
         "limit_per_night": 1,
-        "description": "크게 회복하고 한동안 소모가 줄어요. 하룻밤 1회."
+        "description": "크게 회복하고 한동안 소모가 줄어요.",
+        "is_meal": true,
+        "happiness": 4
+      },
+      "delivery_fav": {
+        "name": "좋아하는 배달 음식",
+        "price": 14000,
+        "restore": 25,
+        "reduce_drain_ticks": 60,
+        "reduce_drain_mult": 0.6,
+        "limit_per_night": 1,
+        "is_meal": true,
+        "happiness": 8,
+        "description": "오늘은 먹고 싶은 걸로."
+      },
+      "snack": {
+        "name": "간식",
+        "price": 2000,
+        "restore": 8,
+        "limit_per_night": 3,
+        "description": "소량 즉시 회복. 식사로 치지 않아요.",
+        "happiness": 1,
+        "happiness_first_only": true
       },
       "energy_drink": {
         "name": "에너지 음료",
@@ -456,7 +488,68 @@
         "suppress_drain_ticks": 40,
         "repeat_decay": 0.5,
         "limit_per_night": 3,
-        "description": "잠시 컨디션 감소를 막아요. 연속으로 마실수록 효과가 줄어요."
+        "description": "잠시 컨디션 감소를 막아요. 연속으로 마실수록 효과가 줄고, 식사로 치지 않아요."
+      }
+    }
+  },
+  "happiness": {
+    "_about": "행복도 (docs/하루 플레이 상세 설계.md 2장). 가격·정보·체결·주문·알바 기본급에는 영향 없음.",
+    "start_value": 65,
+    "max_value": 100,
+    "daily_negative_cap": 30,
+    "base_floor": 60000,
+    "loss_tiers": [
+      {
+        "min_ratio": 0.01,
+        "total": 2
+      },
+      {
+        "min_ratio": 0.03,
+        "total": 5
+      },
+      {
+        "min_ratio": 0.05,
+        "total": 9
+      },
+      {
+        "min_ratio": 0.1,
+        "total": 15
+      },
+      {
+        "min_ratio": 0.2,
+        "total": 22
+      }
+    ],
+    "profit_ratio": 0.01,
+    "profit_bonus": 4,
+    "rest_bonus": 6,
+    "missed_meal": 6,
+    "missed_meal_streak_days": 3,
+    "missed_meal_streak_extra": 4,
+    "condition_empty": 3,
+    "extension": 2,
+    "first_furniture": 6,
+    "life_actions": {
+      "walk": {
+        "name": "동네 산책",
+        "price": 0,
+        "condition": 5,
+        "happiness": 4,
+        "description": "밤공기를 마시며 한 바퀴."
+      },
+      "rest": {
+        "name": "집에서 가벼운 휴식",
+        "price": 0,
+        "condition": 10,
+        "happiness": 3,
+        "description": "음악을 틀고 잠깐 누워 있기."
+      },
+      "hobby": {
+        "name": "취미 시간",
+        "price": 12000,
+        "condition": 0,
+        "happiness": 8,
+        "description": "좋아하는 일에 조금 써 보기."
       }
     }
   },

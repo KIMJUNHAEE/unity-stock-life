@@ -1,0 +1,715 @@
+fileFormatVersion: 2
+guid: 0d738d39d923cac48b53d7b0d2e3f2ad
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2561482601070355876
+    second: prop_store_counter_front_v001_0
+  - first:
+      213: -1232347790979184080
+    second: prop_store_counter_front_v001_1
+  - first:
+      213: 8371470315975601105
+    second: prop_store_counter_front_v001_2
+  - first:
+      213: -1510218464875423298
+    second: prop_store_counter_front_v001_3
+  - first:
+      213: 8143545083986771948
+    second: prop_store_counter_front_v001_4
+  - first:
+      213: 1241740302005869307
+    second: prop_store_counter_front_v001_5
+  - first:
+      213: -6486098470554065895
+    second: prop_store_counter_front_v001_6
+  - first:
+      213: 5458255139617740286
+    second: prop_store_counter_front_v001_7
+  - first:
+      213: -3998449935516653388
+    second: prop_store_counter_front_v001_8
+  - first:
+      213: -2440331219530198064
+    second: prop_store_counter_front_v001_9
+  - first:
+      213: 6036498796661350347
+    second: prop_store_counter_front_v001_10
+  - first:
+      213: -3743296895078348338
+    second: prop_store_counter_front_v001_11
+  - first:
+      213: -708101314874067562
+    second: prop_store_counter_front_v001_12
+  - first:
+      213: 2036843199581015658
+    second: prop_store_counter_front_v001_13
+  - first:
+      213: 5142061364847583680
+    second: prop_store_counter_front_v001_14
+  - first:
+      213: -12955791102423752
+    second: prop_store_counter_front_v001_15
+  - first:
+      213: -3718461261368169480
+    second: prop_store_counter_front_v001_16
+  - first:
+      213: 7979081226013078042
+    second: prop_store_counter_front_v001_17
+  - first:
+      213: 3211289969541483136
+    second: prop_store_counter_front_v001_18
+  - first:
+      213: 6544543559636878868
+    second: prop_store_counter_front_v001_19
+  - first:
+      213: -4401859412489448447
+    second: prop_store_counter_front_v001_20
+  - first:
+      213: 3879836501690349156
+    second: prop_store_counter_front_v001_21
+  - first:
+      213: -29190378938281199
+    second: prop_store_counter_front_v001_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: prop_store_counter_front_v001_0
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 540
+        width: 175
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5a9bd84529c37cd0800000000000000
+      internalID: -2561482601070355876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_store_counter_front_v001_1
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 591
+        width: 16
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03ac2fe9632d5eee0800000000000000
+      internalID: -1232347790979184080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_store_counter_front_v001_2
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 527
+        width: 81
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dbe37ff5ef6d2470800000000000000
+      internalID: 8371470315975601105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_store_counter_front_v001_3
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 540
+        width: 30
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb95dd3ce40aa0be0800000000000000
+      internalID: -1510218464875423298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_store_counter_front_v001_4
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 601
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceff8678b1fa30170800000000000000
+      internalID: 8143545083986771948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_store_counter_front_v001_5
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 540
+        width: 168
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfa9854c93c8b3110800000000000000
+      internalID: 1241740302005869307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_store_counter_front_v001_6
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 508
+        width: 144
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 914ab6c4ecfbcf5a0800000000000000
+      internalID: -6486098470554065895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_store_counter_front_v001_7
+      rect:
+        serializedVersion: 2
+        x: 1025
+        y: 524
+        width: 140
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef59d52612e9fbb40800000000000000
+      internalID: 5458255139617740286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_store_counter_front_v001_8
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 512
+        width: 250
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b8a855e7f6a288c0800000000000000
+      internalID: -3998449935516653388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_store_counter_front_v001_9
+      rect:
+        serializedVersion: 2
+        x: 1487
+        y: 528
+        width: 180
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d35b9d6fa3322ed0800000000000000
+      internalID: -2440331219530198064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_store_counter_front_v001_10
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 551
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcf921e3ca3f5c350800000000000000
+      internalID: 6036498796661350347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_store_counter_front_v001_11
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 540
+        width: 56
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec948088e432d0cc0800000000000000
+      internalID: -3743296895078348338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_store_counter_front_v001_12
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 567
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 695b1f51b915c26f0800000000000000
+      internalID: -708101314874067562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_store_counter_front_v001_13
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 551
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6e423e2912544c10800000000000000
+      internalID: 2036843199581015658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_store_counter_front_v001_14
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 534
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c1200941954c5740800000000000000
+      internalID: 5142061364847583680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_store_counter_front_v001_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1672
+        height: 505
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83d4e81d6c8f1dff0800000000000000
+      internalID: -12955791102423752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_store_counter_front_v001_16
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 494
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fb691d1f2f556cc0800000000000000
+      internalID: -3718461261368169480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_store_counter_front_v001_17
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 469
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a127f7e99146bbe60800000000000000
+      internalID: 7979081226013078042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_store_counter_front_v001_18
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 453
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08a8b41963bc09c20800000000000000
+      internalID: 3211289969541483136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_store_counter_front_v001_19
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 473
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4160a3961b3e2da50800000000000000
+      internalID: 6544543559636878868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_store_counter_front_v001_20
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 461
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1045b57bf2479e2c0800000000000000
+      internalID: -4401859412489448447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_store_counter_front_v001_21
+      rect:
+        serializedVersion: 2
+        x: 1415
+        y: 461
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 466f8d5fdb2f7d530800000000000000
+      internalID: 3879836501690349156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_store_counter_front_v001_22
+      rect:
+        serializedVersion: 2
+        x: 1421
+        y: 469
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1135688418b489ff0800000000000000
+      internalID: -29190378938281199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      prop_store_counter_front_v001_0: -2561482601070355876
+      prop_store_counter_front_v001_1: -1232347790979184080
+      prop_store_counter_front_v001_10: 6036498796661350347
+      prop_store_counter_front_v001_11: -3743296895078348338
+      prop_store_counter_front_v001_12: -708101314874067562
+      prop_store_counter_front_v001_13: 2036843199581015658
+      prop_store_counter_front_v001_14: 5142061364847583680
+      prop_store_counter_front_v001_15: -12955791102423752
+      prop_store_counter_front_v001_16: -3718461261368169480
+      prop_store_counter_front_v001_17: 7979081226013078042
+      prop_store_counter_front_v001_18: 3211289969541483136
+      prop_store_counter_front_v001_19: 6544543559636878868
+      prop_store_counter_front_v001_2: 8371470315975601105
+      prop_store_counter_front_v001_20: -4401859412489448447
+      prop_store_counter_front_v001_21: 3879836501690349156
+      prop_store_counter_front_v001_22: -29190378938281199
+      prop_store_counter_front_v001_3: -1510218464875423298
+      prop_store_counter_front_v001_4: 8143545083986771948
+      prop_store_counter_front_v001_5: 1241740302005869307
+      prop_store_counter_front_v001_6: -6486098470554065895
+      prop_store_counter_front_v001_7: 5458255139617740286
+      prop_store_counter_front_v001_8: -3998449935516653388
+      prop_store_counter_front_v001_9: -2440331219530198064
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -62,6 +62,7 @@ namespace StockGame
             S.ExtensionTicks = Math.Max(0, Cfg.I("balance", "market.extension_ticks", 60));
             S.StartingDebt = Cfg.L("balance", "debt.starting_debt", 300000000);
             S.Condition = Cfg.D("balance", "condition.start_value", 100);
+            S.Happiness = Cfg.D("balance", "happiness.start_value", 65);
             S.ActiveTheme = Cfg.S("theme", "default_theme", "pastel_day");
             S.UnlockedThemes.Add(S.ActiveTheme);
 
@@ -128,6 +129,7 @@ namespace StockGame
             S.NextBlinkTick = 0;
             UserPaused = false;
             subAccum = 0;
+            HappyWake();
         }
 
         public void StartEvening()
@@ -140,6 +142,7 @@ namespace StockGame
         public void Sleep()
         {
             if (S.Phase != "night") return;
+            if (!S.Today.NightPrepared) PrepareNight();
             S.Condition = Math.Min(Cfg.D("balance", "condition.max_value", 100), Cfg.D("balance", "condition.sleep_restore", 100));
             S.DrainSuppressUntil = 0;
             S.DrainReduceUntil = 0;
@@ -193,19 +196,28 @@ namespace StockGame
             }
         }
 
-        /// <summary>예전 저장(버전 1)에 없던 값을 채운다.</summary>
+        /// <summary>예전 저장에 없던 값을 채운다. 1→2: 생활 진척 누계, 2→3: 행복도 (65에서 시작, 지난 날 소급 없음).</summary>
         void MigrateSave()
         {
-            if (S.SaveVersion >= 2) return;
-            if (S.RunStartCash == 0) S.RunStartCash = Cfg.L("balance", "economy.starting_cash", 3000000);
-            S.CumulativeFurnitureSpent = 0;
-            S.CumulativeStartingDebtRepaid = 0;
-            foreach (var d in S.History) { S.CumulativeFurnitureSpent += d.FurnitureSpent; S.CumulativeStartingDebtRepaid += d.RepaidStartingDebt; }
-            S.CumulativeFurnitureSpent += S.Today.FurnitureSpent;
-            S.CumulativeStartingDebtRepaid += S.Today.RepaidStartingDebt;
-            if (S.EventsGeneratedUntil == 0) S.EventsGeneratedUntil = S.SessionStart + S.TicksPerDay * 2;
-            S.ExtensionTicks = Math.Max(0, Cfg.I("balance", "market.extension_ticks", 60));
-            S.SaveVersion = 2;
+            if (S.SaveVersion < 2)
+            {
+                if (S.RunStartCash == 0) S.RunStartCash = Cfg.L("balance", "economy.starting_cash", 3000000);
+                S.CumulativeFurnitureSpent = 0;
+                S.CumulativeStartingDebtRepaid = 0;
+                foreach (var d in S.History) { S.CumulativeFurnitureSpent += d.FurnitureSpent; S.CumulativeStartingDebtRepaid += d.RepaidStartingDebt; }
+                S.CumulativeFurnitureSpent += S.Today.FurnitureSpent;
+                S.CumulativeStartingDebtRepaid += S.Today.RepaidStartingDebt;
+                if (S.EventsGeneratedUntil == 0) S.EventsGeneratedUntil = S.SessionStart + S.TicksPerDay * 2;
+                S.ExtensionTicks = Math.Max(0, Cfg.I("balance", "market.extension_ticks", 60));
+            }
+            if (S.SaveVersion < 3)
+            {
+                // 행복도 필드는 저장에 없으면 기본값 65. 손실 추적은 불러온 시점의 가격을 시작점으로 삼는다 (HappyMark).
+                if (S.Today.HappyMorning <= 0) S.Today.HappyMorning = S.Happiness;
+                S.Today.HappyMarks.Clear();
+                if (S.Today.Settled || S.Phase == "night") { S.Today.HappyProfitApplied = true; S.Today.HappyMealJudged = false; }
+            }
+            S.SaveVersion = 3;
         }
 
         public void DeleteRun()

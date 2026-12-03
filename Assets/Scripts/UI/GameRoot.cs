@@ -173,16 +173,25 @@ namespace StockGame
             var g = Game.I;
             if (g == null || g.S == null || desktop == null) return 0;
             if (Screen != ScreenId.Desktop || modals.Count > 0) return 0;
-            if (desktop.Overlay != null || g.UserPaused || !g.MarketOpenNow()) return 0;
+            if (g.UserPaused || !g.MarketOpenNow()) return 0;
+            if (desktop.Overlay == "condition") return BrowseSpeed;     // 식사·회복 품목 선택창
+            if (desktop.Overlay != null) return 0;                       // 첫 안내·메뉴
             if (desktop.StockInFront) return desktop.Speed;
             if (desktop.BrowserInFront) return BrowseSpeed;
-            return 0;
+            return 1f;   // 바탕화면·금융·앨범·설정·투자일지: 기본 1배속 (앱 전환을 시장 정지 수단으로 쓰지 못하게)
         }
 
         /// <summary>정보 탐색 중 배율 (GameConfig ▸ 시장 ▸ 정보 탐색 중 시장 속도).</summary>
         public static float BrowseSpeed { get { return Mathf.Clamp01(Cfg.F("balance", "market.browse_speed", 0.35f)); } }
 
-        public bool BrowsingSlowly { get { return desktop != null && desktop.BrowserInFront && MarketSpeed() > 0; } }
+        public bool BrowsingSlowly { get { return desktop != null && (desktop.BrowserInFront || desktop.Overlay == "condition") && MarketSpeed() > 0; } }
+
+        /// <summary>창이 포커스를 잃으면 장중 시장을 멈춘다 (정보 차단 화면으로 가려짐).</summary>
+        void OnApplicationFocus(bool focus)
+        {
+            var g = Game.I;
+            if (!focus && g != null && g.S != null && g.MarketOpenNow() && g.S.Today.TradingStarted) g.UserPaused = true;
+        }
 
         // ───────────────────────── 화면 ─────────────────────────
 
