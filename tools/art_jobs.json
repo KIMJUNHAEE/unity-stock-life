@@ -1,0 +1,155 @@
+[
+  {
+    "id": "ART-0050",
+    "key": "sheet_moon_chaerin",
+    "kind": "sheet",
+    "target": [
+      3840,
+      2160
+    ],
+    "alpha": false,
+    "path": "docs/concepts/chr_moon_chaerin_sheet_v001.png",
+    "references": [
+      "docs/concepts/chr_yoon_seoha_sheet_v001.png"
+    ],
+    "prompt": "Use case: stylized-concept. Create ONE landscape 16:9 character reference sheet, target 3840x2160, for 문채린 / MOON CHAERIN, age 29, an ADULT woman who is the convenience-store manager in a bishoujo life game. Bright soft pastel Korean 2D anime life-sim game art. Delicate confident dark linework, crisp layered cel shadows, subtle angular glossy highlights; milky white, powder blue, mint, lavender and pink accents. Clear readable silhouettes. No copied existing game characters, branding, trademarks, watermark, interface, charts, prices or logos. Original art, coherent with the supplied Yoon Seoha sheet; her character identity is NOT to be copied.\nInput 1: Yoon Seoha reference sheet is a STYLE AND BOARD ORGANIZATION reference only. Design this distinct new woman: A calm, practical adult convenience-store manager. Chin-length straight blue-black bob tucked behind one ear, thin side-swept bangs, steady slightly sleepy slate-gray eyes, small mole under the left eye. Light gray long-sleeve shirt with sleeves rolled to the forearm under a mint-and-white store work vest, plain blank rectangular name tag with NO text, black straight slacks, clean white sneakers, one plain thin silver wristwatch. Slim adult 7-head proportions, upright posture. Quiet, reserved expression with a faint caring smile; looks after people without fuss. No glasses, no jewelry other than the watch, no store logo.\nLayout: pale warm-white opaque presentation board. Left two-thirds THREE LARGE complete aligned front, true side and rear full-body reference views, identical proportions, clothing and crown/waist/knee/ground levels, relaxed arms away from torso, all feet and hair within safe margins. Right upper third FOUR same-size clothed head-and-shoulder portraits: neutral, small smile, concerned, mildly stern. Matching face and hair. Right lower third isolated vest front/back construction details and six small color swatches. No weapon, fantasy appendages or other people. Maintain her own face across every view. Fine original anime facial construction, never chibi. Sparse exact title \"문채린\", subtitle \"MOON CHAERIN / CHARACTER SHEET v001\"; labels FRONT, SIDE, BACK, NEUTRAL, SMILE, CONCERNED, STERN, OUTFIT. Small tag CONCEPT. Unseen rear details are design proposals. Clean polished professional art board.",
+    "status": "adopted",
+    "person": {
+      "key": "moon_chaerin",
+      "name": "문채린",
+      "roman": "MOON CHAERIN",
+      "age": 29,
+      "role": "편의점 점장",
+      "design": "A calm, practical adult convenience-store manager. Chin-length straight blue-black bob tucked behind one ear, thin side-swept bangs, steady slightly sleepy slate-gray eyes, small mole under the left eye. Light gray long-sleeve shirt with sleeves rolled to the forearm under a mint-and-white store work vest, plain blank rectangular name tag with NO text, black straight slacks, clean white sneakers, one plain thin silver wristwatch. Slim adult 7-head proportions, upright posture. Quiet, reserved expression with a faint caring smile; looks after people without fuss. No glasses, no jewelry other than the watch, no store logo."
+    },
+    "review_notes": [
+      "Character appearance is Claude's design proposal from docs/캐릭터 및 스토리 초안.md; user approval pending."
+    ],
+    "actual_size": [
+      1672,
+      941
+    ],
+    "adopted_on": "2026-12-03",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23ac7-fb4e-7a60-a09d-03c20ef12af7\\exec-52682894-f2ad-41c8-8f30-a5ed16ac98aa.png"
+  },
+  {
+    "id": "ART-0051",
+    "key": "cg_first_night_desk_focus",
+    "kind": "cg",
+    "target": [
+      3840,
+      2160
+    ],
+    "alpha": false,
+    "path": "Assets/Art/Cutscenes/cg_first_night_desk_focus_v001.png",
+    "references": [
+      "docs/concepts/chr_yoon_seoha_sheet_v001.png",
+      "Assets/Art/Characters/Seoha/chr_yoon_seoha_default_normal_v001.png",
+      "Assets/Art/Backgrounds/bg_story_room_night_v001.png"
+    ],
+    "prompt": "Use case: game event CG, base layer for scene SCN_M01 'end of the first day'. ONE landscape 16:9 full-screen illustration, target 3840x2160, opaque.\nInput 1: Yoon Seoha character sheet = identity, outfit and line style reference. Input 2: Seoha in-game standing sprite = face and coloring reference. Input 3: shared night story room background = room, furniture style and lighting reference (keep the same small studio feeling; you may reframe the camera).\nBright soft pastel Korean 2D anime life-sim game art matching the supplied Yoon Seoha references exactly: same thin crisp dark linework, layered cel shading, blue-black layered shoulder-length hair with blue highlights and irregular bangs, gold-amber eyes, faint blush, adult 6.5-7 head proportions, near-white pale sky-blue short-sleeve round-neck T-shirt and blue indoor shorts with light-blue piping and front drawstring, barefoot. Do not change her face, hair length, outfit or proportions. Original art; no copied existing characters, brands, logos, watermark.\nScene: late night in her small studio room. Camera at seated eye level, 3/4 side view from her right-front, medium shot from the knees up, so her face, both hands and the monitor are clearly visible. Pose P03 desk focus: she sits on a simple plain chair at an old small desk with a modest older laptop, back upright, neck leaning slightly forward, right hand resting on a plain mouse, left forearm resting on the desk edge. Expression EX02 focus: eyes fixed on the screen, brows very slightly drawn together, lips gently closed, chin a little lowered, calm and careful, NOT smiling, NOT sad.\nLighting: soft blue night shadows from the window, warm small desk lamp glow, gentle cool screen light on her face. Face and hands must stay well lit and readable.\nThe laptop screen faces mostly away from the camera; any visible part of the screen is a plain soft pale glow with NO text, numbers, charts, icons or interface. No readable text anywhere. Keep the bottom 22% of the frame free of her face, hands and the laptop (that area is reserved for the dialogue box): place her head in the upper half and hands around the middle. Leave calm room space on the left side. No other people, no family photos, no extra furniture beyond desk, chair, lamp and laptop.",
+    "status": "adopted",
+    "scene": "SCN_M01",
+    "pose": "P03",
+    "expression": "EX02",
+    "review_notes": [
+      "Base CG for SCN_M01 branches P/H; expression variants EX03/EX08 are generated from this image as reference."
+    ],
+    "actual_size": [
+      1672,
+      941
+    ],
+    "adopted_on": "2026-12-03",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23acd-e8fb-7ac2-a2a2-2655244f1f33\\exec-35ae086f-1787-4f84-96c9-a85c6067230e.png"
+  },
+  {
+    "id": "ART-0052",
+    "key": "cg_first_night_desk_tired",
+    "kind": "cg",
+    "target": [
+      3840,
+      2160
+    ],
+    "alpha": false,
+    "path": "Assets/Art/Cutscenes/cg_first_night_desk_tired_v001.png",
+    "references": [
+      "Assets/Art/Cutscenes/cg_first_night_desk_focus_v001.png",
+      "docs/concepts/chr_yoon_seoha_sheet_v001.png"
+    ],
+    "prompt": "Use case: expression variant of an existing game event CG (scene SCN_M01). EDIT Input 1, the approved base CG. Keep EVERYTHING identical to Input 1: exact composition and camera, framing, room, window, curtains, desk, chair, laptop, lamp, lighting and colors, her hair, outfit, body size and position, line style and rendering. Same 16:9 canvas, opaque. Input 2: Yoon Seoha character sheet = face identity reference only. Change ONLY her facial expression and the small body language described below. No text, numbers, UI or icons; the laptop screen stays a plain glow. Keep her face and hands above the bottom 22% of the frame.\nChange: Expression EX07 tired: upper eyelids lowered, eyes half-focused, a slow blink feeling, mouth slightly slack (not yawning wide). Body: neck and shoulders sink a little, head tilted slightly lower toward the screen, right hand still resting loosely on the mouse with relaxed fingers. Sleepy end of a long day, not sick, not sad.",
+    "status": "adopted",
+    "scene": "SCN_M01",
+    "pose": "P03",
+    "expression": "EX07",
+    "mvp_expression": "tired",
+    "review_notes": [
+      "Expression variant of ART-0051 (EX07); generated as an edit with ART-0051 as Input 1. Minor drift outside the face may occur and is not claimed absent."
+    ],
+    "actual_size": [
+      1672,
+      941
+    ],
+    "adopted_on": "2026-12-03",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23ad2-3cb8-7500-87cc-147c9d030755\\exec-78c6e8e6-40a5-42de-9c39-f8e0c2e2bf4b.png"
+  },
+  {
+    "id": "ART-0053",
+    "key": "cg_first_night_desk_relief",
+    "kind": "cg",
+    "target": [
+      3840,
+      2160
+    ],
+    "alpha": false,
+    "path": "Assets/Art/Cutscenes/cg_first_night_desk_relief_v001.png",
+    "references": [
+      "Assets/Art/Cutscenes/cg_first_night_desk_focus_v001.png",
+      "docs/concepts/chr_yoon_seoha_sheet_v001.png"
+    ],
+    "prompt": "Use case: expression variant of an existing game event CG (scene SCN_M01). EDIT Input 1, the approved base CG. Keep EVERYTHING identical to Input 1: exact composition and camera, framing, room, window, curtains, desk, chair, laptop, lamp, lighting and colors, her hair, outfit, body size and position, line style and rendering. Same 16:9 canvas, opaque. Input 2: Yoon Seoha character sheet = face identity reference only. Change ONLY her facial expression and the small body language described below. No text, numbers, UI or icons; the laptop screen stays a plain glow. Keep her face and hands above the bottom 22% of the frame.\nChange: Expression EX10 gentle relief: eyelids soften, brows relaxed and level, the corners of the mouth lift only very slightly, as if quietly exhaling. Body: shoulders drop and relax, she leans back a few degrees from the screen, right hand rests on the mouse without gripping. Calm acceptance, not a big smile.",
+    "status": "adopted",
+    "scene": "SCN_M01",
+    "pose": "P03",
+    "expression": "EX10",
+    "mvp_expression": "normal",
+    "review_notes": [
+      "Expression variant of ART-0051 (EX10); generated as an edit with ART-0051 as Input 1. Minor drift outside the face may occur and is not claimed absent."
+    ],
+    "actual_size": [
+      1672,
+      941
+    ],
+    "adopted_on": "2026-12-03",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23ad3-57c4-7d22-89a6-1c3f9f5e9432\\exec-20b9282f-9aa0-418d-be74-533c63abbbec.png"
+  },
+  {
+    "id": "ART-0054",
+    "key": "cg_first_night_desk_small_joy",
+    "kind": "cg",
+    "target": [
+      3840,
+      2160
+    ],
+    "alpha": false,
+    "path": "Assets/Art/Cutscenes/cg_first_night_desk_small_joy_v001.png",
+    "references": [
+      "Assets/Art/Cutscenes/cg_first_night_desk_focus_v001.png",
+      "docs/concepts/chr_yoon_seoha_sheet_v001.png"
+    ],
+    "prompt": "Use case: expression variant of an existing game event CG (scene SCN_M01). EDIT Input 1, the approved base CG. Keep EVERYTHING identical to Input 1: exact composition and camera, framing, room, window, curtains, desk, chair, laptop, lamp, lighting and colors, her hair, outfit, body size and position, line style and rendering. Same 16:9 canvas, opaque. Input 2: Yoon Seoha character sheet = face identity reference only. Change ONLY her facial expression and the small body language described below. No text, numbers, UI or icons; the laptop screen stays a plain glow. Keep her face and hands above the bottom 22% of the frame.\nChange: Expression EX03 small private joy: outer corners of the eyes soften, both mouth corners rise into a small closed-mouth smile, faint blush slightly warmer. Body: head tilts a little to one side, fingers on the mouse look light. Happy she did today's work, restrained and warm, not ecstatic, mouth not wide open.",
+    "status": "adopted",
+    "scene": "SCN_M01",
+    "pose": "P03",
+    "expression": "EX03",
+    "mvp_expression": "happy",
+    "review_notes": [
+      "Expression variant of ART-0051 (EX03); generated as an edit with ART-0051 as Input 1. Minor drift outside the face may occur and is not claimed absent."
+    ],
+    "actual_size": [
+      1672,
+      941
+    ],
+    "adopted_on": "2026-12-03",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23ad4-7fe0-76e3-bd89-2e1884cace7f\\exec-8b51d86c-696b-4871-a4c7-e8f8bec0a0f3.png"
+  }
+]
