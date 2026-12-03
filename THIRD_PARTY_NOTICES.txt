@@ -179,6 +179,9 @@ ART-0081: Assets/Art/UI/Sites/ui_site_community_logo_v001.png
 ART-0082: Assets/Art/Backgrounds/bg_home_stage01_day_v002.png
 ART-0083: Assets/Art/Props/Store/prop_store_counter_front_v001.png
 ART-0084: Assets/Art/Backgrounds/bg_home_stage01_night_v002.png
+ART-0085: Assets/Art/Jobs/Delivery/delivery_icons_sheet_v001.png
+ART-0086: Assets/Art/Jobs/Delivery/bg_delivery_ground_v001.png
+ART-0087: Assets/Art/Backgrounds/bg_tutor_room_v001.png
 Original output, exact prompt, references and hashes: ThirdParty/Generated/<AssetID>/provenance.json
 Release clearance is not established.
 

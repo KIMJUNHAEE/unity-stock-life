@@ -35,17 +35,8 @@ namespace StockGame
         // ───────────────────────── 알바 ─────────────────────────
 
         /// <summary>알바 완료. 연체 중이면 일부 자동 상환 후 남은 금액을 현금으로.</summary>
-        public long CompleteJob(long pay)
-        {
-            long garnish = GarnishJobPay(pay);
-            S.Cash += pay - garnish;
-            S.Today.JobDone = true;
-            S.Today.JobPay = pay;
-            S.Today.JobGarnish = garnish;
-            S.Condition = Math.Max(0, S.Condition - Cfg.D("job", "condition_cost", 8));
-            StartEvening();
-            return garnish;
-        }
+        /// <summary>편의점 근무를 끝까지 마쳤을 때 (예전 호출 호환).</summary>
+        public long CompleteJob(long pay) { return CompleteJob(pay, "store", true); }
 
         /// <summary>휴식: 수입 없이 근무 피로도 없이 저녁으로 넘어간다 (기본 수면 회복 상태 유지).</summary>
         public void SkipJob()

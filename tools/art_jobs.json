@@ -1076,5 +1076,86 @@
     "adopted_on": "2026-12-03",
     "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23bd9-883c-7ef1-b819-85c7c4d603f7\\exec-44fe3e4b-47e1-4287-be4d-4dd12f4f2fcf.png",
     "ledger_status": "검토 후보·집 밤 배경 (ART-0082 짝)"
+  },
+  {
+    "id": "ART-0085",
+    "key": "delivery_icons",
+    "kind": "ui_icon_sheet",
+    "target": [
+      1672,
+      941
+    ],
+    "alpha": true,
+    "path": "Assets/Art/Jobs/Delivery/delivery_icons_sheet_v001.png",
+    "references": [
+      "Assets/Art/Props/Store/prop_store_counter_front_v001.png",
+      "Assets/Art/UI/Sites/ui_site_community_logo_v001.png"
+    ],
+    "prompt": "Use case: map icons for a top-down delivery minigame. ONE landscape image, target 1672x941, TRANSPARENT background.\nBright soft pastel Korean 2D anime life-sim game art matching the references: thin crisp dark linework, flat cel shading, milky white, mint, peach, powder blue, lavender and soft wood tones. No people unless stated, no text, no letters, no numbers, no logos, no brand names, no watermark, no UI.\nDraw EXACTLY SIX separate icons arranged in a clean 3 columns x 2 rows grid, each centered in its own cell with wide transparent gaps between them, all at the same scale, seen from a high top-down 3/4 angle (like a cozy map game):\nrow 1: (1) a small convenience store building with a mint striped awning (no sign text), (2) a pastel apartment building, (3) a small office building with blue glass windows.\nrow 2: (4) a cozy small house with a tiny yard, (5) a delivery rider on a small cream-and-mint scooter with a delivery box, seen from above, facing right, (6) an orange-and-white traffic cone next to a small striped construction barrier.\nEach icon must be a compact, readable silhouette with a thin dark outline and no ground shadow plate, no frame, no background tile.",
+    "status": "adopted",
+    "scene": "job_delivery",
+    "review_notes": [
+      "Cropped into separate sprites by alpha components."
+    ],
+    "actual_size": [
+      1602,
+      981
+    ],
+    "adopted_on": "2026-12-04",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23ca9-dd0e-7cb2-9759-ff74de6ac0c0\\exec-95ace037-9dfe-4c0e-bc42-4f3f6e41209a.png",
+    "ledger_status": "검토 후보·배달 지도 아이콘 6종 (시트를 개별 그림으로 분리해 사용)"
+  },
+  {
+    "id": "ART-0086",
+    "key": "delivery_ground",
+    "kind": "background",
+    "target": [
+      1672,
+      941
+    ],
+    "alpha": false,
+    "path": "Assets/Art/Jobs/Delivery/bg_delivery_ground_v001.png",
+    "references": [
+      "Assets/Art/Backgrounds/bg_store_morning_v001.png"
+    ],
+    "prompt": "Use case: ground layer of a top-down neighborhood map for a delivery minigame; roads and buildings are drawn on top by the game. ONE landscape 16:9 image, target 1672x941, opaque.\nBright soft pastel Korean 2D anime life-sim game art matching the references: thin crisp dark linework, flat cel shading, milky white, mint, peach, powder blue, lavender and soft wood tones. No people unless stated, no text, no letters, no numbers, no logos, no brand names, no watermark, no UI.\nStrict top-down view (straight from above). Soft light-green lawn covering the whole image with low-contrast details evenly spread: small round trees, flower beds, small square paving patches, a tiny pond, a few benches. Keep it calm and low contrast so grey roads and icons placed on top stay readable. NO roads, NO streets, NO buildings, NO cars, NO paths crossing the whole image.",
+    "status": "adopted",
+    "scene": "job_delivery",
+    "review_notes": [],
+    "actual_size": [
+      1672,
+      941
+    ],
+    "adopted_on": "2026-12-04",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23ca9-dd0e-7d73-952e-34449532f3dd\\exec-892bd85e-6d83-40d5-8214-cee3327655f2.png",
+    "ledger_status": "검토 후보·배달 지도 바탕"
+  },
+  {
+    "id": "ART-0087",
+    "key": "bg_tutor_room",
+    "kind": "background",
+    "target": [
+      1672,
+      941
+    ],
+    "alpha": false,
+    "path": "Assets/Art/Backgrounds/bg_tutor_room_v001.png",
+    "references": [
+      "Assets/Art/Backgrounds/bg_home_stage01_day_v002.png",
+      "Assets/Art/Backgrounds/bg_store_morning_v001.png"
+    ],
+    "prompt": "Use case: background of a tutoring minigame set in a small rented study room of a study cafe, daytime. ONE landscape 16:9 image, target 1672x941, opaque.\nBright soft pastel Korean 2D anime life-sim game art matching the references: thin crisp dark linework, flat cel shading, milky white, mint, peach, powder blue, lavender and soft wood tones. No people unless stated, no text, no letters, no numbers, no logos, no brand names, no watermark, no UI.\nStraight-on front view at seated eye level. A clean small study room: a whiteboard on the back wall with only abstract colored marker strokes and simple shapes (NO readable letters or numbers), a window with soft daylight on the right, a bookshelf, a potted plant, a wall clock without numbers. A light wooden table edge runs across the bottom 12% of the image with a closed notebook and two pencils on it. An empty chair behind the table in the center (a student character will be placed there by the game). No people.",
+    "status": "adopted",
+    "scene": "job_tutor",
+    "review_notes": [
+      "Student uses the existing adult customer sprite (백소은 · 대학생)."
+    ],
+    "actual_size": [
+      1672,
+      941
+    ],
+    "adopted_on": "2026-12-04",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23ca9-dd0e-7c01-8d6f-619e2366b74d\\exec-80859a33-1a97-4af2-b68c-8e4be3c86ef0.png",
+    "ledger_status": "검토 후보·과외 공부방 배경"
   }
 ]

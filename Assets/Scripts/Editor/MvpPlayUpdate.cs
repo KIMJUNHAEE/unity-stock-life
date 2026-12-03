@@ -42,7 +42,14 @@ namespace StockGame.EditorTools
             if (UIBuilder.ReworkHomePanel(t.Find("Screen_Home"))) log.Add("집: 행복도·식사·생활 행동");
             if (UIBuilder.ReworkRoom(t.Find("Screen_Home"), cfg.shop.roomDay)) log.Add("집: 방 배경·가구 바닥 기준 배치");
             if (UIBuilder.AddPauseCover(t.Find("Screen_Desktop"))) log.Add("컴퓨터: 장중 정지 화면");
+            if (UIBuilder.AddStartTradingButton(t.Find("Screen_Desktop"))) log.Add("컴퓨터: 오늘 거래 시작 버튼");
             if (UIBuilder.ReworkJobScreen(t.Find("Screen_Job"), AssetDatabase.LoadAssetAtPath<Sprite>(CounterFrontPath))) log.Add("편의점: 계산대·타이머·결제 안내");
+            var gr = Object.FindFirstObjectByType<GameRoot>();
+            if (UIBuilder.AddDeliveryScreen(t, gr, cfg.job.delivery)) log.Add("알바: 배달 화면");
+            if (UIBuilder.AddTutorScreen(t, gr, cfg.job.tutor)) log.Add("알바: 과외 화면");
+            var jobLabel = t.Find("Screen_Home") != null ? FindChildDeep(t.Find("Screen_Home"), "Btn_Job/Label") : null;
+            var jl = jobLabel != null ? jobLabel.GetComponent<UnityEngine.UI.Text>() : null;
+            if (jl != null && jl.text.StartsWith("편의점 출근")) { Undo.RecordObject(jl, "label"); jl.text = "아침 알바 하러 가기"; }
 
             GameConfig.NotifyChanged();
             EditorSceneManager.MarkSceneDirty(ui.scene);
@@ -143,6 +150,8 @@ namespace StockGame.EditorTools
             changed |= EnsureSceneTuning(cfg, log);
             changed |= EnsureSiteLogos(cfg, log);
             changed |= EnsureDailyPlay(cfg, log);
+            changed |= EnsurePartTimeJobs(cfg, log);
+            changed |= EnsureHappinessContent(cfg, log);
             changed |= EnsureBrowseTutorial(cfg, log);
             changed |= UpgradeLineImage(cfg, FirstGoalB, "cg_first_goal_b_sticker_v001", "cg_first_goal_b_sticker_v002", log);
             bool hasMeeting = false;
@@ -353,6 +362,50 @@ namespace StockGame.EditorTools
             return changed;
         }
 
+        static Transform FindChildDeep(Transform root, string path)
+        {
+            var direct = root.Find(path);
+            if (direct != null) return direct;
+            foreach (Transform c in root) { var r = FindChildDeep(c, path); if (r != null) return r; }
+            return null;
+        }
+
+        /// <summary>
+        /// 배달·과외 알바 (하루 플레이 상세 설계 3장): config/job.json 의 delivery·tutor 값(과외 문제 목록 포함)을 처음 한 번 가져오고,
+        /// 지도 아이콘(ART-0085)·지도 바탕(ART-0086)·과외 배경(ART-0087)·수강생(기존 백소은 손님 그림)을 연결한다.
+        /// </summary>
+        static bool EnsurePartTimeJobs(GameConfig cfg, List<string> log)
+        {
+            bool changed = false;
+            if (cfg.job.tutor.problems.Count == 0)
+            {
+                string path = System.IO.Path.Combine(System.IO.Directory.GetParent(Application.dataPath).FullName, "config/job.json");
+                if (System.IO.File.Exists(path))
+                {
+                    var tree = MiniJson.Parse(System.IO.File.ReadAllText(path));
+                    var d = J.Get(tree, "delivery"); if (d != null) ConfigTree.Fill(cfg.job.delivery, d);
+                    var tt = J.Get(tree, "tutor"); if (tt != null) ConfigTree.Fill(cfg.job.tutor, tt);
+                    if (cfg.job.tutor.problems.Count > 0) { log.Add("알바: 배달·과외 설정과 과외 문제 " + cfg.job.tutor.problems.Count + "개"); changed = true; }
+                }
+            }
+            var dc = cfg.job.delivery;
+            System.Func<Sprite, string, Sprite> load = (cur, p) => cur != null ? cur : AssetDatabase.LoadAssetAtPath<Sprite>(p);
+            const string dir = "Assets/Art/Jobs/Delivery/";
+            var before = new Object[] { dc.ground, dc.store, dc.apartment, dc.office, dc.house, dc.rider, dc.cone, cfg.job.tutor.background, cfg.job.tutor.student };
+            dc.ground = load(dc.ground, dir + "bg_delivery_ground_v001.png");
+            dc.store = load(dc.store, dir + "icon_delivery_store_v001.png");
+            dc.apartment = load(dc.apartment, dir + "icon_delivery_apartment_v001.png");
+            dc.office = load(dc.office, dir + "icon_delivery_office_v001.png");
+            dc.house = load(dc.house, dir + "icon_delivery_house_v001.png");
+            dc.rider = load(dc.rider, dir + "icon_delivery_rider_v001.png");
+            dc.cone = load(dc.cone, dir + "icon_delivery_cone_v001.png");
+            cfg.job.tutor.background = load(cfg.job.tutor.background, "Assets/Art/Backgrounds/bg_tutor_room_v001.png");
+            cfg.job.tutor.student = load(cfg.job.tutor.student, "Assets/Art/Characters/Customers/chr_baek_soeun_customer_v001.png");
+            var after = new Object[] { dc.ground, dc.store, dc.apartment, dc.office, dc.house, dc.rider, dc.cone, cfg.job.tutor.background, cfg.job.tutor.student };
+            for (int i = 0; i < before.Length; i++) if (before[i] != after[i]) { changed = true; }
+            return changed;
+        }
+
         /// <summary>브라우저 즐겨찾기 타일의 사이트 로고 (ART-0080·0081).</summary>
         static bool EnsureSiteLogos(GameConfig cfg, List<string> log)
         {
@@ -439,6 +492,75 @@ namespace StockGame.EditorTools
             });
             log.Add("생활 선택 장면: " + title);
             return true;
+        }
+
+        static LineCfg L(string text, string expr) { return new LineCfg { speaker = "서하", text = text, expression = expr }; }
+
+        /// <summary>
+        /// 행복도 대사·밤 장면 (하루 플레이 상세 설계 2장). 장면은 기존 방(밤) 배경 + 서하 입상으로 짧게 연출하고,
+        /// 필수 스토리보다 먼저 재생하지 않도록 우선순위를 낮게 둔다. 호감도·연애 조건은 쓰지 않는다.
+        /// </summary>
+        static bool EnsureHappinessContent(GameConfig cfg, List<string> log)
+        {
+            bool changed = false;
+            var d = cfg.dialogue;
+            changed |= Reaction(d, "life_walk", log, L("밤공기 좋다. 머리가 좀 맑아졌어.", "happy"), L("동네 한 바퀴만 돌았는데 기분이 다르네.", "normal"));
+            changed |= Reaction(d, "life_rest", log, L("음악 틀어 놓고 잠깐 누워 있자.", "normal"), L("아무것도 안 하는 시간도 필요해.", "happy"));
+            changed |= Reaction(d, "life_hobby", log, L("오늘은 나를 위해 조금 썼어. 후회 안 해.", "happy"), L("좋아하는 걸 하니까 시간이 금방 가네.", "happy"));
+            changed |= Reaction(d, "morning_low_happiness", log, L("…일어나기 싫다. 그래도 밥부터 챙겨 먹자.", "sad"), L("요즘 좀 지쳤나 봐. 오늘은 천천히 가자.", "tired"));
+            changed |= Reaction(d, "morning_high_happiness", log, L("잘 잤다! 오늘도 해 보자.", "happy"), L("기분 좋은 아침이야.", "happy"));
+            changed |= Reaction(d, "use_home_basic", log, L("간단하지만 배는 채웠어.", "normal"));
+            changed |= Reaction(d, "use_home_cooked", log, L("밥이랑 반찬 몇 가지. 이 정도면 충분해.", "happy"));
+            changed |= Reaction(d, "use_delivery_fav", log, L("오늘은 먹고 싶은 걸로! 이건 사치 아니야.", "happy"));
+
+            var cs = cfg.cutscenes;
+            System.Func<string, bool> has = id => cs.scenes.Exists(s => s != null && s.id == id);
+            var bg = cfg.shop.roomNight != null ? cfg.shop.roomNight : cfg.shop.roomDay;
+            if (!has("CS_small_happiness"))
+            {
+                var sc = new SceneCfg
+                {
+                    id = "CS_small_happiness", title = "소소한 행복", category = "생활", priority = 18, repeatable = true, countsForCollection = true,
+                    image = bg, useCharacterLayer = true,
+                    hint = "밥을 챙기고, 하루를 마무리하는 시간도 가져 보자.",
+                    conditionText = "밤 행복도 80 이상 · 식사 완료 · 생활 행동 완료",
+                    lines = new List<LineCfg>
+                    {
+                        L("밥도 먹었고, 산책도 했고… 오늘은 좀 괜찮은 하루였어.", "happy"),
+                        L("빚은 그대로인데, 이상하게 마음이 가벼워.", "normal"),
+                        L("이런 날이 조금씩 늘어나면 좋겠다.", "happy"),
+                    }
+                };
+                sc.conditions.items.Add(C("happiness", CompareOp.GreaterOrEqual, 80));
+                sc.conditions.items.Add(C("meal_done_today", CompareOp.Equal, 1));
+                sc.conditions.items.Add(C("life_action_done_today", CompareOp.Equal, 1));
+                cs.scenes.Add(sc);
+                log.Add("밤 장면: 소소한 행복");
+                changed = true;
+            }
+            if (!has("CS_dinner_again"))
+            {
+                var sc = new SceneCfg
+                {
+                    id = "CS_dinner_again", title = "다시 챙긴 저녁", category = "생활", priority = 22, repeatable = true, countsForCollection = true,
+                    image = bg, useCharacterLayer = true,
+                    hint = "기운 없는 날에도 저녁 한 끼부터.",
+                    conditionText = "아침 행복도 30 미만 → 밤 40 이상 회복 · 식사 완료",
+                    lines = new List<LineCfg>
+                    {
+                        L("아침엔 아무것도 하기 싫었는데.", "tired"),
+                        L("따뜻한 거 먹으니까 조금 살 것 같아.", "normal"),
+                        L("내일도 이렇게 하나씩 챙기자.", "happy"),
+                    }
+                };
+                sc.conditions.items.Add(C("happiness_morning", CompareOp.Less, 30));
+                sc.conditions.items.Add(C("happiness", CompareOp.GreaterOrEqual, 40));
+                sc.conditions.items.Add(C("meal_done_today", CompareOp.Equal, 1));
+                cs.scenes.Add(sc);
+                log.Add("밤 장면: 다시 챙긴 저녁");
+                changed = true;
+            }
+            return changed;
         }
 
         static bool Reaction(DialogueConfig d, string key, List<string> log, params LineCfg[] lines)

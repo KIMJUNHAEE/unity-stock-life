@@ -1,0 +1,2197 @@
+fileFormatVersion: 2
+guid: 677fc2d32b578a542b0f0955dd77580f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1412640206818990300
+    second: delivery_icons_sheet_v001_0
+  - first:
+      213: 6260422663867789272
+    second: delivery_icons_sheet_v001_1
+  - first:
+      213: 6724389769315053998
+    second: delivery_icons_sheet_v001_2
+  - first:
+      213: 1375305159864883755
+    second: delivery_icons_sheet_v001_3
+  - first:
+      213: -9168457538987440132
+    second: delivery_icons_sheet_v001_4
+  - first:
+      213: 7529120449215084884
+    second: delivery_icons_sheet_v001_5
+  - first:
+      213: 1519410908810740180
+    second: delivery_icons_sheet_v001_6
+  - first:
+      213: -6478178279276109785
+    second: delivery_icons_sheet_v001_7
+  - first:
+      213: -7337342320987409143
+    second: delivery_icons_sheet_v001_8
+  - first:
+      213: 6928564488738368684
+    second: delivery_icons_sheet_v001_9
+  - first:
+      213: -1210028691292987286
+    second: delivery_icons_sheet_v001_10
+  - first:
+      213: 5083163459464125539
+    second: delivery_icons_sheet_v001_11
+  - first:
+      213: -3267239524233947694
+    second: delivery_icons_sheet_v001_12
+  - first:
+      213: 7327687615724868681
+    second: delivery_icons_sheet_v001_13
+  - first:
+      213: -3516544566685406091
+    second: delivery_icons_sheet_v001_14
+  - first:
+      213: 5024681715553330230
+    second: delivery_icons_sheet_v001_15
+  - first:
+      213: 3191586496072291344
+    second: delivery_icons_sheet_v001_16
+  - first:
+      213: 3808471200485018145
+    second: delivery_icons_sheet_v001_17
+  - first:
+      213: 4721144366337228086
+    second: delivery_icons_sheet_v001_18
+  - first:
+      213: 6297384877327203794
+    second: delivery_icons_sheet_v001_19
+  - first:
+      213: -1397339767562993412
+    second: delivery_icons_sheet_v001_20
+  - first:
+      213: -5598358859074525625
+    second: delivery_icons_sheet_v001_21
+  - first:
+      213: 1377437291768824230
+    second: delivery_icons_sheet_v001_22
+  - first:
+      213: -5562261694576565407
+    second: delivery_icons_sheet_v001_23
+  - first:
+      213: -9053085755996458732
+    second: delivery_icons_sheet_v001_24
+  - first:
+      213: 6985539672732859587
+    second: delivery_icons_sheet_v001_25
+  - first:
+      213: -7580915239995805287
+    second: delivery_icons_sheet_v001_26
+  - first:
+      213: 2816761465381852608
+    second: delivery_icons_sheet_v001_27
+  - first:
+      213: -7465925372786862933
+    second: delivery_icons_sheet_v001_28
+  - first:
+      213: -7042973771032811000
+    second: delivery_icons_sheet_v001_29
+  - first:
+      213: -1305271337752636559
+    second: delivery_icons_sheet_v001_30
+  - first:
+      213: -7554425679811086366
+    second: delivery_icons_sheet_v001_31
+  - first:
+      213: -8498924632903373652
+    second: delivery_icons_sheet_v001_32
+  - first:
+      213: 4870589113371111077
+    second: delivery_icons_sheet_v001_33
+  - first:
+      213: 3722608842807663382
+    second: delivery_icons_sheet_v001_34
+  - first:
+      213: 5067277374312370546
+    second: delivery_icons_sheet_v001_35
+  - first:
+      213: -3472670263911261264
+    second: delivery_icons_sheet_v001_36
+  - first:
+      213: 5333040902640405273
+    second: delivery_icons_sheet_v001_37
+  - first:
+      213: 4877113668557049004
+    second: delivery_icons_sheet_v001_38
+  - first:
+      213: 6582935376217141980
+    second: delivery_icons_sheet_v001_39
+  - first:
+      213: -2733736136753266941
+    second: delivery_icons_sheet_v001_40
+  - first:
+      213: 8520905389555624399
+    second: delivery_icons_sheet_v001_41
+  - first:
+      213: 4585583094241322220
+    second: delivery_icons_sheet_v001_42
+  - first:
+      213: -9073891968521068594
+    second: delivery_icons_sheet_v001_43
+  - first:
+      213: 6387062030453348349
+    second: delivery_icons_sheet_v001_44
+  - first:
+      213: 3127173168510322923
+    second: delivery_icons_sheet_v001_45
+  - first:
+      213: -7490367793549985729
+    second: delivery_icons_sheet_v001_46
+  - first:
+      213: 8124144200857151463
+    second: delivery_icons_sheet_v001_47
+  - first:
+      213: -4099654129782568477
+    second: delivery_icons_sheet_v001_48
+  - first:
+      213: -4598286660694490825
+    second: delivery_icons_sheet_v001_49
+  - first:
+      213: -8804231164337345951
+    second: delivery_icons_sheet_v001_50
+  - first:
+      213: 9172394853862883969
+    second: delivery_icons_sheet_v001_51
+  - first:
+      213: 5227630216045356378
+    second: delivery_icons_sheet_v001_52
+  - first:
+      213: -1489402053524469414
+    second: delivery_icons_sheet_v001_53
+  - first:
+      213: 2929704097230766834
+    second: delivery_icons_sheet_v001_54
+  - first:
+      213: 1503947539708155811
+    second: delivery_icons_sheet_v001_55
+  - first:
+      213: 4807001725515612
+    second: delivery_icons_sheet_v001_56
+  - first:
+      213: -8097561688771349418
+    second: delivery_icons_sheet_v001_57
+  - first:
+      213: -2587203200083653056
+    second: delivery_icons_sheet_v001_58
+  - first:
+      213: 3552345123705847662
+    second: delivery_icons_sheet_v001_59
+  - first:
+      213: 4718585082050467874
+    second: delivery_icons_sheet_v001_60
+  - first:
+      213: -5007717005426591344
+    second: delivery_icons_sheet_v001_61
+  - first:
+      213: 3831855332985292232
+    second: delivery_icons_sheet_v001_62
+  - first:
+      213: -2747212718045099454
+    second: delivery_icons_sheet_v001_63
+  - first:
+      213: 4046369792781864703
+    second: delivery_icons_sheet_v001_64
+  - first:
+      213: -797683395446750467
+    second: delivery_icons_sheet_v001_65
+  - first:
+      213: 4638980102710849744
+    second: delivery_icons_sheet_v001_66
+  - first:
+      213: 1598179670235161898
+    second: delivery_icons_sheet_v001_67
+  - first:
+      213: 6052689372144526847
+    second: delivery_icons_sheet_v001_68
+  - first:
+      213: 3435472337336086647
+    second: delivery_icons_sheet_v001_69
+  - first:
+      213: -3663512276745790566
+    second: delivery_icons_sheet_v001_70
+  - first:
+      213: -4442843823398073219
+    second: delivery_icons_sheet_v001_71
+  - first:
+      213: 2637550981319991299
+    second: delivery_icons_sheet_v001_72
+  - first:
+      213: -8936355998933807886
+    second: delivery_icons_sheet_v001_73
+  - first:
+      213: 4811166172796432040
+    second: delivery_icons_sheet_v001_74
+  - first:
+      213: 1496365298040369635
+    second: delivery_icons_sheet_v001_75
+  - first:
+      213: -6774547366100794748
+    second: delivery_icons_sheet_v001_76
+  - first:
+      213: 2430904982806556781
+    second: delivery_icons_sheet_v001_77
+  - first:
+      213: -3904465879395030933
+    second: delivery_icons_sheet_v001_78
+  - first:
+      213: -1623177646634044945
+    second: delivery_icons_sheet_v001_79
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 483
+        width: 508
+        height: 497
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd851ea98c4ba9310800000000000000
+      internalID: 1412640206818990300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_1
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 954
+        width: 24
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dfe4af5e3d71e650800000000000000
+      internalID: 6260422663867789272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_2
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 968
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea17b4b2ed4d15d50800000000000000
+      internalID: 6724389769315053998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_3
+      rect:
+        serializedVersion: 2
+        x: 509
+        y: 451
+        width: 547
+        height: 526
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2a128791c0161310800000000000000
+      internalID: 1375305159864883755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_4
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 958
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf7c662e17813c080800000000000000
+      internalID: -9168457538987440132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_5
+      rect:
+        serializedVersion: 2
+        x: 993
+        y: 152
+        width: 607
+        height: 827
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4593896582fcc7860800000000000000
+      internalID: 7529120449215084884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_6
+      rect:
+        serializedVersion: 2
+        x: 1073
+        y: 948
+        width: 17
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d1848fdb28061510800000000000000
+      internalID: 1519410908810740180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_7
+      rect:
+        serializedVersion: 2
+        x: 1407
+        y: 950
+        width: 20
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 720a8188d23e816a0800000000000000
+      internalID: -6478178279276109785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_8
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 924
+        width: 27
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 905fa12b8068c2a90800000000000000
+      internalID: -7337342320987409143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_9
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 927
+        width: 40
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cace2a281b4372060800000000000000
+      internalID: 6928564488738368684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_10
+      rect:
+        serializedVersion: 2
+        x: 663
+        y: 948
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a606377f05d153fe0800000000000000
+      internalID: -1210028691292987286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_11
+      rect:
+        serializedVersion: 2
+        x: 1151
+        y: 950
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36cda901c360b8640800000000000000
+      internalID: 5083163459464125539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_12
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 948
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d55be996fe68a2d0800000000000000
+      internalID: -3267239524233947694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_13
+      rect:
+        serializedVersion: 2
+        x: 1169
+        y: 948
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9445f40101d21b560800000000000000
+      internalID: 7327687615724868681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_14
+      rect:
+        serializedVersion: 2
+        x: 1177
+        y: 956
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57ce2e91959b23fc0800000000000000
+      internalID: -3516544566685406091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_15
+      rect:
+        serializedVersion: 2
+        x: 377
+        y: 919
+        width: 25
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 634e4fcf5614bb540800000000000000
+      internalID: 5024681715553330230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_16
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 941
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0149258220bca4c20800000000000000
+      internalID: 3191586496072291344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_17
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 924
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12a0732f0686ad430800000000000000
+      internalID: 3808471200485018145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_18
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 932
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63dfdd899cfd48140800000000000000
+      internalID: 4721144366337228086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_19
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 928
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dd31035e2ec46750800000000000000
+      internalID: 6297384877327203794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_20
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 928
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf081e382e6ab9ce0800000000000000
+      internalID: -1397339767562993412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_21
+      rect:
+        serializedVersion: 2
+        x: 469
+        y: 886
+        width: 53
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 746a3bf6742ae42b0800000000000000
+      internalID: -5598358859074525625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_22
+      rect:
+        serializedVersion: 2
+        x: 509
+        y: 873
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a1c14c3be3ad1310800000000000000
+      internalID: 1377437291768824230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_23
+      rect:
+        serializedVersion: 2
+        x: 1053
+        y: 883
+        width: 21
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 163600b7570eec2b0800000000000000
+      internalID: -5562261694576565407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_24
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 873
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 411bea0687afc5280800000000000000
+      internalID: -9053085755996458732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_25
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 817
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ccf3a5425f91f060800000000000000
+      internalID: 6985539672732859587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_26
+      rect:
+        serializedVersion: 2
+        x: 1043
+        y: 682
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99174bf21cd2bc690800000000000000
+      internalID: -7580915239995805287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_27
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 568
+        width: 33
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c5181101a5271720800000000000000
+      internalID: 2816761465381852608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_28
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 471
+        width: 128
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba4967bfd64b36890800000000000000
+      internalID: -7465925372786862933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_29
+      rect:
+        serializedVersion: 2
+        x: 1027
+        y: 528
+        width: 33
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80a2237aba4524e90800000000000000
+      internalID: -7042973771032811000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_30
+      rect:
+        serializedVersion: 2
+        x: 1047
+        y: 526
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17351c942aeb2ede0800000000000000
+      internalID: -1305271337752636559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_31
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 530
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e775c88ed9492790800000000000000
+      internalID: -7554425679811086366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_32
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 481
+        width: 13
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cac2afa5311cd0a80800000000000000
+      internalID: -8498924632903373652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_33
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 500
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aeae5d3efec79340800000000000000
+      internalID: 4870589113371111077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_34
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 487
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61b5741f40d59a330800000000000000
+      internalID: 3722608842807663382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_35
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 485
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2715342ace5925640800000000000000
+      internalID: 5067277374312370546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_36
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 479
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bbd1814bc89ecfc0800000000000000
+      internalID: -3472670263911261264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_37
+      rect:
+        serializedVersion: 2
+        x: 1081
+        y: 473
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91b828ef174c20a40800000000000000
+      internalID: 5333040902640405273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_38
+      rect:
+        serializedVersion: 2
+        x: 1268
+        y: 473
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cac8b8f9a0dfea340800000000000000
+      internalID: 4877113668557049004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_39
+      rect:
+        serializedVersion: 2
+        x: 1498
+        y: 471
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd276c6c8d84b5b50800000000000000
+      internalID: 6582935376217141980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_40
+      rect:
+        serializedVersion: 2
+        x: 1508
+        y: 469
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30f3c23b771df0ad0800000000000000
+      internalID: -2733736136753266941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_41
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 0
+        width: 532
+        height: 470
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc9ac2d5e46504670800000000000000
+      internalID: 8520905389555624399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_42
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 18
+        width: 445
+        height: 450
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce46a4c578343af30800000000000000
+      internalID: 4585583094241322220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_43
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 449
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecf1806845f031280800000000000000
+      internalID: -9073891968521068594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_44
+      rect:
+        serializedVersion: 2
+        x: 1151
+        y: 463
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df79e8b931763a850800000000000000
+      internalID: 6387062030453348349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_45
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 449
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be8c034ad63f56b20800000000000000
+      internalID: 3127173168510322923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_46
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 419
+        width: 39
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f383d6c6d2edc0890800000000000000
+      internalID: -7490367793549985729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_47
+      rect:
+        serializedVersion: 2
+        x: 975
+        y: 407
+        width: 35
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e7e32c6b12ceb070800000000000000
+      internalID: 8124144200857151463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_48
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 409
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e9c8543a4a1b17c0800000000000000
+      internalID: -4099654129782568477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_49
+      rect:
+        serializedVersion: 2
+        x: 1009
+        y: 425
+        width: 47
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73143e515aa9f20c0800000000000000
+      internalID: -4598286660694490825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_50
+      rect:
+        serializedVersion: 2
+        x: 1199
+        y: 425
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16aaf31276611d580800000000000000
+      internalID: -8804231164337345951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_51
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 425
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1824e1ca584ea4f70800000000000000
+      internalID: 9172394853862883969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_52
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 425
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a556b7cfbf54c8840800000000000000
+      internalID: 5227630216045356378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_53
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 368
+        width: 53
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a59cfe739b4945be0800000000000000
+      internalID: -1489402053524469414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_54
+      rect:
+        serializedVersion: 2
+        x: 1442
+        y: 339
+        width: 97
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f2427caa5668a820800000000000000
+      internalID: 2929704097230766834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_55
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 391
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a79021b1581fd410800000000000000
+      internalID: 1503947539708155811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_56
+      rect:
+        serializedVersion: 2
+        x: 541
+        y: 292
+        width: 67
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c57b84e41f3111000800000000000000
+      internalID: 4807001725515612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_57
+      rect:
+        serializedVersion: 2
+        x: 1236
+        y: 371
+        width: 23
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 654b8f9fb8eaf9f80800000000000000
+      internalID: -8097561688771349418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_58
+      rect:
+        serializedVersion: 2
+        x: 1263
+        y: 376
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04e8249a568681cd0800000000000000
+      internalID: -2587203200083653056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_59
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 367
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6ff312a1177c4130800000000000000
+      internalID: 3552345123705847662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_60
+      rect:
+        serializedVersion: 2
+        x: 1306
+        y: 371
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 228531ac128cb7140800000000000000
+      internalID: 4718585082050467874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_61
+      rect:
+        serializedVersion: 2
+        x: 1111
+        y: 310
+        width: 46
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0997dd36ae3018ab0800000000000000
+      internalID: -5007717005426591344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_62
+      rect:
+        serializedVersion: 2
+        x: 1167
+        y: 357
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c546419f1c7d2530800000000000000
+      internalID: 3831855332985292232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_63
+      rect:
+        serializedVersion: 2
+        x: 1215
+        y: 357
+        width: 28
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24a8c7a9690ffd9d0800000000000000
+      internalID: -2747212718045099454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_64
+      rect:
+        serializedVersion: 2
+        x: 1105
+        y: 337
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffe42a053e7972830800000000000000
+      internalID: 4046369792781864703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_65
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 53
+        width: 440
+        height: 291
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df24b2b9d2f0ee4f0800000000000000
+      internalID: -797683395446750467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_66
+      rect:
+        serializedVersion: 2
+        x: 1245
+        y: 339
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d07f2633d7f06040800000000000000
+      internalID: 4638980102710849744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_67
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 337
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a252e9b41ffdd2610800000000000000
+      internalID: 1598179670235161898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_68
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 303
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff5e47a5ae87ff350800000000000000
+      internalID: 6052689372144526847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_69
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 264
+        width: 21
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 770399e83ef3daf20800000000000000
+      internalID: 3435472337336086647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_70
+      rect:
+        serializedVersion: 2
+        x: 1079
+        y: 306
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9bd8429ef6982dc0800000000000000
+      internalID: -3663512276745790566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_71
+      rect:
+        serializedVersion: 2
+        x: 1023
+        y: 274
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7cc1d1f419d752c0800000000000000
+      internalID: -4442843823398073219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_72
+      rect:
+        serializedVersion: 2
+        x: 1103
+        y: 284
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 300af86a4a67a9420800000000000000
+      internalID: 2637550981319991299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_73
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 252
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fc8e19d09fabf380800000000000000
+      internalID: -8936355998933807886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_74
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 106
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ae28ecb422b4c240800000000000000
+      internalID: 4811166172796432040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_75
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 25
+        width: 33
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e1faeb7f4824c410800000000000000
+      internalID: 1496365298040369635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_76
+      rect:
+        serializedVersion: 2
+        x: 1010
+        y: 69
+        width: 34
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48201894019fbf1a0800000000000000
+      internalID: -6774547366100794748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_77
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 53
+        width: 33
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6079eec33f4cb120800000000000000
+      internalID: 2430904982806556781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_78
+      rect:
+        serializedVersion: 2
+        x: 1370
+        y: 59
+        width: 29
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b68a60d28fc80d9c0800000000000000
+      internalID: -3904465879395030933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: delivery_icons_sheet_v001_79
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 30
+        width: 18
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe1f505c7805979e0800000000000000
+      internalID: -1623177646634044945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      delivery_icons_sheet_v001_0: 1412640206818990300
+      delivery_icons_sheet_v001_1: 6260422663867789272
+      delivery_icons_sheet_v001_10: -1210028691292987286
+      delivery_icons_sheet_v001_11: 5083163459464125539
+      delivery_icons_sheet_v001_12: -3267239524233947694
+      delivery_icons_sheet_v001_13: 7327687615724868681
+      delivery_icons_sheet_v001_14: -3516544566685406091
+      delivery_icons_sheet_v001_15: 5024681715553330230
+      delivery_icons_sheet_v001_16: 3191586496072291344
+      delivery_icons_sheet_v001_17: 3808471200485018145
+      delivery_icons_sheet_v001_18: 4721144366337228086
+      delivery_icons_sheet_v001_19: 6297384877327203794
+      delivery_icons_sheet_v001_2: 6724389769315053998
+      delivery_icons_sheet_v001_20: -1397339767562993412
+      delivery_icons_sheet_v001_21: -5598358859074525625
+      delivery_icons_sheet_v001_22: 1377437291768824230
+      delivery_icons_sheet_v001_23: -5562261694576565407
+      delivery_icons_sheet_v001_24: -9053085755996458732
+      delivery_icons_sheet_v001_25: 6985539672732859587
+      delivery_icons_sheet_v001_26: -7580915239995805287
+      delivery_icons_sheet_v001_27: 2816761465381852608
+      delivery_icons_sheet_v001_28: -7465925372786862933
+      delivery_icons_sheet_v001_29: -7042973771032811000
+      delivery_icons_sheet_v001_3: 1375305159864883755
+      delivery_icons_sheet_v001_30: -1305271337752636559
+      delivery_icons_sheet_v001_31: -7554425679811086366
+      delivery_icons_sheet_v001_32: -8498924632903373652
+      delivery_icons_sheet_v001_33: 4870589113371111077
+      delivery_icons_sheet_v001_34: 3722608842807663382
+      delivery_icons_sheet_v001_35: 5067277374312370546
+      delivery_icons_sheet_v001_36: -3472670263911261264
+      delivery_icons_sheet_v001_37: 5333040902640405273
+      delivery_icons_sheet_v001_38: 4877113668557049004
+      delivery_icons_sheet_v001_39: 6582935376217141980
+      delivery_icons_sheet_v001_4: -9168457538987440132
+      delivery_icons_sheet_v001_40: -2733736136753266941
+      delivery_icons_sheet_v001_41: 8520905389555624399
+      delivery_icons_sheet_v001_42: 4585583094241322220
+      delivery_icons_sheet_v001_43: -9073891968521068594
+      delivery_icons_sheet_v001_44: 6387062030453348349
+      delivery_icons_sheet_v001_45: 3127173168510322923
+      delivery_icons_sheet_v001_46: -7490367793549985729
+      delivery_icons_sheet_v001_47: 8124144200857151463
+      delivery_icons_sheet_v001_48: -4099654129782568477
+      delivery_icons_sheet_v001_49: -4598286660694490825
+      delivery_icons_sheet_v001_5: 7529120449215084884
+      delivery_icons_sheet_v001_50: -8804231164337345951
+      delivery_icons_sheet_v001_51: 9172394853862883969
+      delivery_icons_sheet_v001_52: 5227630216045356378
+      delivery_icons_sheet_v001_53: -1489402053524469414
+      delivery_icons_sheet_v001_54: 2929704097230766834
+      delivery_icons_sheet_v001_55: 1503947539708155811
+      delivery_icons_sheet_v001_56: 4807001725515612
+      delivery_icons_sheet_v001_57: -8097561688771349418
+      delivery_icons_sheet_v001_58: -2587203200083653056
+      delivery_icons_sheet_v001_59: 3552345123705847662
+      delivery_icons_sheet_v001_6: 1519410908810740180
+      delivery_icons_sheet_v001_60: 4718585082050467874
+      delivery_icons_sheet_v001_61: -5007717005426591344
+      delivery_icons_sheet_v001_62: 3831855332985292232
+      delivery_icons_sheet_v001_63: -2747212718045099454
+      delivery_icons_sheet_v001_64: 4046369792781864703
+      delivery_icons_sheet_v001_65: -797683395446750467
+      delivery_icons_sheet_v001_66: 4638980102710849744
+      delivery_icons_sheet_v001_67: 1598179670235161898
+      delivery_icons_sheet_v001_68: 6052689372144526847
+      delivery_icons_sheet_v001_69: 3435472337336086647
+      delivery_icons_sheet_v001_7: -6478178279276109785
+      delivery_icons_sheet_v001_70: -3663512276745790566
+      delivery_icons_sheet_v001_71: -4442843823398073219
+      delivery_icons_sheet_v001_72: 2637550981319991299
+      delivery_icons_sheet_v001_73: -8936355998933807886
+      delivery_icons_sheet_v001_74: 4811166172796432040
+      delivery_icons_sheet_v001_75: 1496365298040369635
+      delivery_icons_sheet_v001_76: -6774547366100794748
+      delivery_icons_sheet_v001_77: 2430904982806556781
+      delivery_icons_sheet_v001_78: -3904465879395030933
+      delivery_icons_sheet_v001_79: -1623177646634044945
+      delivery_icons_sheet_v001_8: -7337342320987409143
+      delivery_icons_sheet_v001_9: 6928564488738368684
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -147,7 +147,10 @@ namespace StockGame
             S.DrainSuppressUntil = 0;
             S.DrainReduceUntil = 0;
             BeginDay(S.Day + 1);
-            React("morning");
+            // 행복도에 따라 아침 혼잣말을 바꾼다 (낮음·높음 전용 대사가 있을 때)
+            if (S.Happiness < 30 && HasReaction("morning_low_happiness")) React("morning_low_happiness");
+            else if (S.Happiness >= 80 && HasReaction("morning_high_happiness")) React("morning_high_happiness");
+            else React("morning");
             Save();
         }
 
@@ -217,6 +220,7 @@ namespace StockGame
                 S.Today.HappyMarks.Clear();
                 if (S.Today.Settled || S.Phase == "night") { S.Today.HappyProfitApplied = true; S.Today.HappyMealJudged = false; }
             }
+            MigrateJobCounts();
             S.SaveVersion = 3;
         }
 

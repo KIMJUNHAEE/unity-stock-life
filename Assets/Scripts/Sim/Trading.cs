@@ -49,7 +49,7 @@ namespace StockGame
             string reason;
             if (!CanTrade(out reason)) return reason;
             if (qty <= 0) return "수량을 정하세요.";
-            EnsureTradingStarted();
+            if (!S.Today.TradingStarted) return "「오늘 거래 시작」을 누르면 주문할 수 있어요.";
             double price = PriceOf(id);
             long amount = (long)Math.Round(price * qty);
             long fee = FeeFor(amount, false);
@@ -86,7 +86,7 @@ namespace StockGame
             if (h == null || h.Qty <= 0) return "보유 수량이 없습니다.";
             if (qty <= 0) return "수량을 정하세요.";
             if (qty > h.Qty) qty = h.Qty;
-            EnsureTradingStarted();
+            if (!S.Today.TradingStarted) return "「오늘 거래 시작」을 누르면 주문할 수 있어요.";
             double price = PriceOf(id);
             long amount = (long)Math.Round(price * qty);
             long fee = FeeFor(amount, true);

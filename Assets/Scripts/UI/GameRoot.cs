@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace StockGame
 {
-    public enum ScreenId { Title, Home, Job, Desktop, Settlement, Story, Cutscene }
+    public enum ScreenId { Title, Home, Job, Desktop, Settlement, Story, Cutscene, Delivery, Tutor }
 
     public class ModalButton
     {
@@ -33,6 +33,8 @@ namespace StockGame
         public TitleScreen title;
         public HomeScreen home;
         public JobScreen job;
+        public DeliveryGame delivery;
+        public TutorGame tutor;
         public DesktopScreen desktop;
         public SettlementScreen settlement;
         public StoryScreen story;
@@ -173,7 +175,7 @@ namespace StockGame
             var g = Game.I;
             if (g == null || g.S == null || desktop == null) return 0;
             if (Screen != ScreenId.Desktop || modals.Count > 0) return 0;
-            if (g.UserPaused || !g.MarketOpenNow()) return 0;
+            if (g.UserPaused || !g.MarketOpenNow() || !g.S.Today.TradingStarted) return 0;   // 준비 단계: 「오늘 거래 시작」 전에는 정지
             if (desktop.Overlay == "condition") return BrowseSpeed;     // 식사·회복 품목 선택창
             if (desktop.Overlay != null) return 0;                       // 첫 안내·메뉴
             if (desktop.StockInFront) return desktop.Speed;
@@ -201,6 +203,8 @@ namespace StockGame
             Set(title, id == ScreenId.Title);
             Set(home, id == ScreenId.Home);
             Set(job, id == ScreenId.Job);
+            Set(delivery, id == ScreenId.Delivery);
+            Set(tutor, id == ScreenId.Tutor);
             Set(desktop, id == ScreenId.Desktop);
             Set(settlement, id == ScreenId.Settlement);
             Set(story, id == ScreenId.Story);
@@ -315,7 +319,13 @@ namespace StockGame
         public string CurrentExpression()
         {
             if (BubbleTimer > 0) return BubbleExpression;
-            return Game.I != null && Game.I.S != null && Game.I.StageIndex() >= 2 ? "tired" : "normal";
+            var g = Game.I;
+            if (g == null || g.S == null) return "normal";
+            if (g.StageIndex() >= 2) return "tired";
+            // 행복도 표정: 높으면 웃는 얼굴, 낮으면 시무룩 (일상 감정 표현)
+            if (g.S.Happiness >= 75) return "happy";
+            if (g.S.Happiness < 25) return "sad";
+            return "normal";
         }
     }
 }

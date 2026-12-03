@@ -30,6 +30,7 @@ KNOWN_STATS = {
     "furniture_spent_today", "forced_liquidations_today", "story_milestones_unlocked",
     "life_net_funds", "life_progress", "cumulative_furniture_spent", "cumulative_starting_debt_repaid",
     "extended_today", "rested_today", "met_today", "meetings_done", "review_opened_today",
+    "happiness", "happiness_morning", "meal_done_today", "missed_meal_streak", "life_action_done_today",
 }
 OPS = {">", ">=", "<", "<=", "==", "!="}
 

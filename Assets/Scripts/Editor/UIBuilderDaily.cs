@@ -215,6 +215,17 @@ namespace StockGame.EditorTools
             return true;
         }
 
+        /// <summary>준비 단계: 컴퓨터 상단 막대의 「오늘 거래 시작」 버튼 (하루 플레이 상세 설계 1장).</summary>
+        public static bool AddStartTradingButton(Transform desktop)
+        {
+            var bar = FindDeep(desktop, "TopBar");
+            if (bar == null || FindDeep(bar, "Btn_StartTrading") != null) return false;
+            var b = Btn(bar, "Btn_StartTrading", 730, 7, 330, 36, "▶ 오늘 거래 시작 (21:00 개장)", "start_trading", Kind.Primary, 18);
+            Show(b.gameObject, "can_start_trading");
+            Undo.RegisterCreatedObjectUndo(b.gameObject, "start trading");
+            return true;
+        }
+
         // ───────────────────────── 편의점 ─────────────────────────
 
         public static bool ReworkJobScreen(Transform job, Sprite counterFront)

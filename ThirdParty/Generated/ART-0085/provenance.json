@@ -1,0 +1,70 @@
+{
+  "asset_id": "ART-0085",
+  "key": "delivery_icons",
+  "status": "review_candidate",
+  "created_on": "2026-12-04",
+  "purpose": "ui_icon_sheet",
+  "target_size_px": [
+    1672,
+    941
+  ],
+  "actual_generated_size_px": [
+    1602,
+    981
+  ],
+  "transparent_background_requested": true,
+  "png_color_type": 6,
+  "alpha_channel_present": true,
+  "tool": "Codex built-in image_gen (codex exec, requested by Claude via tools/codex_art.py)",
+  "model": null,
+  "seed": null,
+  "reference_files_and_hashes": [
+    {
+      "file": "Assets/Art/Props/Store/prop_store_counter_front_v001.png",
+      "sha256": "d7e6ad2b115271f745770cac58010ab9caf4fb8895c8e7fe7dead01863fc437c"
+    },
+    {
+      "file": "Assets/Art/UI/Sites/ui_site_community_logo_v001.png",
+      "sha256": "4663b953d8ad4240182718084d237d252ac4a63312240c26bb38e67f3aea6e01"
+    }
+  ],
+  "prompt_file": "prompt.txt",
+  "prompt_sha256": "d2c276fee5ffdca51ccacecdc06e8fe4032a904c1c59ebb706926a33a09be5fe",
+  "codex_request_file": "codex_request.txt",
+  "original_file": "generated_original.png",
+  "original_sha256": "dbc81ab56a7131a02d9b4289cb3a4a5e7c91f395d548fa308d9269011cfaa05b",
+  "generator_saved_output": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23ca9-dd0e-7cb2-9759-ff74de6ac0c0\\exec-95ace037-9dfe-4c0e-bc42-4f3f6e41209a.png",
+  "candidate_index": 1,
+  "candidates_generated": 2,
+  "project_file": "Assets/Art/Jobs/Delivery/delivery_icons_sheet_v001.png",
+  "project_sha256": "dbc81ab56a7131a02d9b4289cb3a4a5e7c91f395d548fa308d9269011cfaa05b",
+  "transformations": [
+    "sheet split into 6 icons by alpha connected components (dilate 12px)",
+    "each icon trimmed to alpha bbox, Lanczos fit 460px, centered on transparent 512x512"
+  ],
+  "terms_evidence": [
+    {
+      "file": "ThirdParty/Generated/ART-0001/terms/openai_terms_of_use_20261125.html",
+      "sha256": "82eac147f0161c0015cfec27f17e472bd6112be45b824341ab5bb900bf4badf6"
+    },
+    {
+      "file": "ThirdParty/Generated/ART-0001/terms/openai_service_terms_20261125.html",
+      "sha256": "934b8ca82062097727ac72c438f10c0ac5da2460ab753b00c14957d7d7c3defe"
+    }
+  ],
+  "terms_note": "Reuses the tool terms archived on 2026-11-25 for ART-0001; no new legal clearance claimed.",
+  "release_clearance": "not established; development candidate",
+  "review_notes": [
+    "Native output retained; no enlargement, retouch or color-profile conversion.",
+    "Appearance is a generated proposal, not automatic user approval.",
+    "Cropped into separate sprites by alpha components."
+  ],
+  "derived_files": {
+    "Assets/Art/Jobs/Delivery/icon_delivery_store_v001.png": "3b67546f95bdb8f630289ec5aba201711811faead2961d4f4e0ba290ecd57a6e",
+    "Assets/Art/Jobs/Delivery/icon_delivery_apartment_v001.png": "6021ca5cfe4e8873bc6ac648b35a1237216284fd804f7a6b46c33a7dd4202c77",
+    "Assets/Art/Jobs/Delivery/icon_delivery_office_v001.png": "f30b5f807eea1a334e4b7b1c91b311187f5c9ae4032ca792c158a7c8c6e6652c",
+    "Assets/Art/Jobs/Delivery/icon_delivery_house_v001.png": "79130eec6380421dca8287fb2ccf3e1711f6371b60bacfa6d30ba05d1d42e50a",
+    "Assets/Art/Jobs/Delivery/icon_delivery_rider_v001.png": "18118816c372e1f4c61117dfccb103b0c0be30452a45114ba8e557d6ff90724d",
+    "Assets/Art/Jobs/Delivery/icon_delivery_cone_v001.png": "e420c5e237c700bb9dc8c9722c4e1ad9db0883ce70bff91a39412ba45fe6e54e"
+  }
+}

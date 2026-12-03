@@ -360,6 +360,38 @@
     "job_counter_front": {
       "path": "Assets/Art/Props/Store/prop_store_counter_front_v001.png",
       "label": "편의점 계산대 앞면"
+    },
+    "bg_tutor_room": {
+      "path": "Assets/Art/Backgrounds/bg_tutor_room_v001.png",
+      "label": "과외 공부방 배경"
+    },
+    "delivery_ground": {
+      "path": "Assets/Art/Jobs/Delivery/bg_delivery_ground_v001.png",
+      "label": "배달 지도 바탕"
+    },
+    "delivery_store": {
+      "path": "Assets/Art/Jobs/Delivery/icon_delivery_store_v001.png",
+      "label": "배달 지도 아이콘 (store)"
+    },
+    "delivery_apartment": {
+      "path": "Assets/Art/Jobs/Delivery/icon_delivery_apartment_v001.png",
+      "label": "배달 지도 아이콘 (apartment)"
+    },
+    "delivery_office": {
+      "path": "Assets/Art/Jobs/Delivery/icon_delivery_office_v001.png",
+      "label": "배달 지도 아이콘 (office)"
+    },
+    "delivery_house": {
+      "path": "Assets/Art/Jobs/Delivery/icon_delivery_house_v001.png",
+      "label": "배달 지도 아이콘 (house)"
+    },
+    "delivery_rider": {
+      "path": "Assets/Art/Jobs/Delivery/icon_delivery_rider_v001.png",
+      "label": "배달 지도 아이콘 (rider)"
+    },
+    "delivery_cone": {
+      "path": "Assets/Art/Jobs/Delivery/icon_delivery_cone_v001.png",
+      "label": "배달 지도 아이콘 (cone)"
     }
   }
 }

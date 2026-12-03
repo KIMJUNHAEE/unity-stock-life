@@ -450,6 +450,64 @@ namespace StockGame
         [Label("손님이 떠남")] public List<string> customerLeft = new List<string>();
     }
 
+    [Serializable] public class DeliveryJobCfg
+    {
+        [Label("이름")] public string name = "배달";
+        [Label("설명")] public string description = "작은 동네 지도에서 길을 골라 주문을 마감 전에 배달해요.";
+        [Label("방법 안내"), TextArea(2, 5)] public string howto = "갈림길에서 다음 교차로를 눌러 이동해요. 가게(편의점 아이콘)를 지나면 새 주문을 싣고, 목적지에 닿으면 실은 주문을 배달해요. 공사 구간은 느리니 돌아갈지 고르세요. 끝까지 근무하면 기본급은 보장돼요.";
+        [Label("해금 일차")] public int unlockDay = 3;
+        [Label("해금에 필요한 알바 완료 횟수")] public int unlockJobsDone = 1;
+        [Label("제한 시간 (초)")] public float durationSeconds = 75;
+        [Label("기본급")] public long basePay = 45000;
+        [Label("정시 배송 보너스")] public long onTimeBonus = 10000;
+        [Label("지연 배송 보너스")] public long lateBonus = 5000;
+        [Label("보너스 상한")] public long bonusCap = 60000;
+        [Label("컨디션 소모")] public float conditionCost = 20;
+        [Label("도로 한 칸 이동 (초)")] public float segmentSeconds = 1.6f;
+        [Label("공사 구간 이동 (초)")] public float slowSegmentSeconds = 3.8f;
+        [Label("공사 구간 수")] public int obstacleCount = 3;
+        [Label("주문 등장 시각 (초, 최대 6건)")] public List<float> orderSpawnTimes = new List<float> { 0, 0, 0, 16, 30, 44 };
+        [Label("주문 마감 (등장 후 초, 최소~최대)")] public Vector2 orderDeadline = new Vector2(22, 32);
+        [Label("지도 바탕")] public Sprite ground;
+        [Label("가게 아이콘")] public Sprite store;
+        [Label("목적지: 아파트")] public Sprite apartment;
+        [Label("목적지: 사무실")] public Sprite office;
+        [Label("목적지: 주택")] public Sprite house;
+        [Label("배달원")] public Sprite rider;
+        [Label("공사 표시")] public Sprite cone;
+    }
+
+    [Serializable] public class TutorProblemCfg
+    {
+        [Label("id")] public string id;
+        [Label("주제")] public string topic;
+        [Label("규칙·문제"), TextArea(2, 4)] public string problem;
+        [Label("수강생 풀이 (줄마다)")] public List<string> steps = new List<string>();
+        [Label("틀린 줄 (0부터)")] public int wrongStep;
+        [Label("설명 카드 3개 (첫 번째가 정답, 화면에서는 섞음)")] public List<string> explanations = new List<string>();
+        [Label("확인 문제")] public string check;
+        [Label("확인 보기 3개 (첫 번째가 정답, 화면에서는 섞음)")] public List<string> checkChoices = new List<string>();
+        [Label("한 줄 해설")] public string hint;
+    }
+
+    [Serializable] public class TutorJobCfg
+    {
+        [Label("이름")] public string name = "과외";
+        [Label("설명")] public string description = "성인 수강생의 풀이에서 틀린 줄을 찾고 설명해요.";
+        [Label("방법 안내"), TextArea(2, 5)] public string howto = "수강생 풀이에서 틀린 줄을 고르고, 맞는 설명 카드를 고른 뒤 확인 문제를 풀어요. 설명과 확인 문제를 모두 맞히면 세트 보너스를 받아요. 틀리면 한 줄 해설을 보고 다음 세트로 넘어가요.";
+        [Label("해금 일차")] public int unlockDay = 5;
+        [Label("해금에 필요한 알바 완료 횟수")] public int unlockJobsDone = 3;
+        [Label("제한 시간 (초)")] public float durationSeconds = 90;
+        [Label("기본급")] public long basePay = 50000;
+        [Label("세트 보너스")] public long setBonus = 10000;
+        [Label("보너스 상한")] public long bonusCap = 50000;
+        [Label("컨디션 소모")] public float conditionCost = 8;
+        [Label("한 근무 최대 세트")] public int maxSets = 5;
+        [Label("수강생 그림")] public Sprite student;
+        [Label("배경")] public Sprite background;
+        [Label("문제 목록")] public List<TutorProblemCfg> problems = new List<TutorProblemCfg>();
+    }
+
     [Serializable] public class JobConfig
     {
         [Label("설명 문구"), TextArea(2, 5)] public string howto = "";
@@ -461,6 +519,8 @@ namespace StockGame
         [Label("무실수 보너스 최소 손님")] public int perfectMinCustomers = 1;
         [Label("근무 보너스 상한", "기본급은 깎지 않음")] public long bonusCap = 30000;
         [Label("오답 뒤 입력 잠금 (초)")] public float wrongInputLockSeconds = 0.6f;
+        [Label("배달 알바", "하루 플레이 상세 설계 3장")] public DeliveryJobCfg delivery = new DeliveryJobCfg();
+        [Label("과외 알바", "하루 플레이 상세 설계 3장")] public TutorJobCfg tutor = new TutorJobCfg();
         [Label("알바 컨디션 소모")] public float conditionCost = 10;
         [Label("손님 인내심 (초)")] public Vector2 customerPatienceSeconds = new Vector2(14, 20);
         [Label("다음 손님까지 (초)")] public float nextCustomerDelay = 0.6f;

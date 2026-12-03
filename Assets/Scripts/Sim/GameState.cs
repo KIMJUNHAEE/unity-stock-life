@@ -194,7 +194,9 @@ namespace StockGame
         public Dictionary<string, double> HappyMarks = new Dictionary<string, double>();
         public bool HappyProfitApplied, HappyCondEmptyApplied, HappyExtensionApplied, HappyRestApplied, HappyFurnitureApplied, HappyMealJudged;
         public List<string> HappyLog = new List<string>();
-        public string MealKind;                     // 오늘 먹은 기본 식사 (비면 결식)
+        public string MealKind;
+        public string JobKind;                      // 오늘 한 알바 (store/delivery/tutor)
+        public bool JobQuit;                        // 중도 포기 (수입 0, 완료 횟수 제외)                     // 오늘 먹은 기본 식사 (비면 결식)
         public string LifeAction;                   // 오늘 한 생활 행동 (산책·휴식·취미)
         /// <summary>잠자리 판정(결식·밤 장면 선택)을 마쳤는지. 불러오기로 벌점·해금이 중복되지 않게 한다.</summary>
         public bool NightPrepared;
@@ -240,6 +242,9 @@ namespace StockGame
         /// <summary>행복도 0~100 (새 회차 65). 이전 저장에 없으면 65로 시작.</summary>
         public double Happiness = 65;
         public int MissedMealStreak;
+        /// <summary>알바 종류별 끝까지 마친 횟수 (해금 조건).</summary>
+        public Dictionary<string, int> JobCounts = new Dictionary<string, int>();
+        public List<string> UnlockedJobs = new List<string>();
         public int DrainSuppressUntil;
         public int DrainReduceUntil;
         public double DrainReduceMult = 1;

@@ -171,6 +171,7 @@ namespace StockGame
                     if (s.Phase == "morning") return "장 시작 전";
                     if (s.Today.Settled || s.Phase == "night") return "오늘 거래 종료";
                     if (s.CurrentTick >= s.SessionEnd) return s.Today.Extended ? "연장 거래 마감" : "장 마감";
+                    if (!s.Today.TradingStarted) return "개장 준비 · 시장 정지";
                     if (GameRoot.I.BrowsingSlowly) return (Overlay == "condition" ? "회복 품목 고르는 중" : "정보 탐색 중") + " · 시장 ×" + GameRoot.BrowseSpeed.ToString("0.##") + " 진행";
                     if (s.InExtension && GameRoot.I.MarketShouldRun()) return "연장 거래 중";
                     if (GameRoot.I.MarketShouldRun()) return StockInFront ? "거래 진행 중" : "거래 진행 중 · 시장 ×1";
@@ -244,6 +245,7 @@ namespace StockGame
                 case "ov_condition": return Overlay == "condition";
                 case "ov_menu": return Overlay == "menu";
                 case "ov_tutorial": return Overlay == "tutorial";
+                case "can_start_trading": return s.Phase == "evening" && !s.Today.TradingStarted && !s.Today.Settled && s.Condition > 0;
                 case "paused_cover": return g.UserPaused && g.MarketOpenNow() && s.Today.TradingStarted && Overlay != "tutorial";
                 case "can_end_day": return s.Phase != "night" && !s.Today.Settled;
                 case "guide_visible": return g.GuideVisible;
@@ -310,6 +312,16 @@ namespace StockGame
                 case "cp_close": Overlay = null; break;
                 case "pause": if (g.MarketOpenNow()) g.UserPaused = !g.UserPaused; break;
                 case "resume": g.UserPaused = false; break;
+                case "start_trading":
+                    if (g.S.Phase != "evening" || g.S.Today.TradingStarted) break;
+                    root.Confirm("오늘 거래 시작", "21:00 장을 열어요. 시작하면 준비 단계로 돌아갈 수 없고, 증권 앱에서 시간이 흐르기 시작해요.", "거래 시작", () =>
+                    {
+                        g.EnsureTradingStarted();
+                        g.UserPaused = false;
+                        Open("stock");
+                        g.Save();
+                    });
+                    break;
                 case "pause_save_home": g.Save(); Overlay = null; root.Go(ScreenId.Home); break;
                 case "run":
                     if (c.Index < Running.Count)

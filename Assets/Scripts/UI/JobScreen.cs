@@ -191,7 +191,7 @@ namespace StockGame
             phase = Phase.Result;
             quitting = true;
             resultBase = 0; resultBonus = 0; resultPay = 0;
-            resultGarnish = Game.I.CompleteJob(0);
+            resultGarnish = Game.I.CompleteJob(0, "store", false);
         }
 
         JobItemCfg ItemOf(int custIndex) { var items = C.items; int idx = cur.Items[custIndex]; return idx < items.Count ? items[idx] : null; }

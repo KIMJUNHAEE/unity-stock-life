@@ -653,6 +653,100 @@
           "expression": "happy"
         }
       ]
+    },
+    {
+      "id": "CS_small_happiness",
+      "title": "소소한 행복",
+      "category": "생활",
+      "priority": 18,
+      "repeatable": true,
+      "image": "bg_home_stage01_night",
+      "use_character_layer": true,
+      "hint": "밥을 챙기고, 하루를 마무리하는 시간도 가져 보자.",
+      "condition_text": "밤 행복도 80 이상 · 식사 완료 · 생활 행동 완료",
+      "conditions": {
+        "all": [
+          {
+            "stat": "happiness",
+            "op": ">=",
+            "value": 80
+          },
+          {
+            "stat": "meal_done_today",
+            "op": "==",
+            "value": 1
+          },
+          {
+            "stat": "life_action_done_today",
+            "op": "==",
+            "value": 1
+          }
+        ]
+      },
+      "lines": [
+        {
+          "speaker": "서하",
+          "text": "밥도 먹었고, 산책도 했고… 오늘은 좀 괜찮은 하루였어.",
+          "expression": "happy"
+        },
+        {
+          "speaker": "서하",
+          "text": "빚은 그대로인데, 이상하게 마음이 가벼워.",
+          "expression": "normal"
+        },
+        {
+          "speaker": "서하",
+          "text": "이런 날이 조금씩 늘어나면 좋겠다.",
+          "expression": "happy"
+        }
+      ]
+    },
+    {
+      "id": "CS_dinner_again",
+      "title": "다시 챙긴 저녁",
+      "category": "생활",
+      "priority": 22,
+      "repeatable": true,
+      "image": "bg_home_stage01_night",
+      "use_character_layer": true,
+      "hint": "기운 없는 날에도 저녁 한 끼부터.",
+      "condition_text": "아침 행복도 30 미만 → 밤 40 이상 회복 · 식사 완료",
+      "conditions": {
+        "all": [
+          {
+            "stat": "happiness_morning",
+            "op": "<",
+            "value": 30
+          },
+          {
+            "stat": "happiness",
+            "op": ">=",
+            "value": 40
+          },
+          {
+            "stat": "meal_done_today",
+            "op": "==",
+            "value": 1
+          }
+        ]
+      },
+      "lines": [
+        {
+          "speaker": "서하",
+          "text": "아침엔 아무것도 하기 싫었는데.",
+          "expression": "tired"
+        },
+        {
+          "speaker": "서하",
+          "text": "따뜻한 거 먹으니까 조금 살 것 같아.",
+          "expression": "normal"
+        },
+        {
+          "speaker": "서하",
+          "text": "내일도 이렇게 하나씩 챙기자.",
+          "expression": "happy"
+        }
+      ]
     }
   ],
   "meetings": [

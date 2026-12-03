@@ -36,6 +36,7 @@ namespace StockGame
             careKeys.Clear();
             if (careMode == "food") { foreach (var kv in Cfg.O("balance", "condition.items")) if (J.B(kv.Value, "is_meal", false)) careKeys.Add(kv.Key); }
             else if (careMode == "life") { foreach (var kv in Cfg.O("balance", "happiness.life_actions")) careKeys.Add(kv.Key); }
+            else if (careMode == "job") careKeys.AddRange(Game.JobKinds);
             shopItems.Clear();
             if (Cfgx != null)
             {
@@ -100,14 +101,31 @@ namespace StockGame
                 case "happiness_text": return "행복도  " + Mathf.RoundToInt((float)S.Happiness) + " · " + g.HappinessStageName();
                 case "food_label": return g.MealDoneToday() ? "식사 완료" : "식사하기 (아직 안 먹음)";
                 case "life_label": return string.IsNullOrEmpty(S.Today.LifeAction) ? "생활 행동 (산책·휴식·취미)" : "생활 행동 완료";
-                case "care_title": return careMode == "food" ? "오늘의 식사" : "마감 후 생활 행동";
+                case "care_title": return careMode == "food" ? "오늘의 식사" : careMode == "job" ? "오늘 아침 알바" : "마감 후 생활 행동";
                 case "care_note":
+                    if (careMode == "job") return "아침에는 하나만 할 수 있어요. 끝까지 근무하면 실수해도 기본급은 받아요.";
                     if (careMode == "food") return g.MealDoneToday() ? "오늘 기본 식사는 이미 했어요. 하루에 한 종류만 먹을 수 있어요." : "하루 한 번, 한 종류만 먹을 수 있어요. 안 먹고 자면 행복도가 6 줄어요. 비상식은 무료예요.";
                     return string.IsNullOrEmpty(S.Today.LifeAction) ? "하루에 하나만 고를 수 있어요." : "오늘 생활 행동은 이미 했어요.";
-                case "ci_name": { var it = CareAt(c); return it != null ? J.S(it, "name", "") : ""; }
-                case "ci_desc": { var it = CareAt(c); return it != null ? J.S(it, "description", "") : ""; }
-                case "ci_effect": { var it = CareAt(c); return it != null ? CareEffect(it) : ""; }
-                case "ci_price": { var it = CareAt(c); if (it == null) return ""; long p = J.L(it, "price", 0); return p > 0 ? Fmt.Won(p) : "무료"; }
+                case "ci_name": { if (careMode == "job") return JobAt(c) != null ? g.JobName(JobAt(c)) : ""; var it = CareAt(c); return it != null ? J.S(it, "name", "") : ""; }
+                case "ci_desc":
+                    {
+                        if (careMode == "job") { var k = JobAt(c); return k == null ? "" : g.JobUnlocked(k) ? JobDesc(k) : g.JobLockHint(k); }
+                        var it = CareAt(c); return it != null ? J.S(it, "description", "") : "";
+                    }
+                case "ci_effect":
+                    {
+                        if (careMode == "job")
+                        {
+                            var k = JobAt(c); if (k == null) return "";
+                            return "기본급 " + Fmt.Won(g.JobBasePay(k)) + " · 최대 " + Fmt.Won(g.JobBasePay(k) + g.JobBonusCap(k)) + " · 컨디션 −" + g.JobConditionCost(k).ToString("0") + " · " + g.JobDuration(k).ToString("0") + "초";
+                        }
+                        var it = CareAt(c); return it != null ? CareEffect(it) : "";
+                    }
+                case "ci_price":
+                    {
+                        if (careMode == "job") { var k = JobAt(c); return k == null ? "" : g.JobUnlocked(k) ? "완료 " + JobCount(k) + "회" : "잠김"; }
+                        var it = CareAt(c); if (it == null) return ""; long p = J.L(it, "price", 0); return p > 0 ? Fmt.Won(p) : "무료";
+                    }
                 case "slot_name": return Cfgx != null && c.Index < Cfgx.shop.slots.Count ? Cfgx.shop.slots[c.Index].name : "";
                 case "i_name": { var it = ItemAt(c); return it != null ? it.name : ""; }
                 case "i_desc": { var it = ItemAt(c); return it != null ? it.description : ""; }
@@ -138,8 +156,19 @@ namespace StockGame
             return string.Join(" · ", parts.ToArray());
         }
 
+        string JobAt(Ctx c) { return careMode == "job" && c.Index >= 0 && c.Index < careKeys.Count ? careKeys[c.Index] : null; }
+
+        int JobCount(string k) { int n; return S.JobCounts.TryGetValue(k, out n) ? n : 0; }
+
+        string JobDesc(string k)
+        {
+            if (k == "store") return "손님 상품을 스캔하고 결제·거스름돈을 처리해요.";
+            return Cfg.S("job", k + ".description", "");
+        }
+
         bool CareCanUse(Ctx c)
         {
+            if (careMode == "job") { var k = JobAt(c); return k != null && S.Phase == "morning" && !S.Today.JobDone && Game.I.JobUnlocked(k); }
             var it = CareAt(c);
             if (it == null) return false;
             if (S.Cash < J.L(it, "price", 0)) return false;
@@ -246,6 +275,7 @@ namespace StockGame
                 case "ci_use":
                     {
                         if (c.Index < 0 || c.Index >= careKeys.Count) break;
+                        if (careMode == "job") { string k = careKeys[c.Index]; careMode = null; StartJob(k); break; }
                         string err = careMode == "food" ? g.UseRecoveryItem(careKeys[c.Index]) : g.DoLifeAction(careKeys[c.Index]);
                         if (err != null) root.Toast(err);
                         else { g.Save(); careMode = null; }
@@ -282,9 +312,20 @@ namespace StockGame
             });
         }
 
+        /// <summary>아침 알바 고르기: 해금된 알바가 하나뿐이면 바로 편의점으로.</summary>
         void GoJob()
         {
+            int unlocked = 0;
+            foreach (var k in Game.JobKinds) if (Game.I.JobUnlocked(k)) unlocked++;
+            if (unlocked <= 1 && S.Day < Cfg.I("job", "delivery.unlock_day", 3)) { StartJob("store"); return; }
+            careMode = "job";
+        }
+
+        void StartJob(string kind)
+        {
             var root = GameRoot.I;
+            if (kind == "delivery" && root.delivery != null) { root.Go(ScreenId.Delivery); root.delivery.Begin(); return; }
+            if (kind == "tutor" && root.tutor != null) { root.Go(ScreenId.Tutor); root.tutor.Begin(); return; }
             root.Go(ScreenId.Job);
             root.job.Begin();
         }
