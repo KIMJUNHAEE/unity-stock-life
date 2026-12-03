@@ -30,7 +30,9 @@ namespace StockGame
         StreamRng contentRng;
         float subAccum;
 
-        public static string SaveDir { get { return Path.Combine(Application.persistentDataPath, "saves"); } }
+        /// <summary>검증 도구가 실제 저장을 건드리지 않도록 저장 폴더를 바꿔 끼우는 자리 (에디터 검증 전용, 평소에는 null).</summary>
+        public static string SaveDirOverride;
+        public static string SaveDir { get { return string.IsNullOrEmpty(SaveDirOverride) ? Path.Combine(Application.persistentDataPath, "saves") : SaveDirOverride; } }
         static string RunPath { get { return Path.Combine(SaveDir, "run.json"); } }
         static string GalleryPath { get { return Path.Combine(SaveDir, "gallery.json"); } }
         static string SettingsPath { get { return Path.Combine(SaveDir, "settings.json"); } }
@@ -55,10 +57,10 @@ namespace StockGame
             S.TicksPerDay = Math.Max(30, Cfg.I("balance", "market.session_length_ticks", 180));
             S.Substeps = Mathf.Clamp(Cfg.I("balance", "market.substeps_per_tick", 5), 1, 20);
             S.SessionStartMinute = Cfg.I("balance", "market.session_start_minute", 1260);
-            S.Cash = Cfg.L("balance", "economy.starting_cash", 300000);
+            S.Cash = Cfg.L("balance", "economy.starting_cash", 3000000);
             S.RunStartCash = S.Cash;
             S.ExtensionTicks = Math.Max(0, Cfg.I("balance", "market.extension_ticks", 60));
-            S.StartingDebt = Cfg.L("balance", "debt.starting_debt", 1000000000);
+            S.StartingDebt = Cfg.L("balance", "debt.starting_debt", 300000000);
             S.Condition = Cfg.D("balance", "condition.start_value", 100);
             S.ActiveTheme = Cfg.S("theme", "default_theme", "pastel_day");
             S.UnlockedThemes.Add(S.ActiveTheme);
@@ -195,7 +197,7 @@ namespace StockGame
         void MigrateSave()
         {
             if (S.SaveVersion >= 2) return;
-            if (S.RunStartCash == 0) S.RunStartCash = Cfg.L("balance", "economy.starting_cash", 300000);
+            if (S.RunStartCash == 0) S.RunStartCash = Cfg.L("balance", "economy.starting_cash", 3000000);
             S.CumulativeFurnitureSpent = 0;
             S.CumulativeStartingDebtRepaid = 0;
             foreach (var d in S.History) { S.CumulativeFurnitureSpent += d.FurnitureSpent; S.CumulativeStartingDebtRepaid += d.RepaidStartingDebt; }
