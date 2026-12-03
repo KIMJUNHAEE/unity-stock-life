@@ -161,6 +161,17 @@ ART-0064: Assets/Art/Cutscenes/cg_manager_first_visit_neutral_v001.png
 ART-0063: Assets/Art/Cutscenes/cg_first_loan_resolve_v001.png
 ART-0065: Assets/Art/Cutscenes/cg_manager_first_visit_smile_v001.png
 ART-0066: Assets/Art/Cutscenes/cg_manager_first_visit_concerned_v001.png
+ART-0067: Assets/Art/Cutscenes/cg_news_was_true_g04_v001.png
+ART-0070: Assets/Art/Cutscenes/cg_first_repay_g03_v001.png
+ART-0072: Assets/Art/Cutscenes/cg_first_profit_g01_v001.png
+ART-0074: Assets/Art/Cutscenes/cg_first_goal_a_edge_v001.png
+ART-0076: Assets/Art/Cutscenes/cg_first_goal_b_memo_v001.png
+ART-0069: Assets/Art/Cutscenes/cg_first_loan_focus_v001.png
+ART-0068: Assets/Art/Cutscenes/cg_news_was_true_g04_sad_v001.png
+ART-0073: Assets/Art/Cutscenes/cg_first_profit_g01_small_joy_v001.png
+ART-0075: Assets/Art/Cutscenes/cg_first_goal_a_lean_v001.png
+ART-0071: Assets/Art/Cutscenes/cg_first_repay_g03_small_joy_v001.png
+ART-0077: Assets/Art/Cutscenes/cg_first_goal_b_sticker_v001.png
 Original output, exact prompt, references and hashes: ThirdParty/Generated/<AssetID>/provenance.json
 Release clearance is not established.
 

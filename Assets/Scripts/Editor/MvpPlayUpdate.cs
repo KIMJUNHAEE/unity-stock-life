@@ -14,6 +14,8 @@ namespace StockGame.EditorTools
         public const string DailySceneId = "CS_daily_first_night";
         public const string MeetingSceneId = "MT_manager_first_visit";
         public const string MeetingId = "manager_first_visit";
+        public const string FirstGoalA = "SL_first_goal_a";
+        public const string FirstGoalB = "SL_first_goal_b";
 
         [MenuItem("StockGame/화면 수정/진행 기능 추가 (첫날 안내·복기·만남·연장)", false, 91)]
         public static void Apply()
@@ -121,6 +123,13 @@ namespace StockGame.EditorTools
                 meetScene.useCharacterLayer = false;
                 changed = true;
             }
+            // 생활 성장 1구간(STORY_01_first_goal) 선택 후 장면. 조건이 비어 있어 밤 컷신 후보로 뽑히지 않고, 선택지 scene_id 로만 재생된다.
+            changed |= EnsureStoryScene(cs, log, FirstGoalA, "이 정도는 나한테", "작은 생활 개선을 고른 밤",
+                L("", "지금 방에서 바꾸고 싶은 걸 하나 떠올려 본다. 매일 앉는 이 자리부터."),
+                L("서하", "이 정도는 나한테 써도 되겠지. 내일도 여기 앉을 거니까.", "happy"));
+            changed |= EnsureStoryScene(cs, log, FirstGoalB, "조금 뒤에 사는 거야", "다음 목표를 위한 준비를 고른 밤",
+                L("", "구매 창을 닫고, 마음에 든 가구 사진을 목표 메모 옆에 남겨 둔다."),
+                L("서하", "안 사는 게 아니라, 조금 뒤에 사는 거야.", "happy"));
             changed |= ApplySceneCgs(cfg, log);
             bool hasMeeting = false;
             foreach (var m in cs.meetings) if (m != null && m.id == MeetingId) hasMeeting = true;
@@ -141,29 +150,22 @@ namespace StockGame.EditorTools
         const string NightBgPath = "Assets/Art/Backgrounds/bg_story_room_night_v001.png";
 
         /// <summary>전용 CG를 줄별로 붙일 장면. 파일명(확장자 제외)을 대사 줄 순서대로, null 은 앞 줄 그림을 이어 씀.</summary>
+        // docs/분기별 스토리 및 일러스트 기획.md 의 1차 CG 묶음(G01 첫 수익·G03 첫 상환·G04 뉴스 손실·G05 첫 생활 선택)과 대출 장면.
+        // 첫날의 끝은 공용 밤 방 + 기존 6표정, 점장 만남(G06)은 조연 외형 확정 뒤 단계라 연결하지 않는다(그림은 보관 후보).
         static readonly KeyValuePair<string, string[]>[] SceneCgs =
         {
-            new KeyValuePair<string, string[]>(DailySceneId, new[]
-            {
-                "cg_first_night_desk_tired_v001", null, "cg_first_night_desk_relief_v001",
-                "cg_first_night_desk_focus_v001", "cg_first_night_desk_small_joy_v001"
-            }),
             new KeyValuePair<string, string[]>("CS_first_profit", new[]
             {
-                "cg_first_night_desk_surprised_v001", "cg_first_profit_dessert_compare_v001", "cg_first_profit_dessert_small_joy_v001"
+                "cg_first_night_desk_surprised_v001", "cg_first_profit_g01_v001", "cg_first_profit_g01_small_joy_v001"
             }),
             new KeyValuePair<string, string[]>("CS_news_was_true", new[]
             {
-                "cg_news_was_true_sad_v001", "cg_news_was_true_compare_v001", "cg_news_was_true_deflated_v001"
+                "cg_news_was_true_g04_v001", null, "cg_news_was_true_g04_sad_v001"
             }),
-            new KeyValuePair<string, string[]>("CS_first_repay", new[] { "cg_first_repay_record_v001" }),
-            new KeyValuePair<string, string[]>("CS_first_loan", new[] { "cg_first_loan_hesitate_v001", "cg_first_loan_resolve_v001" }),
-            new KeyValuePair<string, string[]>(MeetingSceneId, new[]
-            {
-                "cg_manager_first_visit_neutral_v001", "cg_manager_first_visit_smile_v001", null,
-                "cg_manager_first_visit_concerned_v001", null, "cg_manager_first_visit_neutral_v001",
-                "cg_manager_first_visit_smile_v001", null
-            }),
+            new KeyValuePair<string, string[]>("CS_first_repay", new[] { "cg_first_repay_g03_v001", "cg_first_repay_g03_small_joy_v001" }),
+            new KeyValuePair<string, string[]>("CS_first_loan", new[] { "cg_first_loan_hesitate_v001", "cg_first_loan_focus_v001" }),
+            new KeyValuePair<string, string[]>(FirstGoalA, new[] { "cg_first_goal_a_edge_v001", "cg_first_goal_a_lean_v001" }),
+            new KeyValuePair<string, string[]>(FirstGoalB, new[] { "cg_first_goal_b_memo_v001", "cg_first_goal_b_sticker_v001" }),
         };
 
         /// <summary>
@@ -209,6 +211,19 @@ namespace StockGame.EditorTools
                 if (sceneChanged) { log.Add("전용 CG 연결: " + sc.title); changed = true; }
             }
             return changed;
+        }
+
+        static bool EnsureStoryScene(CutsceneConfig cs, List<string> log, string id, string title, string conditionText, params LineCfg[] lines)
+        {
+            foreach (var s in cs.scenes) if (s != null && s.id == id) return false;
+            cs.scenes.Add(new SceneCfg
+            {
+                id = id, title = title, category = "생활", priority = 0, repeatable = false, countsForCollection = false,
+                hint = conditionText, conditionText = conditionText + " (생활 성장 선택지에서 재생)",
+                lines = new List<LineCfg>(lines)
+            });
+            log.Add("생활 선택 장면: " + title);
+            return true;
         }
 
         static bool Reaction(DialogueConfig d, string key, List<string> log, params LineCfg[] lines)

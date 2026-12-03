@@ -22,7 +22,7 @@
         {
           "id": "first_goal_a",
           "label": "작은 생활 개선",
-          "scene_id": null,
+          "scene_id": "SL_first_goal_a",
           "effect": {
             "kind": "pending_design"
           }
@@ -30,7 +30,7 @@
         {
           "id": "first_goal_b",
           "label": "다음 목표를 위한 준비",
-          "scene_id": null,
+          "scene_id": "SL_first_goal_b",
           "effect": {
             "kind": "pending_design"
           }

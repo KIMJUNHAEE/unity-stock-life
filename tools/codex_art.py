@@ -6,6 +6,7 @@
   python tools/codex_art.py generate ART-0050 [--count 2]
   python tools/codex_art.py status ART-0050
   python tools/codex_art.py adopt ART-0050 [--candidate 1]
+  python tools/codex_art.py ledger   (art_jobs.json 의 ledger_status 로 관리대장·고지만 다시 씀)
 
 요청 목록은 tools/art_jobs.json (mvp_art_jobs.json과 같은 형식)에 둔다.
 후보는 Temp/codex_art/<ID>/ 에 모이고, adopt 해야 ThirdParty/Generated/<ID>/ 와
@@ -185,12 +186,13 @@ def cmd_status(args) -> None:
 def ledger_block(jobs) -> str:
     rows = ["## Codex 생성 아트 (codex_art.py)", "",
             "Claude가 요청을 작성하고 Codex 내장 image_gen으로 생성한 뒤 채택한 파일이다. 생성 후보이며 외형 승인·출시 권리 확인과 구분한다. 원본·프롬프트·참조·해시는 각 ID의 provenance.json에 있다.", "",
+            "보관은 장면에 연결하지 않고 후보로 남긴 파일이다.", "",
             "| ID | 키 | 프로젝트 파일 | 실제 원본 | 상태 |", "| --- | --- | --- | --- | --- |"]
     for j in jobs:
         if j.get("status") != "adopted":
             continue
         size = j.get("actual_size") or ["?", "?"]
-        rows.append(f'| {j["id"]} | {j["key"]} | `{j["path"]}` | {size[0]}×{size[1]} | 검토 후보 |')
+        rows.append(f'| {j["id"]} | {j["key"]} | `{j["path"]}` | {size[0]}×{size[1]} | {j.get("ledger_status", "검토 후보")} |')
     return "\n".join(rows)
 
 
@@ -204,6 +206,22 @@ def replace_section(path: pathlib.Path, marker: str, text: str, md: bool) -> Non
     else:
         old = old.rstrip() + "\n\n" + block + "\n"
     path.write_text(old, encoding="utf-8", newline="\n")
+
+
+def refresh_ledger() -> None:
+    jobs = load_jobs()
+    replace_section(LEDGER, "CODEX_ART", ledger_block(jobs), md=True)
+    adopted = [j for j in jobs if j.get("status") == "adopted"]
+    notice = ("Development art candidates generated with Codex built-in image_gen, requested via tools/codex_art.py.\n"
+              + "\n".join(f'{j["id"]}: {j["path"]}' for j in adopted)
+              + "\nOriginal output, exact prompt, references and hashes: ThirdParty/Generated/<AssetID>/provenance.json\n"
+              "Release clearance is not established.")
+    replace_section(NOTICES, "\nCODEX_ART", notice, md=False)
+
+
+def cmd_ledger(_args) -> None:
+    refresh_ledger()
+    print("ledger refreshed")
 
 
 def cmd_adopt(args) -> None:
@@ -257,14 +275,7 @@ def cmd_adopt(args) -> None:
 
     job.update(status="adopted", actual_size=info["size"], adopted_on=now()[:10], source=cand["source"])
     save_job(job)
-    jobs = load_jobs()
-    replace_section(LEDGER, "CODEX_ART", ledger_block(jobs), md=True)
-    adopted = [j for j in jobs if j.get("status") == "adopted"]
-    notice = ("Development art candidates generated with Codex built-in image_gen, requested via tools/codex_art.py.\n"
-              + "\n".join(f'{j["id"]}: {j["path"]}' for j in adopted)
-              + "\nOriginal output, exact prompt, references and hashes: ThirdParty/Generated/<AssetID>/provenance.json\n"
-              "Release clearance is not established.")
-    replace_section(NOTICES, "\nCODEX_ART", notice, md=False)
+    refresh_ledger()
     print(json.dumps({"adopted": job["id"], "path": job["path"], "size": info["size"], "alpha": info["alpha"]}, ensure_ascii=False))
 
 
@@ -273,6 +284,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("next-id").set_defaults(fn=cmd_next_id)
+    sub.add_parser("ledger").set_defaults(fn=cmd_ledger)
     g = sub.add_parser("generate"); g.add_argument("asset_id"); g.add_argument("--count", type=int, default=1)
     g.add_argument("--timeout", type=int, default=900); g.set_defaults(fn=cmd_generate)
     s = sub.add_parser("status"); s.add_argument("asset_id"); s.set_defaults(fn=cmd_status)

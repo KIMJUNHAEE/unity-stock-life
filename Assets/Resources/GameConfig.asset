@@ -477,15 +477,15 @@ MonoBehaviour:
         expression: surprised
         image: {fileID: -962670196277887176, guid: d5f7340db60a3b5478f581d0ab8c305a, type: 3}
       - speaker: 
-        text: "\uD3B8\uC758\uC810 \uB514\uC800\uD2B8 \uC9C4\uC5F4\uB300 \uC55E. \uC11C\uD558\uB294
-          \uB538\uAE30 \uB864\uCF00\uC774\uD06C\uC640 \uD478\uB529\uC744 \uBC88\uAC08\uC544
-          \uB4E0\uB2E4."
+        text: "\uD3B8\uC758\uC810\uC5D0\uC11C \uC0AC \uC628 \uBD09\uD22C\uB97C \uC791\uC740
+          \uC2DD\uD0C1\uC5D0 \uB0B4\uB824\uB193\uB294\uB2E4. \uC11C\uD558\uB294 \uB538\uAE30
+          \uB864\uCF00\uC774\uD06C\uC640 \uD478\uB529\uC744 \uBC88\uAC08\uC544 \uB4E0\uB2E4."
         expression: 
-        image: {fileID: 454895285547865245, guid: 8b187fa9e00b50a44ac8ff94333f7c07, type: 3}
+        image: {fileID: 6435332589438124401, guid: d00cfb481b9130c49a8d25d19eacbb98, type: 3}
       - speaker: "\uC11C\uD558"
         text: "\u2026\uC624\uB298\uC740 \uB450 \uAC1C. \uB531 \uC624\uB298\uB9CC."
         expression: happy
-        image: {fileID: -8820435563919264681, guid: d53cde6530a84c546b768649fb89edce, type: 3}
+        image: {fileID: -8519630604027102365, guid: fd646a920fb115249810aa146b3b06fe, type: 3}
     - id: CS_big_win
       title: "\uD45C\uC815 \uAD00\uB9AC \uC2E4\uD328"
       category: "\uC131\uACF5"
@@ -633,7 +633,7 @@ MonoBehaviour:
       enabled: 1
       countsForCollection: 1
       secret: 0
-      image: {fileID: -7307237875598526388, guid: 8600f973d25a3774788d7982f6be2765, type: 3}
+      image: {fileID: -7097712052666167470, guid: 0e2e854687458c94ea17d675d14d71cf, type: 3}
       useCharacterLayer: 0
       hint: "\uC0AC\uC2E4\uACFC \uAC00\uACA9 \uC0AC\uC774\uC5D0\uC11C"
       conditionText: "\uD655\uC778\uB41C \uD638\uC7AC \uB274\uC2A4\uB97C \uC77D\uC740
@@ -649,17 +649,17 @@ MonoBehaviour:
       - speaker: "\uC11C\uD558"
         text: "\uAE30\uC0AC\uB294 \uB9DE\uC558\uB294\uB370."
         expression: sad
-        image: {fileID: -7307237875598526388, guid: 8600f973d25a3774788d7982f6be2765, type: 3}
+        image: {fileID: -7097712052666167470, guid: 0e2e854687458c94ea17d675d14d71cf, type: 3}
       - speaker: 
         text: "\uAE30\uC0AC \uAC8C\uC2DC \uC2DC\uAC01\uACFC \uCC28\uD2B8\uB97C \uBC88\uAC08\uC544
           \uBCF8\uB2E4. \uADF8 \uC804\uC5D0 \uC774\uBBF8 \uC62C\uB77C \uC788\uB358
           \uCE94\uB4E4."
         expression: 
-        image: {fileID: -1139418011168758692, guid: 084e58d159302e844b482e527e3672a3, type: 3}
+        image: {fileID: -7097712052666167470, guid: 0e2e854687458c94ea17d675d14d71cf, type: 3}
       - speaker: "\uC11C\uD558"
         text: "\uB0B4\uAC00 \uC0B0 \uAC00\uACA9\uC740\u2026\u2026."
         expression: tired
-        image: {fileID: 1888846228054704674, guid: 1d9b7360e8365c646931a40455d84e41, type: 3}
+        image: {fileID: 8283235002595709618, guid: 890e6be880d14194ba88b1279d93dfc2, type: 3}
     - id: CS_first_loan
       title: "\uBE4C\uB9B0 \uB3C8\uC758 \uBB34\uAC8C"
       category: "\uB300\uCD9C"
@@ -694,7 +694,7 @@ MonoBehaviour:
         text: "\uC774\uAC74 \uB0B4 \uB3C8\uC774 \uC544\uB2C8\uC57C. \uAC1A\uC544\uC57C
           \uD558\uB294 \uB3C8\uC774\uC57C."
         expression: focus
-        image: {fileID: -4877338284149277693, guid: 28094b65a16e0fc48a5ef80983d52176, type: 3}
+        image: {fileID: 4052707167708311217, guid: eb0f1d4f27167694dac2c8ec59f6677f, type: 3}
     - id: CS_loan_cleared
       title: "\uB0B4 \uB3C8\uC73C\uB85C \uB3CC\uC544\uC628 \uBC24"
       category: "\uB300\uCD9C"
@@ -732,7 +732,7 @@ MonoBehaviour:
       enabled: 1
       countsForCollection: 1
       secret: 0
-      image: {fileID: -7541806521143965943, guid: 17ae0b268b8f73a4b8a3608d87f105a7, type: 3}
+      image: {fileID: 5728388695101129027, guid: c97ee86f682302f4e82d52dcf3a762ed, type: 3}
       useCharacterLayer: 0
       hint: "\uC544\uC8FC \uC870\uAE08\uC774\uB77C\uB3C4"
       conditionText: "\uC2DC\uC791 \uBD80\uCC44\uB97C \uCC98\uC74C\uC73C\uB85C \uC0C1\uD658"
@@ -747,11 +747,11 @@ MonoBehaviour:
         text: "\uC0C1\uD658 \uC548\uB0B4\uC11C\uC758 \uC22B\uC790\uAC00 \uC544\uC8FC
           \uC870\uAE08 \uBC14\uB00C\uC5C8\uB2E4. \uB05D\uC790\uB9AC \uBA87 \uAC1C."
         expression: 
-        image: {fileID: -7541806521143965943, guid: 17ae0b268b8f73a4b8a3608d87f105a7, type: 3}
+        image: {fileID: 5728388695101129027, guid: c97ee86f682302f4e82d52dcf3a762ed, type: 3}
       - speaker: "\uC11C\uD558"
         text: "\uD2F0\uB3C4 \uC548 \uB098\uB124. \u2026\uADF8\uB798\uB3C4 \uC904\uC5C8\uC5B4."
         expression: normal
-        image: {fileID: -7541806521143965943, guid: 17ae0b268b8f73a4b8a3608d87f105a7, type: 3}
+        image: {fileID: -3377027057905332445, guid: 8b8eda94ea782954691d46334e21e8e9, type: 3}
     - id: CS_still_working
       title: "\uB0B4\uC77C\uB3C4 \uCD9C\uADFC"
       category: "\uC0DD\uD65C"
@@ -978,8 +978,8 @@ MonoBehaviour:
       enabled: 1
       countsForCollection: 1
       secret: 0
-      image: {fileID: -3569959833325339981, guid: 3ce3d5c285b22af45bf5ce857ff7106b, type: 3}
-      useCharacterLayer: 0
+      image: {fileID: 21300000, guid: 3f9a104ae67d45640b8d6cb042dffcd0, type: 3}
+      useCharacterLayer: 1
       hint: "\uCC98\uC74C\uC73C\uB85C \uD558\uB8E8\uB97C \uB9C8\uCE5C \uBC24"
       conditionText: "\uCCAB \uACB0\uC0B0\uC744 \uB9C8\uCE5C \uBC24 (\uD22C\uC790
         \uACB0\uACFC\uC640 \uC0C1\uAD00\uC5C6\uC74C)"
@@ -994,27 +994,27 @@ MonoBehaviour:
         text: "\uCCAB\uB0A0\uC774 \uB05D\uB0AC\uB2E4. \uC54C\uBC14\uD558\uACE0, \uCC28\uD2B8
           \uBCF4\uACE0\u2026 \uC0DD\uAC01\uBCF4\uB2E4 \uD558\uB8E8\uAC00 \uAE38\uC5C8\uC5B4."
         expression: tired
-        image: {fileID: 6957476048651729671, guid: e136f8e0e4b2a67489e602209026edcb, type: 3}
+        image: {fileID: 0}
       - speaker: 
         text: "\uCC45\uC0C1 \uC704\uC5D0\uB294 \uC624\uB298 \uBC1B\uC740 \uC601\uC218\uC99D\uACFC,
           \uC544\uC9C1 \uADF8\uB300\uB85C\uC778 10\uC5B5\uC774\uB77C\uB294 \uC22B\uC790."
         expression: 
-        image: {fileID: 6957476048651729671, guid: e136f8e0e4b2a67489e602209026edcb, type: 3}
+        image: {fileID: 0}
       - speaker: "\uC11C\uD558"
         text: "\uC22B\uC790\uB294 \uADF8\uB300\uB85C\uC778\uB370, \uC624\uB298 \uD55C
           \uC77C\uC740 \uD558\uB098\uC529 \uB0A8\uC544 \uC788\uB124."
         expression: normal
-        image: {fileID: 6001175910119348933, guid: f3672aeafcc98c54d99f1a06b5687802, type: 3}
+        image: {fileID: 0}
       - speaker: "\uC11C\uD558"
         text: "\uBB34\uC5C7\uC744 \uBD24\uB294\uC9C0, \uC65C \uADF8\uB807\uAC8C \uD588\uB294\uC9C0.
           \uB0B4\uC77C\uC740 \uADF8\uAC78 \uAE30\uC5B5\uD558\uBA74\uC11C \uD574 \uBCF4\uC790."
         expression: focus
-        image: {fileID: -3569959833325339981, guid: 3ce3d5c285b22af45bf5ce857ff7106b, type: 3}
+        image: {fileID: 0}
       - speaker: "\uC11C\uD558"
         text: "\u2026\uC77C\uB2E8 \uC53B\uACE0 \uC790\uC790. \uB0B4\uC77C\uB3C4,
           \uB2E4\uB140\uC624\uACA0\uC2B5\uB2C8\uB2E4."
         expression: happy
-        image: {fileID: 7540824849259425735, guid: dda85145019fde74eb5359f4830aab4e, type: 3}
+        image: {fileID: 0}
     - id: MT_manager_first_visit
       title: "\uC810\uC7A5\uB2D8\uC758 \uC544\uCE68"
       category: "\uB9CC\uB0A8"
@@ -1023,7 +1023,7 @@ MonoBehaviour:
       enabled: 1
       countsForCollection: 1
       secret: 0
-      image: {fileID: 2986051721654106396, guid: d3ef66d90d67932439678e6db768ad1b, type: 3}
+      image: {fileID: 21300000, guid: 624c78ca1bc51d243ad97a680c012020, type: 3}
       useCharacterLayer: 0
       hint: "\uADFC\uBB34 \uC5C6\uB294 \uC544\uCE68, \uD3B8\uC758\uC810 \uC55E\uC5D0\uC11C"
       conditionText: "3\uC77C\uCC28 \uC774\uD6C4 \uC544\uCE68\uC5D0 \uCD9C\uADFC
@@ -1036,40 +1036,98 @@ MonoBehaviour:
         text: "\uADFC\uBB34\uAC00 \uC5C6\uB294 \uC544\uCE68. \uD3B8\uC758\uC810 \uC55E\uC744
           \uC9C0\uB098\uB294\uB370 \uC720\uB9AC\uBB38\uC774 \uC5F4\uB9B0\uB2E4."
         expression: 
-        image: {fileID: 2986051721654106396, guid: d3ef66d90d67932439678e6db768ad1b, type: 3}
+        image: {fileID: 0}
       - speaker: "\uBB38\uCC44\uB9B0"
         text: "\uC11C\uD558 \uC528, \uC624\uB298 \uC26C\uB294 \uB0A0\uC774\uC8E0?
           \uC5BC\uAD74 \uBCF4\uB7EC \uC7A0\uAE50 \uB098\uC654\uC5B4\uC694."
         expression: 
-        image: {fileID: 7660701552687271071, guid: c1b79dc5fd723884cbf94b868f106f10, type: 3}
+        image: {fileID: 0}
       - speaker: "\uC11C\uD558"
         text: "\uC810\uC7A5\uB2D8\u2026 \uB124, \uC624\uB298\uC740 \uCD9C\uADFC \uC548
           \uD558\uB294 \uB0A0\uC774\uB77C\uC11C\uC694."
         expression: surprised
-        image: {fileID: 7660701552687271071, guid: c1b79dc5fd723884cbf94b868f106f10, type: 3}
+        image: {fileID: 0}
       - speaker: "\uBB38\uCC44\uB9B0"
         text: "\uC694\uC998 \uBC24\uC5D0 \uBB58 \uADF8\uB807\uAC8C \uC5F4\uC2EC\uD788
           \uBD10\uC694? \uCD9C\uADFC\uD560 \uB54C\uB9C8\uB2E4 \uB208\uC774 \uBE68\uAC1C\uC694."
         expression: 
-        image: {fileID: 2677779582649622360, guid: 7a8a11143dae6d84abc5a416e30df81e, type: 3}
+        image: {fileID: 0}
       - speaker: "\uC11C\uD558"
         text: "\uC544, \uADF8\uAC8C\u2026 \uACF5\uBD80 \uBE44\uC2B7\uD55C \uAC70\uC608\uC694."
         expression: tired
-        image: {fileID: 2677779582649622360, guid: 7a8a11143dae6d84abc5a416e30df81e, type: 3}
+        image: {fileID: 0}
       - speaker: "\uBB38\uCC44\uB9B0"
         text: "\uBB58 \uD558\uB4E0 \uBC25\uC740 \uCC59\uACA8 \uBA39\uC5B4\uC694.
           \uB07C\uB2C8 \uAC70\uB974\uBA74 \uACC4\uC0B0\uB3C4 \uD2C0\uB824\uC694.
           \uAC00\uAC8C\uC5D0\uC11C\uB3C4, \uB2E4\uB978 \uB370\uC11C\uB3C4."
         expression: 
-        image: {fileID: 2986051721654106396, guid: d3ef66d90d67932439678e6db768ad1b, type: 3}
+        image: {fileID: 0}
       - speaker: "\uC11C\uD558"
         text: "\u2026\uB124. \uBA85\uC2EC\uD560\uAC8C\uC694."
         expression: happy
-        image: {fileID: 7660701552687271071, guid: c1b79dc5fd723884cbf94b868f106f10, type: 3}
+        image: {fileID: 0}
       - speaker: "\uBB38\uCC44\uB9B0"
         text: "\uB2E4\uC74C \uADFC\uBB34 \uB54C \uBD10\uC694. \uB2A6\uC9C0 \uB9D0\uACE0."
         expression: 
-        image: {fileID: 7660701552687271071, guid: c1b79dc5fd723884cbf94b868f106f10, type: 3}
+        image: {fileID: 0}
+    - id: SL_first_goal_a
+      title: "\uC774 \uC815\uB3C4\uB294 \uB098\uD55C\uD14C"
+      category: "\uC0DD\uD65C"
+      priority: 0
+      repeatable: 0
+      enabled: 1
+      countsForCollection: 0
+      secret: 0
+      image: {fileID: 8032078125815313456, guid: 6b26ec3235079ce4b8ce3996868ddd7d, type: 3}
+      useCharacterLayer: 0
+      hint: "\uC791\uC740 \uC0DD\uD65C \uAC1C\uC120\uC744 \uACE0\uB978 \uBC24"
+      conditionText: "\uC791\uC740 \uC0DD\uD65C \uAC1C\uC120\uC744 \uACE0\uB978 \uBC24
+        (\uC0DD\uD65C \uC131\uC7A5 \uC120\uD0DD\uC9C0\uC5D0\uC11C \uC7AC\uC0DD)"
+      conditions:
+        mode: 0
+        items: []
+      lines:
+      - speaker: 
+        text: "\uC9C0\uAE08 \uBC29\uC5D0\uC11C \uBC14\uAFB8\uACE0 \uC2F6\uC740 \uAC78
+          \uD558\uB098 \uB5A0\uC62C\uB824 \uBCF8\uB2E4. \uB9E4\uC77C \uC549\uB294
+          \uC774 \uC790\uB9AC\uBD80\uD130."
+        expression: 
+        image: {fileID: 8032078125815313456, guid: 6b26ec3235079ce4b8ce3996868ddd7d, type: 3}
+      - speaker: "\uC11C\uD558"
+        text: "\uC774 \uC815\uB3C4\uB294 \uB098\uD55C\uD14C \uC368\uB3C4 \uB418\uACA0\uC9C0.
+          \uB0B4\uC77C\uB3C4 \uC5EC\uAE30 \uC549\uC744 \uAC70\uB2C8\uAE4C."
+        expression: happy
+        image: {fileID: 6930186959057873973, guid: 25e947dd18e0bc848b6701f4bb9be9f0, type: 3}
+    - id: SL_first_goal_b
+      title: "\uC870\uAE08 \uB4A4\uC5D0 \uC0AC\uB294 \uAC70\uC57C"
+      category: "\uC0DD\uD65C"
+      priority: 0
+      repeatable: 0
+      enabled: 1
+      countsForCollection: 0
+      secret: 0
+      image: {fileID: 5044987795156496866, guid: 1b8cbf30315fe294ab16e1bbe97f053e, type: 3}
+      useCharacterLayer: 0
+      hint: "\uB2E4\uC74C \uBAA9\uD45C\uB97C \uC704\uD55C \uC900\uBE44\uB97C \uACE0\uB978
+        \uBC24"
+      conditionText: "\uB2E4\uC74C \uBAA9\uD45C\uB97C \uC704\uD55C \uC900\uBE44\uB97C
+        \uACE0\uB978 \uBC24 (\uC0DD\uD65C \uC131\uC7A5 \uC120\uD0DD\uC9C0\uC5D0\uC11C
+        \uC7AC\uC0DD)"
+      conditions:
+        mode: 0
+        items: []
+      lines:
+      - speaker: 
+        text: "\uAD6C\uB9E4 \uCC3D\uC744 \uB2EB\uACE0, \uB9C8\uC74C\uC5D0 \uB4E0
+          \uAC00\uAD6C \uC0AC\uC9C4\uC744 \uBAA9\uD45C \uBA54\uBAA8 \uC606\uC5D0
+          \uB0A8\uACA8 \uB454\uB2E4."
+        expression: 
+        image: {fileID: 5044987795156496866, guid: 1b8cbf30315fe294ab16e1bbe97f053e, type: 3}
+      - speaker: "\uC11C\uD558"
+        text: "\uC548 \uC0AC\uB294 \uAC8C \uC544\uB2C8\uB77C, \uC870\uAE08 \uB4A4\uC5D0
+          \uC0AC\uB294 \uAC70\uC57C."
+        expression: happy
+        image: {fileID: 6669537034217637729, guid: cf1bbeb81771c574c907ccf25d8be4c6, type: 3}
     meetings:
     - id: manager_first_visit
       enabled: 1

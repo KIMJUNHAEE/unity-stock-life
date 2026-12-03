@@ -1,0 +1,18 @@
+너는 Unity 2D 게임 프로젝트의 이미지 생성 단계만 맡는다.
+내장 이미지 생성 도구(image_gen)로 아래 요청에 맞는 이미지를 정확히 2장 만든다.
+
+규칙:
+- 저장소의 파일을 만들거나 고치지 않는다. 셸 명령도 실행하지 않는다.
+- 코드로 그린 그림, 다른 도구, 다운로드 같은 대체 수단을 쓰지 않는다. image_gen이 실패하면 실패했다고만 답한다.
+- 첨부 이미지는 참고 자료다. 역할은 요청문에 적힌 대로만 쓴다.
+- 이미지 안에 실제 UI 글자, 숫자, 가격, 차트, 로고, 워터마크를 그리지 않는다(요청문이 명시한 글자만 예외).
+- 불투명한 배경으로 만든다.
+- 목표 크기 3840x2160 (비율 16:9). 도구가 정확한 크기를 지원하지 않으면 가장 가까운 비율을 고르고 찌그러뜨리지 않는다.
+- 끝나면 생성한 이미지 파일의 절대 경로만 한 줄에 하나씩 답한다.
+
+요청 (ART-0070 / cg_first_repay_g03 / cg):
+Use case: game event CG, G03 recording hands, base for CS_first_repay. ONE landscape 16:9 full-screen illustration, target 3840x2160, opaque.
+Input 1: Yoon Seoha character sheet = identity, outfit, line style. Input 2: approved night desk CG = her event-CG rendering and the room, desk, chair, laptop and lamp to keep.
+Bright soft pastel Korean 2D anime life-sim game art matching the supplied Yoon Seoha references exactly: same thin crisp dark linework, layered cel shading, blue-black layered shoulder-length hair with blue highlights and irregular bangs, gold-amber eyes, faint blush, adult 6.5-7 head proportions, near-white pale sky-blue short-sleeve T-shirt and blue indoor shorts with light-blue piping and drawstring, barefoot. Do not change her face, hair, outfit or proportions. Original art; no brands, logos, watermark.
+Camera: G03 record composition: seated eye level, 3/4 front view, tight medium close-up from the chest up; the desk surface line at about 60% of the frame height, notebook, pen, receipt and both hands inside the 38-68% height band. Laptop pushed aside, half closed. Pose P06: after checking her repayment, she smooths open a small folded repayment receipt flat on the desk with both hands (fingertips pressing the creases), an open notebook and a pen beside it. Expression EX01 calm: eyes naturally open looking at the receipt, brows level, mouth lightly closed, relaxed shoulders, small breath.
+Night in her same small studio room as Input 2 (old desk, plain chair, modest older laptop, desk lamp, window with curtains): soft blue window shadows, warm lamp glow. Face and hands well lit and readable. No readable text or numbers anywhere; papers, receipts and notes are blank. No other people. FRAMING IS STRICT: nothing important (face, hands, key props) below 72% of the frame height; that area is covered by the dialogue box.

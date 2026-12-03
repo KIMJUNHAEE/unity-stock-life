@@ -120,18 +120,28 @@ def main() -> int:
     ids = set()
     cs = cfg["cutscenes"]
     meeting_scenes = {m.get("scene_id") for m in cs.get("meetings", []) or []}
+    # 생활 성장 선택지(data/story_milestones.json)의 scene_id 로만 재생되는 장면도 해금 조건이 없어도 된다.
+    story_path = ROOT / "data" / "story_milestones.json"
+    story_scenes = set()
+    if story_path.exists():
+        for it in json.loads(story_path.read_text(encoding="utf-8-sig")).get("items", []):
+            for ch in it.get("choices", []) or []:
+                if ch.get("scene_id"):
+                    story_scenes.add(ch["scene_id"])
     for sc in [cs.get("default_scene", {})] + cs.get("scenes", []):
         sid = sc.get("id")
         if sid in ids:
             errors.append(f"cutscenes: 중복 id '{sid}'")
         ids.add(sid)
         need_image(sc.get("image"), f"cutscenes.{sid}")
-        if sc is not cs.get("default_scene") and sid not in meeting_scenes:
+        if sc is not cs.get("default_scene") and sid not in meeting_scenes and sid not in story_scenes:
             check_condition(sc.get("conditions"), f"cutscenes.{sid}.conditions")
         for line in sc.get("lines", []):
             if "expression" in line and line["expression"] not in cfg["dialogue"].get("expressions", {}):
                 warnings.append(f"cutscenes.{sid}: 표정 '{line['expression']}' 이 dialogue.expressions 에 없음")
 
+    for sid in sorted(story_scenes - ids):
+        errors.append(f"story_milestones: 선택지 장면 '{sid}' 이 cutscenes 에 없음")
     for m in cs.get("meetings", []) or []:
         if m.get("scene_id") not in ids:
             errors.append(f"cutscenes.meetings.{m.get('id')}: 장면 '{m.get('scene_id')}' 이 없음")

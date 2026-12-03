@@ -53,7 +53,7 @@
         },
         {
           "speaker": "",
-          "text": "편의점 디저트 진열대 앞. 서하는 딸기 롤케이크와 푸딩을 번갈아 든다."
+          "text": "편의점에서 사 온 봉투를 작은 식탁에 내려놓는다. 서하는 딸기 롤케이크와 푸딩을 번갈아 든다."
         },
         {
           "speaker": "서하",
@@ -605,6 +605,52 @@
         {
           "speaker": "문채린",
           "text": "다음 근무 때 봐요. 늦지 말고."
+        }
+      ]
+    },
+    {
+      "id": "SL_first_goal_a",
+      "title": "이 정도는 나한테",
+      "category": "생활",
+      "priority": 0,
+      "repeatable": false,
+      "counts_for_collection": false,
+      "use_character_layer": false,
+      "hint": "작은 생활 개선을 고른 밤",
+      "condition_text": "작은 생활 개선을 고른 밤 (생활 성장 선택지에서 재생)",
+      "conditions": null,
+      "lines": [
+        {
+          "speaker": "",
+          "text": "지금 방에서 바꾸고 싶은 걸 하나 떠올려 본다. 매일 앉는 이 자리부터."
+        },
+        {
+          "speaker": "서하",
+          "text": "이 정도는 나한테 써도 되겠지. 내일도 여기 앉을 거니까.",
+          "expression": "happy"
+        }
+      ]
+    },
+    {
+      "id": "SL_first_goal_b",
+      "title": "조금 뒤에 사는 거야",
+      "category": "생활",
+      "priority": 0,
+      "repeatable": false,
+      "counts_for_collection": false,
+      "use_character_layer": false,
+      "hint": "다음 목표를 위한 준비를 고른 밤",
+      "condition_text": "다음 목표를 위한 준비를 고른 밤 (생활 성장 선택지에서 재생)",
+      "conditions": null,
+      "lines": [
+        {
+          "speaker": "",
+          "text": "구매 창을 닫고, 마음에 든 가구 사진을 목표 메모 옆에 남겨 둔다."
+        },
+        {
+          "speaker": "서하",
+          "text": "안 사는 게 아니라, 조금 뒤에 사는 거야.",
+          "expression": "happy"
         }
       ]
     }
