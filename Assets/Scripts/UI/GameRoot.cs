@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace StockGame
 {
-    public enum ScreenId { Title, Home, Job, Desktop, Settlement, Story, Cutscene, Delivery, Tutor, Construction }
+    public enum ScreenId { Title, Home, Job, Desktop, Settlement, Story, Cutscene, Delivery, Tutor, Construction, Office, Cafe, Warehouse }
 
     public class ModalButton
     {
@@ -36,6 +36,9 @@ namespace StockGame
         public DeliveryGame delivery;
         public TutorGame tutor;
         public ConstructionGame construction;
+        public OfficeGame office;
+        public CafeGame cafe;
+        public WarehouseGame warehouse;
         public DesktopScreen desktop;
         public SettlementScreen settlement;
         public StoryScreen story;
@@ -198,6 +201,15 @@ namespace StockGame
 
         // ───────────────────────── 화면 ─────────────────────────
 
+        /// <summary>알바 결과 「확인」 뒤: 조건이 맞으면 퇴근 장면(SCN_JOB)을 보여 주고 집(저녁 준비)으로.</summary>
+        public void AfterJob()
+        {
+            var scene = Game.I != null ? Game.I.PrepareJobSnap() : null;
+            if (scene == null || cutscene == null) { Go(ScreenId.Home); return; }
+            Go(ScreenId.Cutscene);
+            cutscene.Play(scene, false, () => Go(ScreenId.Home));
+        }
+
         public void Go(ScreenId id)
         {
             Screen = id;
@@ -207,6 +219,9 @@ namespace StockGame
             Set(delivery, id == ScreenId.Delivery);
             Set(tutor, id == ScreenId.Tutor);
             Set(construction, id == ScreenId.Construction);
+            Set(office, id == ScreenId.Office);
+            Set(cafe, id == ScreenId.Cafe);
+            Set(warehouse, id == ScreenId.Warehouse);
             Set(desktop, id == ScreenId.Desktop);
             Set(settlement, id == ScreenId.Settlement);
             Set(story, id == ScreenId.Story);

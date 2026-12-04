@@ -1,0 +1,1781 @@
+fileFormatVersion: 2
+guid: 53a52f0579b7826449c83083e098c769
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2357643955888327673
+    second: warehouse_icons_sheet_v001_0
+  - first:
+      213: -1509275203599547992
+    second: warehouse_icons_sheet_v001_1
+  - first:
+      213: -1559468763512929690
+    second: warehouse_icons_sheet_v001_2
+  - first:
+      213: 7254084098318884011
+    second: warehouse_icons_sheet_v001_3
+  - first:
+      213: 1179177345189566967
+    second: warehouse_icons_sheet_v001_4
+  - first:
+      213: 6029983922296875304
+    second: warehouse_icons_sheet_v001_5
+  - first:
+      213: -8631985499866951735
+    second: warehouse_icons_sheet_v001_6
+  - first:
+      213: 859230375139703416
+    second: warehouse_icons_sheet_v001_7
+  - first:
+      213: 1029738067676455624
+    second: warehouse_icons_sheet_v001_8
+  - first:
+      213: 43573564592863122
+    second: warehouse_icons_sheet_v001_9
+  - first:
+      213: 3965639139225837624
+    second: warehouse_icons_sheet_v001_10
+  - first:
+      213: -6715176656689184351
+    second: warehouse_icons_sheet_v001_11
+  - first:
+      213: 6538737551187083500
+    second: warehouse_icons_sheet_v001_12
+  - first:
+      213: 2334355670660339371
+    second: warehouse_icons_sheet_v001_13
+  - first:
+      213: -5973410960015379575
+    second: warehouse_icons_sheet_v001_14
+  - first:
+      213: 8570650481047439802
+    second: warehouse_icons_sheet_v001_15
+  - first:
+      213: 3369868627922384744
+    second: warehouse_icons_sheet_v001_16
+  - first:
+      213: -6678710203664643516
+    second: warehouse_icons_sheet_v001_17
+  - first:
+      213: -4297518456589315325
+    second: warehouse_icons_sheet_v001_18
+  - first:
+      213: -1379493725498611977
+    second: warehouse_icons_sheet_v001_19
+  - first:
+      213: 391966304714277587
+    second: warehouse_icons_sheet_v001_20
+  - first:
+      213: -3627050921231280606
+    second: warehouse_icons_sheet_v001_21
+  - first:
+      213: 6384704508351285590
+    second: warehouse_icons_sheet_v001_22
+  - first:
+      213: 9057342271885240718
+    second: warehouse_icons_sheet_v001_23
+  - first:
+      213: 2835487862036001751
+    second: warehouse_icons_sheet_v001_24
+  - first:
+      213: 7819322705269533463
+    second: warehouse_icons_sheet_v001_25
+  - first:
+      213: 8754913428362540198
+    second: warehouse_icons_sheet_v001_26
+  - first:
+      213: -84767348365029771
+    second: warehouse_icons_sheet_v001_27
+  - first:
+      213: -5846227246534577739
+    second: warehouse_icons_sheet_v001_28
+  - first:
+      213: -1114325658266211579
+    second: warehouse_icons_sheet_v001_29
+  - first:
+      213: -1238282188404098742
+    second: warehouse_icons_sheet_v001_30
+  - first:
+      213: 7396959747734596557
+    second: warehouse_icons_sheet_v001_31
+  - first:
+      213: -5250562352704490281
+    second: warehouse_icons_sheet_v001_32
+  - first:
+      213: 3076731607360633715
+    second: warehouse_icons_sheet_v001_33
+  - first:
+      213: -3939703408330068091
+    second: warehouse_icons_sheet_v001_34
+  - first:
+      213: -3787870178737474146
+    second: warehouse_icons_sheet_v001_35
+  - first:
+      213: -6418388982232533454
+    second: warehouse_icons_sheet_v001_36
+  - first:
+      213: 6248442080373257207
+    second: warehouse_icons_sheet_v001_37
+  - first:
+      213: 5278963797287800338
+    second: warehouse_icons_sheet_v001_38
+  - first:
+      213: -2503477109454545636
+    second: warehouse_icons_sheet_v001_39
+  - first:
+      213: 5555253549043607610
+    second: warehouse_icons_sheet_v001_40
+  - first:
+      213: 318939298977630733
+    second: warehouse_icons_sheet_v001_41
+  - first:
+      213: 5439666817405916389
+    second: warehouse_icons_sheet_v001_42
+  - first:
+      213: -7037659732494802587
+    second: warehouse_icons_sheet_v001_43
+  - first:
+      213: -8310955630289146842
+    second: warehouse_icons_sheet_v001_44
+  - first:
+      213: -988339619861566178
+    second: warehouse_icons_sheet_v001_45
+  - first:
+      213: 781483887206598568
+    second: warehouse_icons_sheet_v001_46
+  - first:
+      213: 4131554288082964657
+    second: warehouse_icons_sheet_v001_47
+  - first:
+      213: -7824636270546778880
+    second: warehouse_icons_sheet_v001_48
+  - first:
+      213: 6792846816498091676
+    second: warehouse_icons_sheet_v001_49
+  - first:
+      213: 7851811267687830245
+    second: warehouse_icons_sheet_v001_50
+  - first:
+      213: 3092951163447201888
+    second: warehouse_icons_sheet_v001_51
+  - first:
+      213: -201016685066595072
+    second: warehouse_icons_sheet_v001_52
+  - first:
+      213: 6812712878596021234
+    second: warehouse_icons_sheet_v001_53
+  - first:
+      213: -4464036304738548275
+    second: warehouse_icons_sheet_v001_54
+  - first:
+      213: 6863474843910119636
+    second: warehouse_icons_sheet_v001_55
+  - first:
+      213: -5683704639827595980
+    second: warehouse_icons_sheet_v001_56
+  - first:
+      213: 6850471550076367314
+    second: warehouse_icons_sheet_v001_57
+  - first:
+      213: 588330048042525710
+    second: warehouse_icons_sheet_v001_58
+  - first:
+      213: -7852341584601096124
+    second: warehouse_icons_sheet_v001_59
+  - first:
+      213: 8732464864586960986
+    second: warehouse_icons_sheet_v001_60
+  - first:
+      213: -7318558676976965139
+    second: warehouse_icons_sheet_v001_61
+  - first:
+      213: -4754896309086186215
+    second: warehouse_icons_sheet_v001_62
+  - first:
+      213: -990212204036989524
+    second: warehouse_icons_sheet_v001_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_0
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 377
+        width: 855
+        height: 439
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 704fd6e3057f74fd0800000000000000
+      internalID: -2357643955888327673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_1
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 819
+        width: 99
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a1c425e23afd0be0800000000000000
+      internalID: -1509275203599547992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_2
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 817
+        width: 96
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6628e780c67ab5ae0800000000000000
+      internalID: -1559468763512929690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_3
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 857
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bac5b1bbd0faba460800000000000000
+      internalID: 7254084098318884011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_4
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 836
+        width: 42
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f956334c874d5010800000000000000
+      internalID: 1179177345189566967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_5
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 860
+        width: 50
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82962d9dd6ecea350800000000000000
+      internalID: 6029983922296875304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_6
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 827
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cf8b1e0ce6053880800000000000000
+      internalID: -8631985499866951735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_7
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 819
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87a7d6a49799ceb00800000000000000
+      internalID: 859230375139703416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_8
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 823
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c26d87115d5a4e00800000000000000
+      internalID: 1029738067676455624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_9
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 883
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 297b7271dedca9000800000000000000
+      internalID: 43573564592863122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_10
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 827
+        width: 42
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83021f849c7c80730800000000000000
+      internalID: 3965639139225837624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_11
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 859
+        width: 45
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a1cb06c866eec2a0800000000000000
+      internalID: -6715176656689184351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_12
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 835
+        width: 55
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce0830ab8234eba50800000000000000
+      internalID: 6538737551187083500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_13
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 813
+        width: 127
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba6d0215d1c456020800000000000000
+      internalID: 2334355670660339371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_14
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 188
+        width: 694
+        height: 775
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 983bbde516e2a1da0800000000000000
+      internalID: -5973410960015379575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_15
+      rect:
+        serializedVersion: 2
+        x: 893
+        y: 819
+        width: 51
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab90dd8043111f670800000000000000
+      internalID: 8570650481047439802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_16
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 542
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 867fb0ba9ad24ce20800000000000000
+      internalID: 3369868627922384744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_17
+      rect:
+        serializedVersion: 2
+        x: 1490
+        y: 551
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44acac084747053a0800000000000000
+      internalID: -6678710203664643516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_18
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 501
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3031f43abb52c54c0800000000000000
+      internalID: -4297518456589315325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_19
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 503
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f666c9f3cd0bdce0800000000000000
+      internalID: -1379493725498611977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_20
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 505
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d2ca64074b807500800000000000000
+      internalID: 391966304714277587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_21
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 501
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22691c177602aadc0800000000000000
+      internalID: -3627050921231280606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_22
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 493
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6590d183ce60b9850800000000000000
+      internalID: 6384704508351285590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_23
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 493
+        width: 33
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8969d4fec422bd70800000000000000
+      internalID: 9057342271885240718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_24
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 478
+        width: 35
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d3769dff2da95720800000000000000
+      internalID: 2835487862036001751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_25
+      rect:
+        serializedVersion: 2
+        x: 1434
+        y: 502
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71bacb76290d38c60800000000000000
+      internalID: 7819322705269533463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_26
+      rect:
+        serializedVersion: 2
+        x: 1438
+        y: 491
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a4b8d8a063bf7970800000000000000
+      internalID: 8754913428362540198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_27
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 489
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57e8628bb88d2def0800000000000000
+      internalID: -84767348365029771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_28
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 489
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b1b81e3b470edea0800000000000000
+      internalID: -5846227246534577739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_29
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 483
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50b60feb7be1980f0800000000000000
+      internalID: -1114325658266211579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_30
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 486
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a49fa7c09ecb0dee0800000000000000
+      internalID: -1238282188404098742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_31
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 490
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcb659523b747a660800000000000000
+      internalID: 7396959747734596557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_32
+      rect:
+        serializedVersion: 2
+        x: 941
+        y: 481
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d47200eb514227b0800000000000000
+      internalID: -5250562352704490281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_33
+      rect:
+        serializedVersion: 2
+        x: 1386
+        y: 465
+        width: 15
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37b72fd781fb2ba20800000000000000
+      internalID: 3076731607360633715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_34
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 467
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58f2712af9c5359c0800000000000000
+      internalID: -3939703408330068091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_35
+      rect:
+        serializedVersion: 2
+        x: 733
+        y: 471
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e95be053428ce6bc0800000000000000
+      internalID: -3787870178737474146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_36
+      rect:
+        serializedVersion: 2
+        x: 737
+        y: 429
+        width: 33
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 236bfbb0a3d4de6a0800000000000000
+      internalID: -6418388982232533454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_37
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 441
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f3304867fce6b650800000000000000
+      internalID: 6248442080373257207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_38
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 23
+        width: 620
+        height: 413
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21e8c7fba95a24940800000000000000
+      internalID: 5278963797287800338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_39
+      rect:
+        serializedVersion: 2
+        x: 1023
+        y: 391
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1dd3ab35dcd14dd0800000000000000
+      internalID: -2503477109454545636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_40
+      rect:
+        serializedVersion: 2
+        x: 1143
+        y: 411
+        width: 30
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a38e8fb7ba9381d40800000000000000
+      internalID: 5555253549043607610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_41
+      rect:
+        serializedVersion: 2
+        x: 1167
+        y: 407
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0a49744a991d6400800000000000000
+      internalID: 318939298977630733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_42
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 397
+        width: 24
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e495fb56249d7b40800000000000000
+      internalID: 5439666817405916389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_43
+      rect:
+        serializedVersion: 2
+        x: 1207
+        y: 401
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 561a39aa2c5355e90800000000000000
+      internalID: -7037659732494802587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_44
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 406
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62c259833ed89ac80800000000000000
+      internalID: -8310955630289146842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_45
+      rect:
+        serializedVersion: 2
+        x: 1241
+        y: 349
+        width: 56
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1de4b82a56b842f0800000000000000
+      internalID: -988339619861566178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_46
+      rect:
+        serializedVersion: 2
+        x: 903
+        y: 381
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a704a6747368da00800000000000000
+      internalID: 781483887206598568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_47
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 393
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b05d6f2cba365930800000000000000
+      internalID: 4131554288082964657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_48
+      rect:
+        serializedVersion: 2
+        x: 1047
+        y: 391
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0050c65c4ce496390800000000000000
+      internalID: -7824636270546778880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_49
+      rect:
+        serializedVersion: 2
+        x: 1089
+        y: 290
+        width: 98
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c960307803a054e50800000000000000
+      internalID: 6792846816498091676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_50
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 402
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e251fd4fbc37fc60800000000000000
+      internalID: 7851811267687830245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_51
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 32
+        width: 428
+        height: 358
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 060d6ec22be5cea20800000000000000
+      internalID: 3092951163447201888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_52
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 321
+        width: 29
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 005dda4d368d53df0800000000000000
+      internalID: -201016685066595072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_53
+      rect:
+        serializedVersion: 2
+        x: 993
+        y: 351
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fbd17d844e9b8e50800000000000000
+      internalID: 6812712878596021234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_54
+      rect:
+        serializedVersion: 2
+        x: 999
+        y: 355
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc58c9fd1ae8c02c0800000000000000
+      internalID: -4464036304738548275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_55
+      rect:
+        serializedVersion: 2
+        x: 975
+        y: 345
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d0a71c9106ff3f50800000000000000
+      internalID: 6863474843910119636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_56
+      rect:
+        serializedVersion: 2
+        x: 975
+        y: 319
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43d26de5ebc6f11b0800000000000000
+      internalID: -5683704639827595980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_57
+      rect:
+        serializedVersion: 2
+        x: 983
+        y: 307
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d1b8365493c11f50800000000000000
+      internalID: 6850471550076367314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_58
+      rect:
+        serializedVersion: 2
+        x: 1432
+        y: 305
+        width: 29
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e046344cf0b2a2800800000000000000
+      internalID: 588330048042525710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_59
+      rect:
+        serializedVersion: 2
+        x: 881
+        y: 120
+        width: 49
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 440e2daaee0e60390800000000000000
+      internalID: -7852341584601096124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_60
+      rect:
+        serializedVersion: 2
+        x: 1007
+        y: 130
+        width: 27
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a50194b1782ff2970800000000000000
+      internalID: 8732464864586960986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_61
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 97
+        width: 47
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de96fee98a14f6a90800000000000000
+      internalID: -7318558676976965139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_62
+      rect:
+        serializedVersion: 2
+        x: 1265
+        y: 112
+        width: 79
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9151a19dff6330eb0800000000000000
+      internalID: -4754896309086186215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warehouse_icons_sheet_v001_63
+      rect:
+        serializedVersion: 2
+        x: 1418
+        y: 56
+        width: 161
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cad5e1e2f3f0242f0800000000000000
+      internalID: -990212204036989524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      warehouse_icons_sheet_v001_0: -2357643955888327673
+      warehouse_icons_sheet_v001_1: -1509275203599547992
+      warehouse_icons_sheet_v001_10: 3965639139225837624
+      warehouse_icons_sheet_v001_11: -6715176656689184351
+      warehouse_icons_sheet_v001_12: 6538737551187083500
+      warehouse_icons_sheet_v001_13: 2334355670660339371
+      warehouse_icons_sheet_v001_14: -5973410960015379575
+      warehouse_icons_sheet_v001_15: 8570650481047439802
+      warehouse_icons_sheet_v001_16: 3369868627922384744
+      warehouse_icons_sheet_v001_17: -6678710203664643516
+      warehouse_icons_sheet_v001_18: -4297518456589315325
+      warehouse_icons_sheet_v001_19: -1379493725498611977
+      warehouse_icons_sheet_v001_2: -1559468763512929690
+      warehouse_icons_sheet_v001_20: 391966304714277587
+      warehouse_icons_sheet_v001_21: -3627050921231280606
+      warehouse_icons_sheet_v001_22: 6384704508351285590
+      warehouse_icons_sheet_v001_23: 9057342271885240718
+      warehouse_icons_sheet_v001_24: 2835487862036001751
+      warehouse_icons_sheet_v001_25: 7819322705269533463
+      warehouse_icons_sheet_v001_26: 8754913428362540198
+      warehouse_icons_sheet_v001_27: -84767348365029771
+      warehouse_icons_sheet_v001_28: -5846227246534577739
+      warehouse_icons_sheet_v001_29: -1114325658266211579
+      warehouse_icons_sheet_v001_3: 7254084098318884011
+      warehouse_icons_sheet_v001_30: -1238282188404098742
+      warehouse_icons_sheet_v001_31: 7396959747734596557
+      warehouse_icons_sheet_v001_32: -5250562352704490281
+      warehouse_icons_sheet_v001_33: 3076731607360633715
+      warehouse_icons_sheet_v001_34: -3939703408330068091
+      warehouse_icons_sheet_v001_35: -3787870178737474146
+      warehouse_icons_sheet_v001_36: -6418388982232533454
+      warehouse_icons_sheet_v001_37: 6248442080373257207
+      warehouse_icons_sheet_v001_38: 5278963797287800338
+      warehouse_icons_sheet_v001_39: -2503477109454545636
+      warehouse_icons_sheet_v001_4: 1179177345189566967
+      warehouse_icons_sheet_v001_40: 5555253549043607610
+      warehouse_icons_sheet_v001_41: 318939298977630733
+      warehouse_icons_sheet_v001_42: 5439666817405916389
+      warehouse_icons_sheet_v001_43: -7037659732494802587
+      warehouse_icons_sheet_v001_44: -8310955630289146842
+      warehouse_icons_sheet_v001_45: -988339619861566178
+      warehouse_icons_sheet_v001_46: 781483887206598568
+      warehouse_icons_sheet_v001_47: 4131554288082964657
+      warehouse_icons_sheet_v001_48: -7824636270546778880
+      warehouse_icons_sheet_v001_49: 6792846816498091676
+      warehouse_icons_sheet_v001_5: 6029983922296875304
+      warehouse_icons_sheet_v001_50: 7851811267687830245
+      warehouse_icons_sheet_v001_51: 3092951163447201888
+      warehouse_icons_sheet_v001_52: -201016685066595072
+      warehouse_icons_sheet_v001_53: 6812712878596021234
+      warehouse_icons_sheet_v001_54: -4464036304738548275
+      warehouse_icons_sheet_v001_55: 6863474843910119636
+      warehouse_icons_sheet_v001_56: -5683704639827595980
+      warehouse_icons_sheet_v001_57: 6850471550076367314
+      warehouse_icons_sheet_v001_58: 588330048042525710
+      warehouse_icons_sheet_v001_59: -7852341584601096124
+      warehouse_icons_sheet_v001_6: -8631985499866951735
+      warehouse_icons_sheet_v001_60: 8732464864586960986
+      warehouse_icons_sheet_v001_61: -7318558676976965139
+      warehouse_icons_sheet_v001_62: -4754896309086186215
+      warehouse_icons_sheet_v001_63: -990212204036989524
+      warehouse_icons_sheet_v001_7: 859230375139703416
+      warehouse_icons_sheet_v001_8: 1029738067676455624
+      warehouse_icons_sheet_v001_9: 43573564592863122
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

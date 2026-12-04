@@ -1,0 +1,54 @@
+{
+  "asset_id": "ART-0096",
+  "key": "warehouse_icons",
+  "status": "review_candidate",
+  "created_on": "2026-12-04",
+  "purpose": "ui_icon_sheet",
+  "target_size_px": [
+    1672,
+    941
+  ],
+  "actual_generated_size_px": [
+    1602,
+    981
+  ],
+  "transparent_background_requested": true,
+  "png_color_type": 6,
+  "alpha_channel_present": true,
+  "tool": "Codex built-in image_gen (codex exec, requested by Claude via tools/codex_art.py)",
+  "model": null,
+  "seed": null,
+  "reference_files_and_hashes": [
+    {
+      "file": "Assets/Art/Jobs/Construction/construction_icons_sheet_v001.png",
+      "sha256": "94a1d267e104f6155fd5c0946ec2e6aee25d8da92b4c25ee8a5ae2a93a20a282"
+    }
+  ],
+  "prompt_file": "prompt.txt",
+  "prompt_sha256": "423b798594f255bf4c50e1ec9f28e7518d6cb008f8979bab7e10a7d9e723589d",
+  "codex_request_file": "codex_request.txt",
+  "original_file": "generated_original.png",
+  "original_sha256": "c2607e42863a91a2665f99282dc66ffb109be81c0f27a9676f4467292c63ca6e",
+  "generator_saved_output": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23edd-e293-78b2-b24f-71946a46390a\\exec-27e150e7-51b6-4835-b305-94df78fbcd18.png",
+  "candidate_index": 1,
+  "candidates_generated": 2,
+  "project_file": "Assets/Art/Jobs/Warehouse/warehouse_icons_sheet_v001.png",
+  "project_sha256": "c2607e42863a91a2665f99282dc66ffb109be81c0f27a9676f4467292c63ca6e",
+  "transformations": [],
+  "terms_evidence": [
+    {
+      "file": "ThirdParty/Generated/ART-0001/terms/openai_terms_of_use_20261125.html",
+      "sha256": "82eac147f0161c0015cfec27f17e472bd6112be45b824341ab5bb900bf4badf6"
+    },
+    {
+      "file": "ThirdParty/Generated/ART-0001/terms/openai_service_terms_20261125.html",
+      "sha256": "934b8ca82062097727ac72c438f10c0ac5da2460ab753b00c14957d7d7c3defe"
+    }
+  ],
+  "terms_note": "Reuses the tool terms archived on 2026-11-25 for ART-0001; no new legal clearance claimed.",
+  "release_clearance": "not established; development candidate",
+  "review_notes": [
+    "Native output retained; no enlargement, retouch or color-profile conversion.",
+    "Appearance is a generated proposal, not automatic user approval."
+  ]
+}

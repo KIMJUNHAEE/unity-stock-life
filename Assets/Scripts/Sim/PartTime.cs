@@ -4,18 +4,20 @@ using System.Collections.Generic;
 namespace StockGame
 {
     /// <summary>
-    /// 아침 알바 종류 (하루 플레이 상세 설계 3장). 편의점(1일차) · 공사장 일용직(2일차) · 배달(3일차) · 과외(5일차).
-    /// 아침 알바는 7일 단위로 미리 보이는 주간 근무표를 따른다. 그날 칸의 알바(주 2일은 둘 중 하나) 또는 휴식.
+    /// 아침 알바 7종 (알바 7종 및 주간 선택 설계). 편의점(1) · 사무보조(2) · 공사장 일용직(2) · 카페(3) · 배달(3) · 물류센터(4) · 과외(5일차).
+    /// 아침 알바는 7일 단위 주간 구인표를 따른다. 새 주는 첫날 편의점 이후 매일 저소모·고소모 두 후보 중 하나 또는 휴식,
+    /// 예전 방식으로 만든 주(하루 한 알바, 주 2일 선택)는 그대로 끝까지 쓴다.
     /// 끝까지 근무하면 기본급 보장, 중도 포기는 수입 0·기회 소진.
     /// </summary>
     public partial class Game
     {
-        public static readonly string[] JobKinds = { "store", "construction", "delivery", "tutor" };
+        public static readonly string[] JobKinds = { "store", "office", "tutor", "cafe", "delivery", "warehouse", "construction" };
 
         public string JobName(string kind)
         {
             if (kind == "store") return "편의점";
-            string def = kind == "delivery" ? "배달" : kind == "tutor" ? "과외" : kind == "construction" ? "공사장 일용직" : kind;
+            string def = kind == "delivery" ? "배달" : kind == "tutor" ? "과외" : kind == "construction" ? "공사장 일용직"
+                : kind == "office" ? "사무보조" : kind == "cafe" ? "카페" : kind == "warehouse" ? "물류센터" : kind;
             return Cfg.S("job", kind + ".name", def);
         }
 
@@ -28,6 +30,9 @@ namespace StockGame
                 case "construction": return "공사장";
                 case "delivery": return "배달";
                 case "tutor": return "과외";
+                case "office": return "사무보조";
+                case "cafe": return "카페";
+                case "warehouse": return "물류센터";
             }
             return kind;
         }
@@ -43,7 +48,7 @@ namespace StockGame
         public static int JobUnlockDay(string kind)
         {
             if (kind == "store") return 1;
-            int def = kind == "construction" ? 2 : kind == "delivery" ? 3 : kind == "tutor" ? 5 : 99;
+            int def = kind == "construction" || kind == "office" ? 2 : kind == "delivery" || kind == "cafe" ? 3 : kind == "warehouse" ? 4 : kind == "tutor" ? 5 : 99;
             return Cfg.I("job", kind + ".unlock_day", def);
         }
 
@@ -99,7 +104,7 @@ namespace StockGame
         {
             int first = WeekFirstDay(week);
             foreach (var d in S.JobSchedule) if (d.Day == first) return;
-            var days = GenerateScheduleWeek(week, S.Seed);
+            var days = Cfg.B("job", "schedule.daily_pair", true) ? GeneratePairWeek(week, S.Seed) : GenerateScheduleWeek(week, S.Seed);
             S.JobSchedule.AddRange(days);
             S.JobSchedule.Sort((a, b) => a.Day.CompareTo(b.Day));
         }
@@ -200,6 +205,143 @@ namespace StockGame
             }
         }
 
+        public bool IsLowCost(string kind) { return JobConditionCost(kind) <= Cfg.D("job", "schedule.low_cost_max", 14); }
+        public bool IsHighCost(string kind) { return JobConditionCost(kind) >= Cfg.D("job", "schedule.high_cost_min", 20); }
+
+        /// <summary>
+        /// 새 주간 구인표 (알바 7종 및 주간 선택 설계 3장): 1일차 편의점 고정, 그 밖의 날은 해금된 저소모 1종 + 고소모 1종.
+        /// 그 주에 해금되는 알바는 한 칸 이상, 같은 알바는 주 최대 3칸(설정), 같은 두 알바 조합은 연달아 나오지 않는다.
+        /// 한쪽 그룹이 비면 해금된 서로 다른 두 알바로 채운다.
+        /// </summary>
+        public List<ScheduleDay> GeneratePairWeek(int week, ulong seed)
+        {
+            int n = WeekDays, first = WeekFirstDay(week);
+            int maxOffers = Math.Max(1, Cfg.I("job", "schedule.max_offers_per_week", 3));
+            string firstKind = Cfg.S("job", "schedule.first_day_kind", "store");
+            unchecked
+            {
+                ulong h = seed ^ ((ulong)(week + 7) * 0xD1B54A32D192ED03UL);
+                h ^= h >> 31; h *= 0xBF58476D1CE4E5B9UL; h ^= h >> 29;
+                var rng = new Random((int)(h & 0x7fffffff));
+                string prevPair = null;
+                if (S != null)
+                    foreach (var sd in S.JobSchedule) if (sd.Day == first - 1 && sd.Jobs.Count == 2) prevPair = sd.Jobs[0] + "|" + sd.Jobs[1];
+
+                List<ScheduleDay> best = null;
+                int bestScore = int.MaxValue;
+                for (int attempt = 0; attempt < 800 && bestScore > 0; attempt++)
+                {
+                    var days = new List<ScheduleDay>();
+                    var offers = new Dictionary<string, int>();
+                    string last = prevPair;
+                    int penalty = 0;
+                    for (int i = 0; i < n; i++)
+                    {
+                        int day = first + i;
+                        var sd = new ScheduleDay { Day = day, Rule = 2 };
+                        if (day == 1 && !string.IsNullOrEmpty(firstKind)) { sd.Jobs.Add(firstKind); days.Add(sd); Count(offers, firstKind); last = null; continue; }
+                        var low = new List<string>(); var high = new List<string>(); var all = new List<string>();
+                        foreach (var k in JobKinds)
+                        {
+                            if (day < JobUnlockDay(k)) continue;
+                            all.Add(k);
+                            if (IsLowCost(k)) low.Add(k); else if (IsHighCost(k)) high.Add(k);
+                        }
+                        string a, b;
+                        if (low.Count > 0 && high.Count > 0) { a = low[rng.Next(low.Count)]; b = high[rng.Next(high.Count)]; }
+                        else if (all.Count >= 2) { a = all[rng.Next(all.Count)]; do b = all[rng.Next(all.Count)]; while (b == a); }
+                        else { sd.Jobs.Add(all.Count > 0 ? all[0] : "store"); days.Add(sd); last = null; continue; }
+                        if (Array.IndexOf(JobKinds, a) > Array.IndexOf(JobKinds, b)) { var t = a; a = b; b = t; }
+                        sd.Jobs.Add(a); sd.Jobs.Add(b);
+                        string pair = a + "|" + b;
+                        if (pair == last) penalty += 10;
+                        last = pair;
+                        Count(offers, a); Count(offers, b);
+                        days.Add(sd);
+                    }
+                    foreach (var kv in offers) if (kv.Value > maxOffers) penalty += 5 * (kv.Value - maxOffers);
+                    foreach (var k in JobKinds)
+                    {
+                        if (first + n - 1 < JobUnlockDay(k)) continue;
+                        int c; offers.TryGetValue(k, out c);
+                        if (c == 0) penalty += 20;
+                    }
+                    if (penalty < bestScore) { bestScore = penalty; best = days; }
+                }
+                return best;
+            }
+        }
+
+        static void Count(Dictionary<string, int> d, string k) { int c; d.TryGetValue(k, out c); d[k] = c + 1; }
+
+        public ScheduleDay ScheduleOf(int day)
+        {
+            if (S == null) return null;
+            EnsureScheduleWeek(WeekOf(day));
+            foreach (var d in S.JobSchedule) if (d.Day == day) return d;
+            return null;
+        }
+
+        /// <summary>미래 날짜(또는 아직 근무를 시작하지 않은 오늘 아침)의 희망 알바를 정한다. 같은 걸 다시 고르면 해제. 돈·컨디션은 바뀌지 않는다.</summary>
+        public bool CanPlanDay(int day)
+        {
+            if (S == null || day < S.Day) return false;
+            if (day == S.Day && (S.Phase != "morning" || S.Today.JobDone || S.Today.JobSkipped)) return false;
+            var sd = ScheduleOf(day);
+            return sd != null && sd.Jobs.Count > 1;
+        }
+
+        public void PlanJob(int day, string kind)
+        {
+            if (!CanPlanDay(day)) return;
+            var sd = ScheduleOf(day);
+            if (!sd.Jobs.Contains(kind)) return;
+            sd.Preferred = sd.Preferred == kind ? null : kind;
+        }
+
+        public string PlannedJob(int day)
+        {
+            var sd = ScheduleOf(day);
+            return sd != null && !string.IsNullOrEmpty(sd.Preferred) && sd.Jobs.Contains(sd.Preferred) ? sd.Preferred : null;
+        }
+
+        /// <summary>기본 장(회복·연장 없음)을 마쳤을 때 예상 컨디션 = 시작 컨디션 − 근무 소모 − 장 길이 × 1분당 소모.</summary>
+        public double ExpectedCloseCondition(string kind, double startCondition)
+        {
+            double perTick = Cfg.D("balance", "condition.drain_per_tick", 0.3);
+            int ticks = S != null ? S.TicksPerDay : Cfg.I("balance", "market.session_length_ticks", 180);
+            return startCondition - JobConditionCost(kind) - ticks * perTick;
+        }
+
+        public double ExtensionDrain()
+        {
+            int ext = S != null && S.ExtensionTicks > 0 ? S.ExtensionTicks : Cfg.I("balance", "market.extension_ticks", 60);
+            return ext * Cfg.D("balance", "condition.extension_drain_per_tick", 0.45);
+        }
+
+        /// <summary>이번 주 계획 합계: 지난 날은 실제 급여, 남은 날은 희망 알바의 기본급~최대. 희망이 없는 고르는 날은 빼고 센다.</summary>
+        public void WeekPlanTotals(int firstDay, out long minSum, out long maxSum, out int plannedDays, out long earned)
+        {
+            minSum = maxSum = earned = 0; plannedDays = 0;
+            for (int d = firstDay; d < firstDay + WeekDays; d++)
+            {
+                DayRecord rec = null;
+                if (S != null && d == S.Day) rec = S.Today;
+                else if (S != null) foreach (var hrec in S.History) if (hrec.Day == d) rec = hrec;
+                if (rec != null && (rec.JobDone || d < S.Day))
+                {
+                    long pay = rec.JobDone ? rec.JobPay : 0;
+                    earned += pay; minSum += pay; maxSum += pay;
+                    continue;
+                }
+                var jobs = JobsOn(d);
+                string k = jobs.Count == 1 ? jobs[0] : PlannedJob(d);
+                if (k == null) continue;
+                plannedDays++;
+                minSum += JobBasePay(k); maxSum += JobBasePay(k) + JobBonusCap(k);
+            }
+        }
+
         /// <summary>지난 날 실제로 한 일 (근무표 칸 표시용). 아직 안 온 날은 null.</summary>
         public string ScheduleDoneLabel(int day)
         {
@@ -221,7 +363,18 @@ namespace StockGame
         /// </summary>
         public long CompleteJob(long pay, string kind, bool finished)
         {
+            long cap = JobBonusCap(kind);
+            long bonus = finished ? Math.Max(0, Math.Min(cap, pay - JobBasePay(kind))) : 0;
+            return CompleteJob(pay, kind, finished, bonus, cap, null);
+        }
+
+        /// <summary>근무 결과 기록 포함: 실제 보너스·그때의 상한·확인된 실수 종류(없으면 null)와 종료 컨디션을 그날 기록에 남긴다 (퇴근 장면 판정용).</summary>
+        public long CompleteJob(long pay, string kind, bool finished, long bonus, long bonusCap, string mistake)
+        {
             if (S.Today.JobDone || S.Phase != "morning") return 0;
+            S.Today.JobBonus = bonus;
+            S.Today.JobBonusCap = bonusCap;
+            S.Today.JobMistake = mistake;
             long garnish = pay > 0 ? GarnishJobPay(pay) : 0;
             S.Cash += pay - garnish;
             S.Today.JobDone = true;
@@ -237,6 +390,7 @@ namespace StockGame
                 S.JobCounts[kind] = c + 1;
             }
             S.Condition = Math.Max(0, S.Condition - JobConditionCost(kind));
+            S.Today.JobEndCondition = S.Condition;
             StartEvening();
             return garnish;
         }

@@ -1,0 +1,429 @@
+fileFormatVersion: 2
+guid: 11ddc92debbcb364486c8ef9ec3cac7c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5702037930770508706
+    second: icon_warehouse_sparkle_v001_0
+  - first:
+      213: -5968849790215295600
+    second: icon_warehouse_sparkle_v001_1
+  - first:
+      213: -8122441083969181144
+    second: icon_warehouse_sparkle_v001_2
+  - first:
+      213: 3783393773888811762
+    second: icon_warehouse_sparkle_v001_3
+  - first:
+      213: 694659161082155498
+    second: icon_warehouse_sparkle_v001_4
+  - first:
+      213: 7389246652109116535
+    second: icon_warehouse_sparkle_v001_5
+  - first:
+      213: 3225751200727074631
+    second: icon_warehouse_sparkle_v001_6
+  - first:
+      213: 1437792037992871448
+    second: icon_warehouse_sparkle_v001_7
+  - first:
+      213: 554132305631164550
+    second: icon_warehouse_sparkle_v001_8
+  - first:
+      213: -1595901795281635526
+    second: icon_warehouse_sparkle_v001_9
+  - first:
+      213: 4902373591455289081
+    second: icon_warehouse_sparkle_v001_10
+  - first:
+      213: 3896008567131044286
+    second: icon_warehouse_sparkle_v001_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: icon_warehouse_sparkle_v001_0
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 315
+        width: 30
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ab216f8945b12f40800000000000000
+      internalID: 5702037930770508706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon_warehouse_sparkle_v001_1
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 306
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09d6d887db26a2da0800000000000000
+      internalID: -5968849790215295600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon_warehouse_sparkle_v001_2
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 311
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82a6af06eda474f80800000000000000
+      internalID: -8122441083969181144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon_warehouse_sparkle_v001_3
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 299
+        width: 24
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f231129790518430800000000000000
+      internalID: 3783393773888811762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon_warehouse_sparkle_v001_4
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 305
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae1d54893dce3a900800000000000000
+      internalID: 694659161082155498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon_warehouse_sparkle_v001_5
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 307
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77455b02ea0eb8660800000000000000
+      internalID: 7389246652109116535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon_warehouse_sparkle_v001_6
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 253
+        width: 55
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 747802550ab24cc20800000000000000
+      internalID: 3225751200727074631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon_warehouse_sparkle_v001_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 297
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8163375ad3014f310800000000000000
+      internalID: 1437792037992871448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon_warehouse_sparkle_v001_8
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 32
+        width: 334
+        height: 266
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 688b6b3656ca0b700800000000000000
+      internalID: 554132305631164550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon_warehouse_sparkle_v001_9
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 194
+        width: 98
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3774dbc5c73ad9e0800000000000000
+      internalID: -1595901795281635526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon_warehouse_sparkle_v001_10
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 1
+        width: 47
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fec2fabecab80440800000000000000
+      internalID: 4902373591455289081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon_warehouse_sparkle_v001_11
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 16
+        width: 79
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb979bd5627611630800000000000000
+      internalID: 3896008567131044286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      icon_warehouse_sparkle_v001_0: 5702037930770508706
+      icon_warehouse_sparkle_v001_1: -5968849790215295600
+      icon_warehouse_sparkle_v001_10: 4902373591455289081
+      icon_warehouse_sparkle_v001_11: 3896008567131044286
+      icon_warehouse_sparkle_v001_2: -8122441083969181144
+      icon_warehouse_sparkle_v001_3: 3783393773888811762
+      icon_warehouse_sparkle_v001_4: 694659161082155498
+      icon_warehouse_sparkle_v001_5: 7389246652109116535
+      icon_warehouse_sparkle_v001_6: 3225751200727074631
+      icon_warehouse_sparkle_v001_7: 1437792037992871448
+      icon_warehouse_sparkle_v001_8: 554132305631164550
+      icon_warehouse_sparkle_v001_9: -1595901795281635526
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

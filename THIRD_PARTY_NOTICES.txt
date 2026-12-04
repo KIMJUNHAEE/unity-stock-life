@@ -186,6 +186,11 @@ ART-0088: Assets/Art/Jobs/Construction/bg_construction_site_v001.png
 ART-0089: Assets/Art/Jobs/Construction/construction_icons_sheet_v001.png
 ART-0090: Assets/Art/Jobs/Construction/chr_yoon_seoha_construction_carry_v001.png
 ART-0091: Assets/Art/Jobs/Construction/chr_yoon_seoha_construction_walk_v001.png
+ART-0092: Assets/Art/Jobs/Office/bg_office_desk_v001.png
+ART-0093: Assets/Art/Jobs/Cafe/bg_cafe_counter_v001.png
+ART-0094: Assets/Art/Jobs/Warehouse/bg_warehouse_v001.png
+ART-0095: Assets/Art/Jobs/Cafe/cafe_icons_sheet_v001.png
+ART-0096: Assets/Art/Jobs/Warehouse/warehouse_icons_sheet_v001.png
 Original output, exact prompt, references and hashes: ThirdParty/Generated/<AssetID>/provenance.json
 Release clearance is not established.
 

@@ -36,7 +36,7 @@ namespace StockGame
 
         Phase phase;
         float timeLeft, duration;
-        int served, mistakes;
+        int served, mistakes, payWrong, changeWrong;
         Customer cur;
         float nextCustomerDelay;
         readonly System.Random rng = new System.Random();
@@ -53,7 +53,7 @@ namespace StockGame
         public void Begin()
         {
             phase = Phase.Intro;
-            served = mistakes = 0;
+            served = mistakes = payWrong = changeWrong = 0;
             cur = null;
         }
 
@@ -122,7 +122,7 @@ namespace StockGame
             if (cur == null || cur.Step != Step.Paying || Locked) return;
             if (p.id != cur.Payment.id)
             {
-                Wrong(Pick(C.lines.wrongPayment, "앗, 결제 방법이 달라요."));
+                payWrong++; Wrong(Pick(C.lines.wrongPayment, "앗, 결제 방법이 달라요."));
                 return;
             }
             if (p.id == "cash")
@@ -158,7 +158,7 @@ namespace StockGame
             if (cur == null || cur.Step != Step.Change || Locked) return;
             if (amount != cur.Paid - cur.Total)
             {
-                Wrong(Pick(C.lines.wrongChange, "거스름돈이 맞지 않아요."));
+                changeWrong++; Wrong(Pick(C.lines.wrongChange, "거스름돈이 맞지 않아요."));
                 return;
             }
             Served();
@@ -181,7 +181,7 @@ namespace StockGame
             if (mistakes == 0 && served >= cfg.perfectMinCustomers) bonus += cfg.perfectBonus;
             resultBonus = Math.Max(0, Math.Min(cfg.bonusCap > 0 ? cfg.bonusCap : long.MaxValue, bonus));
             resultPay = resultBase + resultBonus;
-            resultGarnish = Game.I.CompleteJob(resultPay);
+            resultGarnish = Game.I.CompleteJob(resultPay, "store", true, resultBonus, cfg.bonusCap, payWrong > 0 ? "payment" : (changeWrong > 0 ? "change" : null));
             Game.I.React("job_end");
         }
 
@@ -306,7 +306,7 @@ namespace StockGame
                     Game.I.React("job_start");
                     break;
                 case "back": GameRoot.I.Go(ScreenId.Home); break;
-                case "done": GameRoot.I.Go(ScreenId.Home); break;
+                case "done": GameRoot.I.AfterJob(); break;
                 case "quit":
                     if (phase != Phase.Playing) break;
                     GameRoot.I.Confirm("근무 그만두기", "지금 그만두면 오늘 알바 수입은 0원이고, 오늘 근무 기회도 끝나요. 그만둘까요?", "그만두기", Quit);

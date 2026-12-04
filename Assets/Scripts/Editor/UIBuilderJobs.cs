@@ -298,57 +298,256 @@ namespace StockGame.EditorTools
                 if (bt == null) { bt = Undo.AddComponent<BindText>(jobLabel.gameObject); changed = true; }
                 if (bt.key != "job_label") { Undo.RecordObject(bt, "bind"); bt.key = "job_label"; changed = true; }
             }
-            if (FindDeep(home, "Schedule") != null) return LayoutSchedule(FindDeep(home, "Schedule/Panel")) | changed;
-            if (ip != null) Btn(ip, "Btn_Schedule", 322, 26, 130, 40, "근무표", "open_schedule", Kind.Normal, 19);
+            if (ip != null && FindDeep(ip, "Btn_Schedule") == null) { Btn(ip, "Btn_Schedule", 322, 26, 130, 40, "근무표", "open_schedule", Kind.Normal, 19); changed = true; }
+            // 근무표 창은 AddWeeklyPlanner 가 만든다 (매일 두 후보 판)
+            return changed;
+        }
 
+        // ───────────────────────── 알바 7종: 사무보조·카페·물류센터 ─────────────────────────
+
+        static GameObject JobScreenBase(Transform ui, string name, Sprite background)
+        {
+            var screen = Full(ui, name);
+            var bg = AddImage(screen, P("bg", new Color(0.95f, 0.96f, 0.99f)), false);
+            bg.raycastTarget = true;
+            if (background != null)
+            {
+                var art = Full(screen.transform, "Background");
+                var ai = art.AddComponent<Image>();
+                ai.sprite = background; ai.raycastTarget = false;
+                var fit = art.AddComponent<AspectRatioFitter>();
+                fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+                fit.aspectRatio = background.rect.width / background.rect.height;
+            }
+            return screen;
+        }
+
+        static Button CardButton(Transform parent, string name, float x, float y, float w, float h, string action, string enableKey, string colorKey)
+        {
+            var b = Btn(parent, name, x, y, w, h, "", action, Kind.Normal, 18, enableKey);
+            b.gameObject.AddComponent<BindImage>().colorKey = colorKey;
+            return b;
+        }
+
+        static void Bound(Image img, string spriteKey)
+        {
+            var bi = img.gameObject.AddComponent<BindImage>();
+            bi.spriteKey = spriteKey;
+            bi.hideWhenEmpty = true;
+            img.preserveAspect = true;
+        }
+
+        /// <summary>사무보조: 원본·입력본 두 장의 서류와 제출·이상 없음 버튼.</summary>
+        public static bool AddOfficeScreen(Transform ui, GameRoot gr, OfficeJobCfg cfg)
+        {
+            if (ui == null || FindDeep(ui, "Screen_Office") != null) return false;
+            var screen = JobScreenBase(ui, "Screen_Office", cfg.background);
+            var game = screen.AddComponent<OfficeGame>();
+            var playing = Full(screen.transform, "Playing");
+            Show(playing, "playing", false, false);
+            JobTopBar(playing.transform, "o_time", "o_time_frac", "o_time_color", "o_stats");
+            var head = Panel(playing.transform, "Head", 150, 112, 1620, 60).transform;
+            Txt(head, "Doc", 24, 0, 260, 60, "문서 1 / 7", 24, TextC, TextAnchor.MiddleLeft, true, "o_doc");
+            Txt(head, "Hint", 290, 0, 1310, 60, "", 21, TextC, TextAnchor.MiddleLeft, false, "o_hint");
+
+            var left = Panel(playing.transform, "Original", 150, 196, 760, 560).transform;
+            Txt(left, "Title", 30, 18, 700, 50, "원본", 28, TextC, TextAnchor.MiddleLeft, true);
+            var right = Panel(playing.transform, "Input", 1010, 196, 760, 560).transform;
+            Txt(right, "Title", 30, 18, 700, 50, "입력본  ·  원본과 다른 칸을 누르세요", 26, TextC, TextAnchor.MiddleLeft, true);
+            for (int i = 0; i < 4; i++)
+            {
+                float y = 88 + i * 112;
+                Txt(left, "Label_" + i, 30, y, 140, 96, "항목", 22, Dim, TextAnchor.MiddleLeft, true, "o_label:" + i);
+                var lv = Box(left, "Row_" + i, 170, y, 560, 96, new Color(1, 1, 1, 0.9f), true, 2f);
+                Txt(lv.transform, "Value", 20, 0, 520, 96, "", 30, TextC, TextAnchor.MiddleLeft, true, "o_orig:" + i);
+                Txt(right, "Label_" + i, 30, y, 140, 96, "항목", 22, Dim, TextAnchor.MiddleLeft, true, "o_label:" + i);
+                var rb = CardButton(right, "Row_" + i, 170, y, 560, 96, "mark" + i, "can_submit", "o_row_color:" + i);
+                Txt(rb.transform, "Value", 20, 0, 520, 96, "", 30, TextC, TextAnchor.MiddleLeft, true, "o_in:" + i);
+            }
+            Btn(playing.transform, "Btn_Clean", 560, 790, 380, 80, "이상 없음", "clean", Kind.Normal, 26, "can_submit");
+            Btn(playing.transform, "Btn_Submit", 980, 790, 380, 80, "제출", "submit", Kind.Primary, 26, "can_submit");
+
+            JobIntro(screen.transform, "o", "o_title", "o_howto", "o_info");
+            JobResult(screen.transform, "r_docs", "문서");
+            screen.SetActive(false);
+            if (gr != null) { Undo.RecordObject(gr, "office"); gr.office = game; }
+            Undo.RegisterCreatedObjectUndo(screen, "Office screen");
+            return true;
+        }
+
+        /// <summary>카페: 주문 카드·제조 칸 3개·레시피판·재료 버튼.</summary>
+        public static bool AddCafeScreen(Transform ui, GameRoot gr, CafeJobCfg cfg)
+        {
+            if (ui == null || FindDeep(ui, "Screen_Cafe") != null) return false;
+            var screen = JobScreenBase(ui, "Screen_Cafe", cfg.background);
+            var game = screen.AddComponent<CafeGame>();
+            var playing = Full(screen.transform, "Playing");
+            Show(playing, "playing", false, false);
+            JobTopBar(playing.transform, "f_time", "f_time_frac", "f_time_color", "f_stats");
+
+            var order = Panel(playing.transform, "Order", 80, 120, 560, 380).transform;
+            var tint = Box(order, "Tint", 16, 16, 528, 348, Color.white, true, 2f);
+            tint.gameObject.AddComponent<BindImage>().colorKey = "f_order_bg";
+            Txt(order, "Head", 30, 26, 500, 34, "지금 주문", 20, Dim, TextAnchor.MiddleLeft, true, "f_order_count");
+            var cup = Node(order, "Cup", 30, 80, 190, 250).AddComponent<Image>();
+            cup.raycastTarget = false; Bound(cup, "f_order_cup");
+            Txt(order, "Name", 236, 96, 300, 70, "메뉴", 36, TextC, TextAnchor.MiddleLeft, true, "f_order_name");
+            Txt(order, "Kind", 236, 170, 300, 40, "", 20, Dim, TextAnchor.MiddleLeft, false, "f_order");
+            Txt(order, "TimeLabel", 236, 236, 300, 30, "제시간 남은 정도", 17, Dim, TextAnchor.MiddleLeft);
+            Bar(order, "OrderBar", 236, 272, 280, 16, "f_order_frac", P("mint"), "f_order_color");
+
+            var recipe = Panel(playing.transform, "Recipe", 1460, 120, 400, 540).transform;
+            Txt(recipe, "Title", 24, 18, 352, 44, "레시피 (순서대로)", 24, TextC, TextAnchor.MiddleLeft, true);
+            for (int i = 0; i < 4; i++) Txt(recipe, "Menu_" + i, 24, 76 + i * 114, 352, 104, "", 20, TextC, TextAnchor.UpperLeft, false, "f_recipe:" + i);
+
+            for (int i = 0; i < 3; i++)
+            {
+                float x = 690 + i * 250;
+                var slot = Box(playing.transform, "Slot_" + i, x, 140, 220, 280, new Color(0.96f, 0.97f, 0.99f), true, 3f);
+                slot.gameObject.AddComponent<BindImage>().colorKey = "f_slot_color:" + i;
+                var icon = Node(slot.transform, "Icon", 30, 24, 160, 170).AddComponent<Image>();
+                icon.raycastTarget = false; Bound(icon, "f_slot_icon:" + i);
+                Show(icon.gameObject, "f_slot_has:" + i);
+                Txt(slot.transform, "Name", 0, 210, 220, 56, "", 22, TextC, TextAnchor.MiddleCenter, true, "f_slot:" + i);
+                if (i < 2) Txt(playing.transform, "Arrow_" + i, x + 222, 250, 28, 60, "→", 30, TextC, TextAnchor.MiddleCenter, true);
+            }
+            Btn(playing.transform, "Btn_Undo", 690, 450, 340, 72, "되돌리기", "undo", Kind.Normal, 24, "can_undo");
+            Btn(playing.transform, "Btn_Make", 1050, 450, 380, 72, "완성!", "make", Kind.Primary, 26, "can_make");
+            var hint = Panel(playing.transform, "HintBox", 80, 560, 1350, 64).transform;
+            Txt(hint, "Hint", 24, 0, 1300, 64, "", 22, TextC, TextAnchor.MiddleLeft, true, "f_hint");
+
+            var ings = Panel(playing.transform, "Ingredients", 80, 690, 1780, 330).transform;
+            int n = Mathf.Max(7, cfg.ingredients != null ? cfg.ingredients.Count : 7);
+            float w = (1780 - 40 - (n - 1) * 16) / (float)n;
+            for (int i = 0; i < n; i++)
+            {
+                var b = CardButton(ings, "Ing_" + i, 20 + i * (w + 16), 30, w, 270, "ing" + i, "can_pick", "f_ing_color:" + i);
+                Show(b.gameObject, "f_ing_has:" + i);
+                var icon = Node(b.transform, "Icon", 20, 18, w - 40, 170).AddComponent<Image>();
+                icon.raycastTarget = false; Bound(icon, "f_ing_icon:" + i);
+                Txt(b.transform, "Name", 0, 200, w, 56, "", 22, TextC, TextAnchor.MiddleCenter, true, "f_ing:" + i);
+            }
+
+            JobIntro(screen.transform, "f", "f_title", "f_howto", "f_info");
+            JobResult(screen.transform, "r_cups", "음료");
+            screen.SetActive(false);
+            if (gr != null) { Undo.RecordObject(gr, "cafe"); gr.cafe = game; }
+            Undo.RegisterCreatedObjectUndo(screen, "Cafe screen");
+            return true;
+        }
+
+        /// <summary>물류센터: 가운데 컨베이어, 아래 A·B·C 수레, 상자는 실행 중에 만들어 끌어서 놓는다.</summary>
+        public static bool AddWarehouseScreen(Transform ui, GameRoot gr, WarehouseJobCfg cfg)
+        {
+            if (ui == null) return false;
+            var existing = FindDeep(ui, "Screen_Warehouse");
+            if (existing != null)
+            {
+                // 상자가 컨베이어 위에 얹혀 보이도록 출발·끝 높이 보정
+                bool moved = false;
+                foreach (var n in new[] { "BeltStart", "BeltEnd" })
+                {
+                    var rt = existing.Find("Playing/BoxLayer/" + n) as RectTransform;
+                    if (rt != null && Mathf.Abs(rt.anchoredPosition.y + 338) > 0.5f) { Undo.RecordObject(rt, "belt"); rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, -338); moved = true; }
+                }
+                return moved;
+            }
+            var screen = JobScreenBase(ui, "Screen_Warehouse", cfg.background);
+            var game = screen.AddComponent<WarehouseGame>();
+            var playing = Full(screen.transform, "Playing");
+            Show(playing, "playing", false, false);
+            var hint = Panel(playing.transform, "HintBox", 80, 112, 1760, 60).transform;
+            Txt(hint, "Hint", 24, 0, 1710, 60, "", 22, TextC, TextAnchor.MiddleLeft, true, "w_hint");
+
+            for (int k = 0; k < 2; k++)
+            {
+                var belt = Node(playing.transform, "Conveyor_" + k, 60 + k * 900, 372, 900, 192).AddComponent<Image>();
+                belt.sprite = cfg.conveyor; belt.color = cfg.conveyor != null ? Color.white : new Color(0.7f, 0.74f, 0.8f); belt.raycastTarget = false;
+                belt.preserveAspect = cfg.conveyor != null;
+            }
+
+            var carts = new RectTransform[3];
+            for (int i = 0; i < 3; i++)
+            {
+                float x = 200 + i * 560;
+                var cart = Node(playing.transform, "Cart_" + i, x, 600, 400, 420);
+                carts[i] = (RectTransform)cart.transform;
+                var ci = Node(cart.transform, "Image", 20, 110, 360, 300).AddComponent<Image>();
+                ci.sprite = cfg.cart; ci.preserveAspect = true; ci.raycastTarget = false;
+                ci.color = cfg.cart != null ? Color.white : new Color(0.85f, 0.87f, 0.9f);
+                var tag = Box(cart.transform, "Tag", 60, 20, 280, 80, Color.white, true, 3f);
+                tag.gameObject.AddComponent<BindImage>().colorKey = "w_zone_color:" + i;
+                Txt(tag.transform, "Text", 0, 0, 280, 80, "A 구역", 34, TextC, TextAnchor.MiddleCenter, true, "w_zone:" + i);
+            }
+
+            var layer = Full(playing.transform, "BoxLayer");
+            var lrt = (RectTransform)layer.transform;
+            var start = Node(layer.transform, "BeltStart", 120, 333, 10, 10);
+            var end = Node(layer.transform, "BeltEnd", 1790, 333, 10, 10);
+            var tpl = Node(layer.transform, "BoxTemplate", 0, 0, 150, 150);
+            var trt = (RectTransform)tpl.transform; trt.pivot = new Vector2(0.5f, 0.5f);
+            var timg = tpl.AddComponent<Image>();
+            timg.sprite = cfg.box; timg.preserveAspect = true; timg.raycastTarget = true;
+            timg.color = cfg.box != null ? Color.white : new Color(0.83f, 0.68f, 0.5f);
+            var sticker = Box(tpl.transform, "Sticker", 30, 70, 90, 56, Color.white, true, 2f);
+            var label = Txt(tpl.transform, "Label", 0, 70, 150, 56, "A", 28, TextC, TextAnchor.MiddleCenter, true);
+            tpl.AddComponent<WarehouseBox>();
+            tpl.SetActive(false);
+            ((RectTransform)start.transform).pivot = new Vector2(0.5f, 0.5f);
+            ((RectTransform)end.transform).pivot = new Vector2(0.5f, 0.5f);
+            game.boxLayer = lrt; game.carts = carts; game.beltStart = (RectTransform)start.transform; game.beltEnd = (RectTransform)end.transform; game.boxTemplate = tpl;
+
+            JobTopBar(playing.transform, "w_time", "w_time_frac", "w_time_color", "w_stats");
+            JobIntro(screen.transform, "w", "w_title", "w_howto", "w_info");
+            JobResult(screen.transform, "r_boxes", "상자");
+            screen.SetActive(false);
+            if (gr != null) { Undo.RecordObject(gr, "warehouse"); gr.warehouse = game; }
+            Undo.RegisterCreatedObjectUndo(screen, "Warehouse screen");
+            return true;
+        }
+
+        /// <summary>
+        /// 주간 구인표 창 2판: 날마다 두 후보 카드(미리 고르기), 이번 주 수입 계획 합계.
+        /// 예전 창(카드 안에 알바 이름 한 줄)이 있으면 지우고 다시 만든다.
+        /// </summary>
+        public static bool AddWeeklyPlanner(Transform home)
+        {
+            if (home == null) return false;
+            var old = FindDeep(home, "Schedule");
+            if (old != null && FindDeep(old, "Day_0/Opt_0") != null) return false;
+            if (old != null) Undo.DestroyObjectImmediate(old.gameObject);
             var root = Full(home, "Schedule");
             var dim = AddImage(root, new Color(0.1f, 0.12f, 0.18f, 0.38f), false);
             dim.raycastTarget = true;
             Show(root, "schedule_open", false, false);
-            var panel = Panel(root.transform, "Panel", 210, 170, 1500, 720).transform;
-            Txt(panel, "Title", 40, 26, 1240, 46, "이번 주 근무표", 30, TextC, TextAnchor.MiddleLeft, true, "sch_title");
-            Btn(panel, "Btn_Close", 1340, 26, 120, 48, "닫기", "close_schedule", Kind.Normal, 20);
-            Txt(panel, "Note", 40, 82, 1420, 34, "", 19, Dim, TextAnchor.MiddleLeft, false, "sch_note");
-            const float cw = 188, gap = 17, top = 140, ch = 540;
+            var panel = Panel(root.transform, "Panel", 120, 150, 1680, 780).transform;
+            Txt(panel, "Title", 40, 24, 1300, 46, "이번 주 근무표", 30, TextC, TextAnchor.MiddleLeft, true, "sch_title");
+            Btn(panel, "Btn_Close", 1520, 24, 120, 48, "닫기", "close_schedule", Kind.Normal, 20);
+            Txt(panel, "Note", 40, 80, 1600, 30, "", 18, Dim, TextAnchor.MiddleLeft, false, "sch_note");
+            Txt(panel, "Total", 40, 114, 1600, 32, "", 19, P("accent_dark", TextC), TextAnchor.MiddleLeft, true, "sch_total");
+            const float cw = 214, gap = 14, top = 166, ch = 580;
+            float x0 = (1680 - (7 * cw + 6 * gap)) / 2f;
             for (int i = 0; i < 7; i++)
             {
-                float x = 40 + i * (cw + gap);
+                float x = x0 + i * (cw + gap);
                 var ring = Box(panel, "Today_" + i, x - 5, top - 5, cw + 10, ch + 10, P("accent"), true, 2f);
                 ring.gameObject.AddComponent<ThemeColor>().colorKey = "accent";
                 Show(ring.gameObject, "sch_today:" + i);
-                var card = Box(panel, "Day_" + i, x, top, cw, ch, P("panel_alt", new Color(0.95f, 0.97f, 0.99f)), true, 2f);
+                var card = Box(panel, "Day_" + i, x, top, cw, ch, new Color(0.97f, 0.97f, 0.99f), true, 2f);
                 card.gameObject.AddComponent<BindImage>().colorKey = "sch_color:" + i;
                 var ct = card.transform;
-                Txt(ct, "Day", 14, 14, cw - 28, 32, "1일차", 20, TextC, TextAnchor.MiddleLeft, true, "sch_day:" + i);
-                Txt(ct, "Jobs", 14, 66, cw - 28, 170, "편의점", 25, TextC, TextAnchor.UpperLeft, true, "sch_jobs:" + i);
-                Txt(ct, "Info", 14, 250, cw - 28, 96, "", 17, Dim, TextAnchor.UpperLeft, false, "sch_info:" + i);
-                Txt(ct, "State", 14, ch - 64, cw - 28, 48, "", 19, P("accent_dark", TextC), TextAnchor.MiddleLeft, true, "sch_state:" + i);
+                Txt(ct, "Day", 14, 10, cw - 28, 34, "1일차", 20, TextC, TextAnchor.MiddleLeft, true, "sch_day:" + i);
+                for (int j = 0; j < 2; j++)
+                {
+                    var b = CardButton(ct, "Opt_" + j, 10, 54 + j * 236, cw - 20, 222, "sch_pick:" + i + ":" + j, "sch_opt_can:" + i + ":" + j, "sch_opt_color:" + i + ":" + j);
+                    Show(b.gameObject, "sch_opt_has:" + i + ":" + j);
+                    var bt = b.transform;
+                    Txt(bt, "Name", 12, 14, cw - 44, 70, "알바", 22, TextC, TextAnchor.UpperLeft, true, "sch_opt:" + i + ":" + j);
+                    Txt(bt, "Info", 12, 104, cw - 44, 104, "", 16, Dim, TextAnchor.UpperLeft, false, "sch_opt_info:" + i + ":" + j);
+                }
+                Txt(ct, "State", 14, ch - 54, cw - 28, 44, "", 18, P("accent_dark", TextC), TextAnchor.MiddleLeft, true, "sch_state:" + i);
             }
-            LayoutSchedule(panel);
-            Undo.RegisterCreatedObjectUndo(root, "Weekly schedule");
-            return true;
-        }
-
-        /// <summary>근무표 창 배치: 7칸 카드 높이 360, 창은 화면 가운데.</summary>
-        static bool LayoutSchedule(Transform panel)
-        {
-            if (panel == null) return false;
-            const float cw = 188, gap = 17, top = 140, ch = 360;
-            var d0 = FindDeep(panel, "Day_0") as RectTransform;
-            if (d0 != null && Mathf.Approximately(d0.sizeDelta.y, ch)) return false;
-            At(panel, 210, 260, 1500, top + ch + 40);
-            At(panel.parent.Find(panel.name + "_Shadow"), 210, 265, 1500, top + ch + 40);
-            for (int i = 0; i < 7; i++)
-            {
-                float x = 40 + i * (cw + gap);
-                At(FindDeep(panel, "Today_" + i), x - 5, top - 5, cw + 10, ch + 10);
-                var card = FindDeep(panel, "Day_" + i);
-                At(card, x, top, cw, ch);
-                At(FindDeep(card, "Day"), 14, 14, cw - 28, 32);
-                At(FindDeep(card, "Jobs"), 14, 62, cw - 28, 112);
-                At(FindDeep(card, "Info"), 14, 186, cw - 28, 80);
-                At(FindDeep(card, "State"), 14, ch - 58, cw - 28, 44);
-            }
+            Undo.RegisterCreatedObjectUndo(root, "Weekly planner");
             return true;
         }
     }

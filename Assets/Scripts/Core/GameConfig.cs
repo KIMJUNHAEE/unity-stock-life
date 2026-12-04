@@ -520,6 +520,99 @@ namespace StockGame
         [Label("먼지·땀 효과")] public Sprite puff;
     }
 
+    [Serializable] public class OfficeJobCfg
+    {
+        [Label("이름")] public string name = "사무보조";
+        [Label("설명")] public string description = "원본과 입력 문서를 비교해 틀린 칸을 찾아요.";
+        [Label("방법 안내"), TextArea(2, 5)] public string howto = "왼쪽 원본과 오른쪽 입력본을 비교해요. 오른쪽에서 원본과 다른 칸을 눌러 표시한 뒤 「제출」, 모두 같으면 「이상 없음」을 누르세요. 한 문서의 틀린 칸은 최대 2개예요. 끝까지 근무하면 기본급은 보장돼요.";
+        [Label("해금 일차")] public int unlockDay = 2;
+        [Label("제한 시간 (초)")] public float durationSeconds = 60;
+        [Label("기본급")] public long basePay = 40000;
+        [Label("정확한 문서당 보너스")] public long docBonus = 5000;
+        [Label("보너스 상한")] public long bonusCap = 35000;
+        [Label("컨디션 소모")] public float conditionCost = 5;
+        [Label("문서 수")] public int docCount = 7;
+        [Label("이상 없는 문서 최소 수")] public int cleanDocsMin = 2;
+        [Label("제출 뒤 정답 표시 (초)")] public float feedbackSeconds = 0.9f;
+        [Label("배경")] public Sprite background;
+    }
+
+    [Serializable] public class CafeIngredientCfg
+    {
+        [Label("id")] public string id;
+        [Label("이름")] public string name;
+        [Label("색 (#RRGGBB)")] public string color = "#FFFFFF";
+        [Label("그림")] public Sprite icon;
+    }
+
+    [Serializable] public class CafeMenuCfg
+    {
+        [Label("id")] public string id;
+        [Label("이름")] public string name;
+        [Label("색 (#RRGGBB)")] public string color = "#FFFFFF";
+        [Label("차가운 음료")] public bool iced = true;
+        [Label("제조 순서 (재료 id 3개)")] public List<string> steps = new List<string>();
+    }
+
+    [Serializable] public class CafeJobCfg
+    {
+        [Label("이름")] public string name = "카페";
+        [Label("설명")] public string description = "주문에 맞는 재료를 순서대로 골라 음료를 만들어요.";
+        [Label("방법 안내"), TextArea(2, 5)] public string howto = "위쪽 주문을 보고 아래 재료를 레시피 순서대로 3개 고른 뒤 「완성」을 누르세요. 레시피는 오른쪽에 늘 보여요. 순서가 다르면 그 잔의 보너스는 없지만 기본급은 그대로예요.";
+        [Label("해금 일차")] public int unlockDay = 3;
+        [Label("제한 시간 (초)")] public float durationSeconds = 75;
+        [Label("기본급")] public long basePay = 55000;
+        [Label("정시·정확 보너스")] public long onTimeBonus = 5000;
+        [Label("늦었지만 정확 보너스")] public long lateBonus = 2500;
+        [Label("보너스 상한")] public long bonusCap = 45000;
+        [Label("컨디션 소모")] public float conditionCost = 14;
+        [Label("최대 주문 수")] public int maxOrders = 9;
+        [Label("주문 정시 기준 (초)")] public float orderOnTimeSeconds = 7.5f;
+        [Label("틀린 뒤 피드백 (초)")] public float wrongFeedbackSeconds = 0.5f;
+        [Label("맞힌 뒤 다음 주문까지 (초)")] public float rightFeedbackSeconds = 0.35f;
+        [Label("재료")] public List<CafeIngredientCfg> ingredients = new List<CafeIngredientCfg>();
+        [Label("메뉴")] public List<CafeMenuCfg> menus = new List<CafeMenuCfg>();
+        [Label("배경")] public Sprite background;
+        [Label("아이스 컵")] public Sprite icedCup;
+        [Label("머그")] public Sprite hotCup;
+    }
+
+    [Serializable] public class WarehouseJobCfg
+    {
+        [Label("이름")] public string name = "물류센터";
+        [Label("설명")] public string description = "컨베이어 위 상자를 A·B·C 구역으로 끌어다 분류해요.";
+        [Label("방법 안내"), TextArea(2, 5)] public string howto = "왼쪽에서 들어오는 상자를 끌어서 상자에 적힌 글자·색과 같은 구역 수레에 놓으세요. 끝까지 지나가거나 다른 구역에 넣은 상자는 보너스가 없어요. 처음 10초는 천천히 움직여요.";
+        [Label("해금 일차")] public int unlockDay = 4;
+        [Label("제한 시간 (초)")] public float durationSeconds = 75;
+        [Label("기본급")] public long basePay = 60000;
+        [Label("상자당 보너스")] public long boxBonus = 2000;
+        [Label("보너스 상한")] public long bonusCap = 50000;
+        [Label("컨디션 소모")] public float conditionCost = 23;
+        [Label("최대 상자 수")] public int maxBoxes = 25;
+        [Label("첫 상자 (초)")] public float firstBoxSeconds = 2f;
+        [Label("상자 간격 (초)")] public float spawnInterval = 2.5f;
+        [Label("느린 구간 (초)")] public float slowSeconds = 10f;
+        [Label("느린 구간 속도 배율")] public float slowSpeedMult = 0.6f;
+        [Label("컨베이어 끝까지 (초)")] public float travelSeconds = 9f;
+        [Label("동시에 움직이는 최대 상자")] public int maxOnBelt = 4;
+        [Label("배경")] public Sprite background;
+        [Label("컨베이어")] public Sprite conveyor;
+        [Label("상자")] public Sprite box;
+        [Label("수레")] public Sprite cart;
+        [Label("반짝임")] public Sprite sparkle;
+    }
+
+    [Serializable] public class JobSnapCfg
+    {
+        [Label("알바 id")] public string kind;
+        [Label("장면 id", "컷신 목록의 알바 일상 장면")] public string sceneId;
+        [Label("평상 대사"), TextArea(1, 3)] public string lineNormal;
+        [Label("성과 대사"), TextArea(1, 3)] public string linePerform;
+        [Label("피로 대사"), TextArea(1, 3)] public string lineTired;
+        [Label("실수 대사 (실수 기록이 있을 때)"), TextArea(1, 3)] public string lineMistake;
+        [Label("실수 종류", "이 종류의 실수 기록이 있을 때만 실수 대사")] public string mistakeKind;
+    }
+
     [Serializable] public class JobScheduleCfg
     {
         [Label("한 주 일수")] public int weekDays = 7;
@@ -527,7 +620,11 @@ namespace StockGame
         [Label("같은 알바 최대 연속 일수")] public int maxSameStreak = 2;
         [Label("1일차 고정 알바")] public string firstDayKind = "store";
         [Label("근무표 제목", "배정 주체가 정해지면 바꾼다")] public string title = "이번 주 근무표";
-        [Label("근무표 안내"), TextArea(1, 3)] public string note = "미리 정해진 이번 주 아침 알바예요. 고르는 날은 둘 중 하나를 하고, 쉬는 건 언제든 할 수 있어요.";
+        [Label("근무표 안내"), TextArea(1, 3)] public string note = "날마다 두 알바 중 하나를 미리 골라 둘 수 있어요. 아침에 근무를 시작하기 전까지는 바꿀 수 있고, 쉬는 건 언제든 가능해요.";
+        [Label("매일 두 후보 방식", "알바 7종 및 주간 선택 설계 3장. 끄면 예전 방식(주 2일만 선택)")] public bool dailyPair = true;
+        [Label("저소모 기준 (컨디션 소모 이하)")] public float lowCostMax = 14;
+        [Label("고소모 기준 (컨디션 소모 이상)")] public float highCostMin = 20;
+        [Label("같은 알바 한 주 최대 제안 수")] public int maxOffersPerWeek = 3;
     }
 
     [Serializable] public class TutorJobCfg
@@ -562,6 +659,13 @@ namespace StockGame
         [Label("배달 알바", "하루 플레이 상세 설계 3장")] public DeliveryJobCfg delivery = new DeliveryJobCfg();
         [Label("과외 알바", "하루 플레이 상세 설계 3장")] public TutorJobCfg tutor = new TutorJobCfg();
         [Label("공사장 일용직", "하루 플레이 상세 설계 3장")] public ConstructionJobCfg construction = new ConstructionJobCfg();
+        [Label("사무보조", "알바 7종 및 주간 선택 설계")] public OfficeJobCfg office = new OfficeJobCfg();
+        [Label("카페", "알바 7종 및 주간 선택 설계")] public CafeJobCfg cafe = new CafeJobCfg();
+        [Label("물류센터", "알바 7종 및 주간 선택 설계")] public WarehouseJobCfg warehouse = new WarehouseJobCfg();
+        [Label("알바 퇴근 장면", "분기별 스토리 및 일러스트 기획 SCN_JOB")] public List<JobSnapCfg> snaps = new List<JobSnapCfg>();
+        [Label("알바 퇴근 장면 반복 간격 (일)")] public int snapRepeatGapDays = 2;
+        [Label("성과 대사 기준 (보너스/상한)")] public float snapPerformRatio = 0.6f;
+        [Label("피로 대사 기준 (종료 컨디션 미만)")] public float snapTiredBelow = 85;
         [Label("주간 근무표", "하루 플레이 상세 설계 3장")] public JobScheduleCfg schedule = new JobScheduleCfg();
         [Label("알바 컨디션 소모")] public float conditionCost = 10;
         [Label("손님 인내심 (초)")] public Vector2 customerPatienceSeconds = new Vector2(14, 20);
@@ -596,6 +700,7 @@ namespace StockGame
         [Label("비밀 장면")] public bool secret;
         [Label("일러스트")] public Sprite image;
         [Label("공용 배경 위 서하 입상 사용")] public bool useCharacterLayer;
+        [Label("입상 대신 쓸 그림 (선택)", "근무복 그림 등")] public Sprite characterOverride;
         [Label("화면 합성", "그림 속 빈 화면에 그날 뉴스 추격 손실 종목의 차트와 기사 제목을 겹쳐 표시")] public bool screenOverlay;
         [Label("화면 영역", "그림 기준 비율 좌표 (왼쪽 아래 0,0)")] public Rect screenRect = new Rect(0.6f, 0.4f, 0.33f, 0.35f);
         [Label("미해금 힌트")] public string hint;

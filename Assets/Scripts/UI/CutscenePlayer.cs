@@ -134,8 +134,11 @@ namespace StockGame
         public override Sprite SpriteOf(string key, Ctx c)
         {
             if (key == "image") return CurrentImage();
-            if (key == "standing") return scene != null && scene.useCharacterLayer && GameConfig.Instance != null
-                ? GameConfig.Instance.StandingOf(CharacterExpression()) : null;
+            if (key == "standing")
+            {
+                if (scene == null || !scene.useCharacterLayer || GameConfig.Instance == null) return null;
+                return scene.characterOverride != null ? scene.characterOverride : GameConfig.Instance.StandingOf(CharacterExpression());
+            }
             if (key == "portrait") { var l = Line; var cfg = GameConfig.Instance; return l != null && cfg != null ? cfg.PortraitOf(l.expression) : null; }
             return null;
         }

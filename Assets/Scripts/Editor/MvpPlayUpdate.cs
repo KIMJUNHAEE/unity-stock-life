@@ -50,7 +50,11 @@ namespace StockGame.EditorTools
             if (UIBuilder.AddTutorScreen(t, gr, cfg.job.tutor)) log.Add("알바: 과외 화면");
             if (UIBuilder.AddConstructionScreen(t, gr, cfg.job.construction)) log.Add("알바: 공사장 일용직 화면");
             if (UIBuilder.RenameJobBackButtons(t)) log.Add("알바 안내: 돌아가기 버튼");
-            if (UIBuilder.AddWeeklySchedule(t.Find("Screen_Home"))) log.Add("집: 주간 근무표");
+            if (UIBuilder.AddWeeklySchedule(t.Find("Screen_Home"))) log.Add("집: 근무표 버튼");
+            if (UIBuilder.AddWeeklyPlanner(t.Find("Screen_Home"))) log.Add("집: 주간 구인표 (매일 두 후보·미리 고르기)");
+            if (UIBuilder.AddOfficeScreen(t, gr, cfg.job.office)) log.Add("알바: 사무보조 화면");
+            if (UIBuilder.AddCafeScreen(t, gr, cfg.job.cafe)) log.Add("알바: 카페 화면");
+            if (UIBuilder.AddWarehouseScreen(t, gr, cfg.job.warehouse)) log.Add("알바: 물류센터 화면");
             var jobLabel = t.Find("Screen_Home") != null ? FindChildDeep(t.Find("Screen_Home"), "Btn_Job/Label") : null;
             var jl = jobLabel != null ? jobLabel.GetComponent<UnityEngine.UI.Text>() : null;
             if (jl != null && jl.text.StartsWith("편의점 출근")) { Undo.RecordObject(jl, "label"); jl.text = "아침 알바 하러 가기"; }
@@ -155,6 +159,7 @@ namespace StockGame.EditorTools
             changed |= EnsureSiteLogos(cfg, log);
             changed |= EnsureDailyPlay(cfg, log);
             changed |= EnsurePartTimeJobs(cfg, log);
+            changed |= EnsureSevenJobs(cfg, log);
             changed |= EnsureHappinessContent(cfg, log);
             changed |= EnsureBrowseTutorial(cfg, log);
             changed |= UpgradeLineImage(cfg, FirstGoalB, "cg_first_goal_b_sticker_v001", "cg_first_goal_b_sticker_v002", log);
@@ -578,6 +583,115 @@ namespace StockGame.EditorTools
                 cs.scenes.Add(sc);
                 log.Add("밤 장면: 다시 챙긴 저녁");
                 changed = true;
+            }
+            return changed;
+        }
+
+        static Sprite FindSprite(string nameStart)
+        {
+            foreach (var guid in AssetDatabase.FindAssets(nameStart + " t:Sprite"))
+            {
+                var path = AssetDatabase.GUIDToAssetPath(guid);
+                if (System.IO.Path.GetFileNameWithoutExtension(path).StartsWith(nameStart)) return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            }
+            return null;
+        }
+
+        /// <summary>알바 7종: 카페 재료·메뉴, 새 알바 그림, 퇴근 장면(SCN_JOB) 대사와 갤러리 장면.</summary>
+        static bool EnsureSevenJobs(GameConfig cfg, List<string> log)
+        {
+            bool changed = false;
+            var sch = cfg.job.schedule;
+            if (sch.note != null && sch.note.StartsWith("미리 정해진 이번 주 아침 알바예요"))
+            {
+                sch.note = "날마다 두 알바 중 하나를 미리 골라 둘 수 있어요. 아침에 근무를 시작하기 전까지는 바꿀 수 있고, 쉬는 건 언제든 가능해요.";
+                log.Add("근무표 안내 문구"); changed = true;
+            }
+            var cafe = cfg.job.cafe;
+            if (cafe.ingredients.Count == 0)
+            {
+                System.Action<string, string, string> ing = (id, name, color) => cafe.ingredients.Add(new CafeIngredientCfg { id = id, name = name, color = color });
+                ing("ice", "얼음", "#E3F4FF"); ing("milk", "우유", "#FFFFFF"); ing("shot", "에스프레소 샷", "#F1E2D3");
+                ing("strawberry", "딸기 베이스", "#FFE0E6"); ing("choco", "초코 소스", "#EBDCCF"); ing("cream", "휘핑 토핑", "#FFF8EE");
+                ing("matcha", "말차 가루", "#E2F2D9");
+                log.Add("카페: 재료 7종"); changed = true;
+            }
+            if (cafe.menus.Count == 0)
+            {
+                System.Action<string, string, string, bool, string[]> menu = (id, name, color, iced, steps) =>
+                    cafe.menus.Add(new CafeMenuCfg { id = id, name = name, color = color, iced = iced, steps = new List<string>(steps) });
+                menu("ice_latte", "아이스 라테", "#E3F4FF", true, new[] { "ice", "milk", "shot" });
+                menu("strawberry_latte", "딸기 라테", "#FFE6EC", true, new[] { "strawberry", "milk", "cream" });
+                menu("hot_choco", "핫 초코", "#F1E4D8", false, new[] { "choco", "milk", "cream" });
+                menu("iced_matcha", "아이스 말차", "#E6F4DE", true, new[] { "ice", "matcha", "milk" });
+                log.Add("카페: 메뉴 4종"); changed = true;
+            }
+            System.Func<Sprite, string, Sprite> load = (cur, p) => cur != null ? cur : AssetDatabase.LoadAssetAtPath<Sprite>(p);
+            var oc = cfg.job.office; var wc = cfg.job.warehouse;
+            var before = new List<Object> { oc.background, cafe.background, cafe.icedCup, cafe.hotCup, wc.background, wc.conveyor, wc.box, wc.cart, wc.sparkle };
+            foreach (var i in cafe.ingredients) before.Add(i.icon);
+            oc.background = load(oc.background, "Assets/Art/Jobs/Office/bg_office_desk_v001.png");
+            cafe.background = load(cafe.background, "Assets/Art/Jobs/Cafe/bg_cafe_counter_v001.png");
+            cafe.icedCup = load(cafe.icedCup, "Assets/Art/Jobs/Cafe/icon_cafe_iced_cup_v001.png");
+            cafe.hotCup = load(cafe.hotCup, "Assets/Art/Jobs/Cafe/icon_cafe_mug_v001.png");
+            foreach (var i in cafe.ingredients) i.icon = load(i.icon, "Assets/Art/Jobs/Cafe/icon_cafe_" + i.id + "_v001.png");
+            wc.background = load(wc.background, "Assets/Art/Jobs/Warehouse/bg_warehouse_v001.png");
+            wc.conveyor = load(wc.conveyor, "Assets/Art/Jobs/Warehouse/icon_warehouse_conveyor_v001.png");
+            wc.box = load(wc.box, "Assets/Art/Jobs/Warehouse/icon_warehouse_box_v001.png");
+            wc.cart = load(wc.cart, "Assets/Art/Jobs/Warehouse/icon_warehouse_cart_v001.png");
+            wc.sparkle = load(wc.sparkle, "Assets/Art/Jobs/Warehouse/icon_warehouse_sparkle_v001.png");
+            var after = new List<Object> { oc.background, cafe.background, cafe.icedCup, cafe.hotCup, wc.background, wc.conveyor, wc.box, wc.cart, wc.sparkle };
+            foreach (var i in cafe.ingredients) after.Add(i.icon);
+            for (int i = 0; i < before.Count; i++) if (before[i] != after[i]) { changed = true; }
+
+            // 퇴근 장면 (분기별 스토리 및 일러스트 기획 SCN_JOB). 전용 포즈(P18~P24)가 나오기 전까지는 알바 배경 + 입상으로 연출한다.
+            var snaps = cfg.job.snaps;
+            System.Action<string, string, string, string, string, string, string> snap = (kind, id, normal, perform, tired, mistake, mkind) =>
+            {
+                if (snaps.Exists(x => x != null && x.kind == kind)) return;
+                snaps.Add(new JobSnapCfg { kind = kind, sceneId = id, lineNormal = normal, linePerform = perform, lineTired = tired, lineMistake = mistake, mistakeKind = mkind });
+                log.Add("퇴근 장면 대사: " + kind); changed = true;
+            };
+            snap("store", "SCN_JOB_STORE", "근무 끝. 오늘 번 건 집에서 차분히 확인하자.", "오늘 꽤 잘 정리했네. 내 예산도 이렇게 맞아 주면 좋겠다.", "손님한테 쓰던 밝은 목소리도 잠깐 퇴근.", "다음엔 결제 방법부터 한 번 더.", "payment");
+            snap("construction", "SCN_JOB_CONSTRUCTION", "오늘 몫은 여기까지. 저녁은 앉아서 시작하자.", "옮긴 만큼 쌓이는 건, 바로 보여서 좋네.", "짐은 내려놨는데 어깨는 아직 근무 중이네.", "다음엔 내가 버틸 만큼만 들자.", "drop");
+            snap("delivery", "SCN_JOB_DELIVERY", "이제 내 목적지는 집.", "오늘 익힌 길은 다음에도 기억해 둬야지.", "앉아서 보는 화면이 이렇게 반가울 줄이야.", "다음엔 그 갈림길부터 다시 보자.", "late");
+            snap("tutor", "SCN_JOB_TUTOR", "설명했던 건 정리 끝. 내 생각도 한 줄 남겨 볼까.", "오늘은 설명이 잘 통했네. 내 선택도 말로 설명할 수 있으면 좋겠다.", "말은 많이 했으니까, 이제는 잠깐 조용히.", "나도 다시 읽으니까 보이네.", "wrong");
+            snap("cafe", "SCN_JOB_CAFE", "여기는 순서를 맞추면 완성이네. 집에 가면 내 순서를 정해 보자.", "손이 좀 익었네. 내일도 이 느낌 기억해 두자.", "컵은 반듯하게. 어깨는 조금 느슨하게.", "순서 하나가 달랐구나. 다음엔 완성 전에 확인.", "wrong");
+            snap("office", "SCN_JOB_OFFICE", "오늘 문서는 여기까지. 내 예산도 한 번 확인하고.", "같은지 다른지 확인하는 건 자신 있지.", "작은 글씨는 잠깐 쉬었다 보자.", "한 번 더 봤으면 보였겠다. 내일은 제출 전에.", "wrong");
+            snap("warehouse", "SCN_JOB_WAREHOUSE", "오늘 물건은 정리 끝. 이제 내 시간도 정리하자.", "하나씩 끝나는 게 보여서 좋네.", "장갑부터 내려놓고, 잠깐 손에 힘 빼기.", "다음엔 라벨을 먼저 보고 움직이자.", "missort");
+
+            var cs = cfg.cutscenes;
+            var store = FindSprite("bg_store");
+            var room = cfg.shop.roomDay;
+            var bgOf = new Dictionary<string, Sprite>
+            {
+                { "store", store }, { "construction", cfg.job.construction.background }, { "delivery", room },
+                { "tutor", cfg.job.tutor.background }, { "cafe", cafe.background }, { "office", oc.background }, { "warehouse", wc.background },
+            };
+            var titles = new Dictionary<string, string>
+            {
+                { "store", "거스름돈은 자신 있는데" }, { "construction", "안전모를 내려놓는 저녁" }, { "delivery", "마지막 목적지는 집" },
+                { "tutor", "남의 풀이, 내 메모" }, { "cafe", "레시피는 순서대로" }, { "office", "숫자를 고치던 손" }, { "warehouse", "오늘의 마지막 분류" },
+            };
+            foreach (var sc in snaps)
+            {
+                if (sc == null || string.IsNullOrEmpty(sc.sceneId)) continue;
+                var scene = cs.scenes.Find(x => x != null && x.id == sc.sceneId);
+                if (scene == null)
+                {
+                    string title; titles.TryGetValue(sc.kind, out title);
+                    scene = new SceneCfg
+                    {
+                        id = sc.sceneId, title = title ?? sc.sceneId, category = "알바 일상", priority = 0, repeatable = true, countsForCollection = true,
+                        useCharacterLayer = true, hint = "이 알바를 끝까지 마쳐 보자.", conditionText = "해당 알바를 끝까지 마친 날 (첫 완료는 항상, 이후 2일 간격)",
+                        lines = new List<LineCfg> { L(sc.lineNormal, "normal") },
+                    };
+                    cs.scenes.Add(scene);
+                    log.Add("갤러리: 알바 일상 " + sc.sceneId); changed = true;
+                }
+                Sprite bg;
+                if (scene.image == null && bgOf.TryGetValue(sc.kind, out bg) && bg != null) { scene.image = bg; changed = true; }
+                if (sc.kind == "construction" && scene.characterOverride == null && cfg.job.construction.workerEmpty != null) { scene.characterOverride = cfg.job.construction.workerEmpty; changed = true; }
             }
             return changed;
         }

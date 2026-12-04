@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -12,7 +13,9 @@ namespace StockGame
     /// 행동: go_job, skip_job, meet, computer, end_day, sleep, open_shop, close_shop, save_title, hot_computer, hot_door, hot_bed, guide_hide,
     ///       open_food, open_life, close_care / 목록 care_items: ci_name, ci_desc, ci_effect, ci_price, ci_can / 행동 ci_use
     /// 행복도: happiness_text, happiness(값), happiness_color, food_label, life_label, care_title, care_note, 참거짓 care_open, life_allowed, shop_allowed
-    /// 근무표: job_label, sch_title, sch_note, sch_day:&lt;0~6&gt;, sch_jobs:&lt;i&gt;, sch_info:&lt;i&gt;, sch_state:&lt;i&gt;, 색 sch_color:&lt;i&gt;, 참거짓 schedule_open, sch_today:&lt;i&gt;, sch_choice:&lt;i&gt; / 행동 open_schedule, close_schedule
+    /// 근무표(주간 구인표): job_label, sch_title, sch_note, sch_total, sch_day:&lt;0~6&gt;, sch_state:&lt;i&gt;, sch_opt:&lt;i&gt;:&lt;0|1&gt;, sch_opt_info:&lt;i&gt;:&lt;j&gt;,
+    ///   색 sch_color:&lt;i&gt;, sch_opt_color:&lt;i&gt;:&lt;j&gt;, 참거짓 schedule_open, sch_today:&lt;i&gt;, sch_opt_has:&lt;i&gt;:&lt;j&gt;, sch_opt_can:&lt;i&gt;:&lt;j&gt;
+    ///   행동 open_schedule, close_schedule, sch_pick:&lt;i&gt;:&lt;j&gt; (미래 날짜 희망 알바 고르기·해제)
     /// 목록 slots: slot_name, slot_selected / 행동 slot_tab
     /// 목록 items: i_name, i_desc, i_price, i_image, i_buyable, i_can_buy, i_owned, i_equipped / 행동 i_buy, i_equip
     /// </summary>
@@ -85,11 +88,17 @@ namespace StockGame
                 case "shop_cash": return "현금 " + Fmt.Won(S.Cash);
                 case "door_label": return S.Phase == "morning" ? "아침 알바 (" + g.ScheduleLabel(S.Day, true) + ")" : "문";
                 case "bed_label": return S.Phase == "night" ? "잠자기" : "침대";
-                case "sleep_label": return "잠자기 → " + (S.Day + 1) + "일차  (내일 " + g.ScheduleLabel(S.Day + 1, true) + ")";
+                case "sleep_label":
+                    {
+                        string plan = g.PlannedJob(S.Day + 1);
+                        return "잠자기 → " + (S.Day + 1) + "일차  (내일 " + (plan != null ? Game.JobShortName(plan) + " 계획" : g.ScheduleLabel(S.Day + 1, true)) + ")";
+                    }
                 case "job_label":
                     {
                         var jobs = g.TodayJobs();
-                        return jobs.Count > 1 ? "아침 알바 고르기 (" + g.ScheduleLabel(S.Day, true) + ")" : "아침 알바: " + g.JobName(jobs[0]);
+                        if (jobs.Count <= 1) return "아침 알바: " + g.JobName(jobs[0]);
+                        string plan = g.PlannedJob(S.Day);
+                        return plan != null ? "아침 알바: " + g.JobName(plan) + " (계획 · 바꿀 수 있어요)" : "아침 알바 고르기 (" + g.ScheduleLabel(S.Day, true) + ")";
                     }
                 case "meet_label": { var m = g.AvailableMeeting(); return m != null ? m.buttonLabel : ""; }
                 case "guide_title": return "오늘 할 일  " + g.GuideDoneCount() + "/" + g.GuideSteps().Count;
@@ -114,15 +123,19 @@ namespace StockGame
                     return "컴퓨터 켜기 (기록 보기)";
                 case "food_label": return g.MealDoneToday() ? "식사 완료" : "식사하기 (아직 안 먹음)";
                 case "life_label": return string.IsNullOrEmpty(S.Today.LifeAction) ? "생활 행동 (산책·휴식·취미)" : "생활 행동 완료";
-                case "care_title": return careMode == "food" ? "오늘의 식사" : careMode == "job" ? "오늘 아침 알바 (근무표에서 고르는 날)" : "마감 후 생활 행동";
+                case "care_title": return careMode == "food" ? "오늘의 식사" : careMode == "job" ? "오늘 아침 알바 고르기" : "마감 후 생활 행동";
                 case "care_note":
-                    if (careMode == "job") return "오늘은 근무표에 두 가지가 있어요. 하나만 할 수 있고, 끝까지 근무하면 실수해도 기본급은 받아요.";
+                    if (careMode == "job") return "하나만 할 수 있고, 끝까지 근무하면 실수해도 기본급은 받아요. 마감 예상 컨디션은 회복·연장 없이 기본 장을 마쳤을 때 값이에요 (보장 아님).";
                     if (careMode == "food") return g.MealDoneToday() ? "오늘 기본 식사는 이미 했어요. 하루에 한 종류만 먹을 수 있어요." : "하루 한 번, 한 종류만 먹을 수 있어요. 안 먹고 자면 행복도가 6 줄어요. 비상식은 무료예요.";
                     return string.IsNullOrEmpty(S.Today.LifeAction) ? "하루에 하나만 고를 수 있어요." : "오늘 생활 행동은 이미 했어요.";
-                case "ci_name": { if (careMode == "job") return JobAt(c) != null ? g.JobName(JobAt(c)) : ""; var it = CareAt(c); return it != null ? J.S(it, "name", "") : ""; }
+                case "ci_name":
+                    {
+                        if (careMode == "job") { var k = JobAt(c); return k == null ? "" : g.JobName(k) + (g.PlannedJob(S.Day) == k ? "  · 계획한 알바" : ""); }
+                        var it = CareAt(c); return it != null ? J.S(it, "name", "") : "";
+                    }
                 case "ci_desc":
                     {
-                        if (careMode == "job") { var k = JobAt(c); return k == null ? "" : JobDesc(k); }
+                        if (careMode == "job") { var k = JobAt(c); return k == null ? "" : JobForecast(k) + "\n" + JobDesc(k); }
                         var it = CareAt(c); return it != null ? J.S(it, "description", "") : "";
                     }
                 case "ci_effect":
@@ -130,7 +143,7 @@ namespace StockGame
                         if (careMode == "job")
                         {
                             var k = JobAt(c); if (k == null) return "";
-                            return "기본급 " + Fmt.Won(g.JobBasePay(k)) + " · 최대 " + Fmt.Won(g.JobBasePay(k) + g.JobBonusCap(k)) + " · 컨디션 −" + g.JobConditionCost(k).ToString("0") + " · " + g.JobDuration(k).ToString("0") + "초";
+                            return "기본급 " + Fmt.Won(g.JobBasePay(k)) + " · 보너스 최대 " + Fmt.Won(g.JobBonusCap(k)) + " · 컨디션 −" + g.JobConditionCost(k).ToString("0") + " · " + g.JobDuration(k).ToString("0") + "초";
                         }
                         var it = CareAt(c); return it != null ? CareEffect(it) : "";
                     }
@@ -177,7 +190,20 @@ namespace StockGame
         {
             if (k == "store") return "손님 상품을 스캔하고 결제·거스름돈을 처리해요.";
             if (k == "construction") return Cfg.S("job", "construction.description", "자재를 지고 공사장 길을 날라요.");
+            if (k == "delivery") return "교차로를 눌러 길을 고르고 마감 전에 주문을 배달해요.";
+            if (k == "tutor") return "풀이에서 틀린 줄을 찾고 설명 카드와 확인 문제를 골라요.";
             return Cfg.S("job", k + ".description", "");
+        }
+
+        /// <summary>오늘 실제 컨디션 기준: 퇴근 컨디션 → 회복 없이 기본 장 마감 예상 (연장까지 별도).</summary>
+        string JobForecast(string k)
+        {
+            var g = Game.I;
+            double after = Math.Max(0, S.Condition - g.JobConditionCost(k));
+            double close = g.ExpectedCloseCondition(k, S.Condition);
+            double ext = close - g.ExtensionDrain();
+            return "퇴근 컨디션 " + after.ToString("0") + " → 기본 장 마감 예상 " + Math.Max(0, close).ToString("0")
+                + (ext > 0 ? " · 연장까지 " + ext.ToString("0") : " · 연장 끝까지 보려면 회복 필요");
         }
 
         bool CareCanUse(Ctx c)
@@ -195,6 +221,8 @@ namespace StockGame
             if (S == null) return false;
             if (key.StartsWith("sch_today:")) { int i; return int.TryParse(key.Substring(10), out i) && ScheduleFirstDay() + i == S.Day; }
             if (key.StartsWith("sch_choice:")) { int i; return int.TryParse(key.Substring(11), out i) && Game.I.JobsOn(ScheduleFirstDay() + i).Count > 1; }
+            if (key.StartsWith("sch_opt_has:")) { int i, j; return ParseOpt(key, out i, out j) && j < Game.I.JobsOn(ScheduleFirstDay() + i).Count; }
+            if (key.StartsWith("sch_opt_can:")) { int i, j; return ParseOpt(key, out i, out j) && j < Game.I.JobsOn(ScheduleFirstDay() + i).Count && Game.I.CanPlanDay(ScheduleFirstDay() + i); }
             if (key.StartsWith("slot_visible:"))
             {
                 string slot = key.Substring(13);
@@ -247,8 +275,22 @@ namespace StockGame
                 int i; if (!int.TryParse(key.Substring(10), out i)) return null;
                 int day = ScheduleFirstDay() + i;
                 if (day < S.Day || (day == S.Day && S.Today.JobDone)) return "panel_alt";
+                return "#F7F8FC";
+            }
+            if (key.StartsWith("sch_opt_color:"))
+            {
+                if (S == null) return null;
+                int i, j; if (!ParseOpt(key, out i, out j)) return null;
+                int day = ScheduleFirstDay() + i;
                 var jobs = Game.I.JobsOn(day);
-                return jobs.Count > 1 ? "#F3ECFF" : JobColor(jobs[0]);
+                if (j >= jobs.Count) return "#FFFFFF";
+                string k = jobs[j];
+                DayRecord rec = day == S.Day ? S.Today : null;
+                if (rec == null && day < S.Day) foreach (var h in S.History) if (h.Day == day) rec = h;
+                if (rec != null && rec.JobDone && rec.JobKind == k) return JobColor(k);
+                if (day < S.Day || (day == S.Day && (S.Today.JobDone || S.Today.JobSkipped))) return "#EEF0F4";
+                if (Game.I.PlannedJob(day) == k) return JobColor(k);
+                return jobs.Count == 1 ? JobColor(k) : "#FFFFFF";
             }
             if (key == "loan_color") return S != null && S.Loan != null && S.Loan.Overdue ? "danger" : "text";
             if (key == "happiness_color") return S == null ? null : (S.Happiness >= 40 ? "mint" : (S.Happiness >= 20 ? "warning" : "danger"));
@@ -300,6 +342,16 @@ namespace StockGame
                 case "open_shop": shopOpen = true; break;
                 case "open_schedule": scheduleOpen = true; careMode = null; break;
                 case "close_schedule": scheduleOpen = false; break;
+                default:
+                    if (action.StartsWith("sch_pick:"))
+                    {
+                        int i, j;
+                        if (!ParseOpt(action, out i, out j)) break;
+                        int day = ScheduleFirstDay() + i;
+                        var jobs = g.JobsOn(day);
+                        if (j < jobs.Count) { g.PlanJob(day, jobs[j]); g.Save(); }
+                    }
+                    break;
                 case "open_food": careMode = "food"; break;
                 case "open_life": careMode = "life"; break;
                 case "close_care": careMode = null; break;
@@ -364,11 +416,21 @@ namespace StockGame
         {
             switch (k)
             {
-                case "construction": return "#FFF1D6";
-                case "delivery": return "#E3F4FF";
-                case "tutor": return "#E9F8EE";
+                case "construction": return "#FFE7C2";
+                case "delivery": return "#D9EEFF";
+                case "tutor": return "#DDF4E4";
+                case "office": return "#EAE6FF";
+                case "cafe": return "#F6E4D3";
+                case "warehouse": return "#E1F1F4";
             }
             return "#FFE9EE";
+        }
+
+        static bool ParseOpt(string key, out int i, out int j)
+        {
+            i = j = -1;
+            var parts = key.Split(':');
+            return parts.Length == 3 && int.TryParse(parts[1], out i) && int.TryParse(parts[2], out j) && i >= 0 && j >= 0;
         }
 
         string ScheduleText(string key)
@@ -377,6 +439,23 @@ namespace StockGame
             int first = ScheduleFirstDay();
             if (key == "sch_title") return Cfg.S("job", "schedule.title", "이번 주 근무표") + "  ·  " + (Game.WeekOf(first) + 1) + "주차 (" + first + "~" + (first + Game.WeekDays - 1) + "일차)";
             if (key == "sch_note") return Cfg.S("job", "schedule.note", "");
+            if (key == "sch_total")
+            {
+                long min, max, earned; int planned;
+                g.WeekPlanTotals(first, out min, out max, out planned, out earned);
+                return "이번 주 알바 수입 계획: " + Fmt.Won(min) + " ~ " + Fmt.Won(max) + "  (지금까지 받은 급여 " + Fmt.Won(earned) + " · 남은 날 중 정한 날 " + planned + "일, 고르지 않은 날은 빼고 셈)";
+            }
+            if (key.StartsWith("sch_opt"))
+            {
+                int oi, oj;
+                if (!ParseOpt(key, out oi, out oj)) return "";
+                var ojobs = g.JobsOn(first + oi);
+                if (oj >= ojobs.Count) return "";
+                string k = ojobs[oj];
+                if (key.StartsWith("sch_opt_info:"))
+                    return "기본급 " + Short(g.JobBasePay(k)) + " · 최대 " + Short(g.JobBasePay(k) + g.JobBonusCap(k)) + "\n컨디션 −" + g.JobConditionCost(k).ToString("0") + " · 마감 예상 " + Math.Max(0, g.ExpectedCloseCondition(k, 100)).ToString("0");
+                return g.JobName(k) + (g.PlannedJob(first + oi) == k ? "  (계획)" : "");
+            }
             int colon = key.IndexOf(':');
             int i;
             if (colon < 0 || !int.TryParse(key.Substring(colon + 1), out i)) return "";
@@ -393,9 +472,21 @@ namespace StockGame
                         var k = jobs[0];
                         return "최대 " + Fmt.Won(g.JobBasePay(k) + g.JobBonusCap(k)) + "\n컨디션 −" + g.JobConditionCost(k).ToString("0");
                     }
-                case "sch_state": return g.ScheduleDoneLabel(day) ?? "";
+                case "sch_state":
+                    {
+                        var done = g.ScheduleDoneLabel(day);
+                        if (!string.IsNullOrEmpty(done)) return done;
+                        if (jobs.Count > 1) { var plan = g.PlannedJob(day); return plan != null ? "계획: " + Game.JobShortName(plan) : (g.CanPlanDay(day) ? "눌러서 미리 고르기" : ""); }
+                        return "";
+                    }
             }
             return "";
+        }
+
+        static string Short(long won)
+        {
+            if (won % 10000 == 0) return (won / 10000) + "만";
+            return (won / 10000.0).ToString("0.#") + "만";
         }
 
         string[] NamesOf(List<string> jobs)
@@ -411,6 +502,9 @@ namespace StockGame
             if (kind == "delivery" && root.delivery != null) { root.Go(ScreenId.Delivery); root.delivery.Begin(); return; }
             if (kind == "tutor" && root.tutor != null) { root.Go(ScreenId.Tutor); root.tutor.Begin(); return; }
             if (kind == "construction" && root.construction != null) { root.Go(ScreenId.Construction); root.construction.Begin(); return; }
+            if (kind == "office" && root.office != null) { root.Go(ScreenId.Office); root.office.Begin(); return; }
+            if (kind == "cafe" && root.cafe != null) { root.Go(ScreenId.Cafe); root.cafe.Begin(); return; }
+            if (kind == "warehouse" && root.warehouse != null) { root.Go(ScreenId.Warehouse); root.warehouse.Begin(); return; }
             root.Go(ScreenId.Job);
             root.job.Begin();
         }

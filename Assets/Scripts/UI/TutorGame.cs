@@ -100,7 +100,7 @@ namespace StockGame
             var cfg = C;
             resultBase = finished ? cfg.basePay : 0;
             resultBonus = finished ? Math.Max(0, Math.Min(cfg.bonusCap, setsCorrect * cfg.setBonus)) : 0;
-            resultGarnish = Game.I.CompleteJob(resultBase + resultBonus, "tutor", finished);
+            resultGarnish = Game.I.CompleteJob(resultBase + resultBonus, "tutor", finished, resultBonus, cfg.bonusCap, setsDone > setsCorrect ? "wrong" : null);
         }
 
         // ───────────────────────── UISource ─────────────────────────
@@ -207,7 +207,7 @@ namespace StockGame
                     ResetRun();
                     break;
                 case "back": if (phase == Phase.Intro) GameRoot.I.Go(ScreenId.Home); break;
-                case "done": GameRoot.I.Go(ScreenId.Home); break;
+                case "done": GameRoot.I.AfterJob(); break;
                 case "quit":
                     if (phase != Phase.Playing) break;
                     GameRoot.I.Confirm("근무 그만두기", "지금 그만두면 오늘 알바 수입은 0원이고, 오늘 근무 기회도 끝나요. 그만둘까요?", "그만두기", () => Finish(false));

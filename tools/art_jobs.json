@@ -1266,5 +1266,133 @@
     "adopted_on": "2026-12-04",
     "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23cd9-3413-73b2-9617-0957d1abbaca\\exec-7879e013-d6ca-4eaa-a131-0aa3ff3d083a.png",
     "ledger_status": "검토 후보·공사장 서하 (빈손)"
+  },
+  {
+    "id": "ART-0092",
+    "key": "bg_office_desk",
+    "kind": "background",
+    "target": [
+      1672,
+      941
+    ],
+    "alpha": false,
+    "path": "Assets/Art/Jobs/Office/bg_office_desk_v001.png",
+    "references": [
+      "Assets/Art/Backgrounds/bg_tutor_room_v001.png",
+      "Assets/Art/Jobs/Construction/bg_construction_site_v001.png"
+    ],
+    "prompt": "Use case: background for an 'office assistant: compare documents' minigame. ONE landscape 16:9 image, target 1672x941, opaque.\nBright soft pastel Korean 2D anime life-sim game art matching the references: thin crisp dark linework, flat cel shading, milky white, mint, peach, powder blue, lavender and soft wood tones. No people, no text, no letters, no numbers, no logos, no brand names, no watermark, no UI.\nFront view of a tidy small office work desk area in soft afternoon light: a pale wall with a window with blinds on the far left, a cork board with blank pinned cards (no writing), a plant, a closed laptop and a pen cup pushed to the sides of the desk. The desk surface fills the lower 45% and its CENTER is completely clear and calm (the game draws two large paper documents side by side over the middle 70% of the image), so keep the middle of the image low-contrast and uncluttered. Small blank paper trays and a stapler at the far right edge. Cozy, clean, not corporate-cold.",
+    "status": "adopted",
+    "scene": "job_office",
+    "review_notes": [],
+    "actual_size": [
+      1672,
+      941
+    ],
+    "adopted_on": "2026-12-04",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23edd-e291-7d71-b791-517f5209c501\\exec-cbac8a3e-5779-4f53-9e81-e2540c78ab1b.png",
+    "ledger_status": "검토 후보·사무보조 배경"
+  },
+  {
+    "id": "ART-0093",
+    "key": "bg_cafe_counter",
+    "kind": "background",
+    "target": [
+      1672,
+      941
+    ],
+    "alpha": false,
+    "path": "Assets/Art/Jobs/Cafe/bg_cafe_counter_v001.png",
+    "references": [
+      "Assets/Art/Backgrounds/bg_tutor_room_v001.png",
+      "Assets/Art/Jobs/Construction/bg_construction_site_v001.png"
+    ],
+    "prompt": "Use case: background for a 'cafe: make drinks in the right order' minigame, seen from behind the counter. ONE landscape 16:9 image, target 1672x941, opaque.\nBright soft pastel Korean 2D anime life-sim game art matching the references: thin crisp dark linework, flat cel shading, milky white, mint, peach, powder blue, lavender and soft wood tones. No people, no text, no letters, no numbers, no logos, no brand names, no watermark, no UI.\nCozy small neighborhood cafe interior, view from the barista side: back wall with wooden shelves holding plain jars and cups, a generic espresso machine with no brand marks on the left, a small menu chalkboard that is BLANK (no writing), warm pendant lights. A wide light-wood work counter fills the lower 35% of the image and is clear and empty in the middle (the game places ingredient cards and a cup there). Keep the upper middle area calm and low-contrast for an order card overlay.",
+    "status": "adopted",
+    "scene": "job_cafe",
+    "review_notes": [],
+    "actual_size": [
+      1672,
+      941
+    ],
+    "adopted_on": "2026-12-04",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23edd-e292-7e11-bdae-247720c7675c\\exec-5f571bb3-2e8d-41ab-b40a-f7c53d22430b.png",
+    "ledger_status": "검토 후보·카페 배경"
+  },
+  {
+    "id": "ART-0094",
+    "key": "bg_warehouse",
+    "kind": "background",
+    "target": [
+      1672,
+      941
+    ],
+    "alpha": false,
+    "path": "Assets/Art/Jobs/Warehouse/bg_warehouse_v001.png",
+    "references": [
+      "Assets/Art/Backgrounds/bg_tutor_room_v001.png",
+      "Assets/Art/Jobs/Construction/bg_construction_site_v001.png"
+    ],
+    "prompt": "Use case: background for a 'logistics center: drag boxes off a conveyor into the right zone' minigame. ONE landscape 16:9 image, target 1672x941, opaque.\nBright soft pastel Korean 2D anime life-sim game art matching the references: thin crisp dark linework, flat cel shading, milky white, mint, peach, powder blue, lavender and soft wood tones. No people, no text, no letters, no numbers, no logos, no brand names, no watermark, no UI.\nBright clean warehouse interior, straight front view: tall pastel blue metal shelving with plain cardboard boxes (no labels, no printing) in the far background, high windows letting in soft light, a smooth pale grey floor. Keep the whole middle band and the lower half EMPTY floor and wall (the game draws its own conveyor belt across the middle and three sorting carts along the bottom), so no machines or pallets in the middle. Calm, friendly, not dark or industrial-gritty.",
+    "status": "adopted",
+    "scene": "job_warehouse",
+    "review_notes": [],
+    "actual_size": [
+      1672,
+      941
+    ],
+    "adopted_on": "2026-12-04",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23edd-e292-77f0-b3d0-8306688df761\\exec-95d99d64-3035-4d4e-b0c7-e0e8d014dc7e.png",
+    "ledger_status": "검토 후보·물류센터 배경"
+  },
+  {
+    "id": "ART-0095",
+    "key": "cafe_icons",
+    "kind": "ui_icon_sheet",
+    "target": [
+      1672,
+      941
+    ],
+    "alpha": true,
+    "path": "Assets/Art/Jobs/Cafe/cafe_icons_sheet_v001.png",
+    "references": [
+      "Assets/Art/Jobs/Construction/construction_icons_sheet_v001.png"
+    ],
+    "prompt": "Use case: ingredient and cup icons for a cafe drink-making minigame. ONE landscape image, target 1672x941, TRANSPARENT background.\nBright soft pastel Korean 2D anime life-sim game art matching the references: thin crisp dark linework, flat cel shading, milky white, mint, peach, powder blue, lavender and soft wood tones. No people, no text, no letters, no numbers, no logos, no brand names, no watermark, no UI.\nDraw EXACTLY NINE separate icons in a clean 3 columns x 3 rows grid, each centered in its own cell with wide transparent gaps, all at the same scale, slight 3/4 view:\nrow 1: (1) a small metal scoop full of clear ice cubes, (2) a small white milk pitcher, (3) a small glass espresso shot cup with dark coffee.\nrow 2: (4) a squeeze bottle of pink strawberry syrup (plain bottle, no label text), (5) a squeeze bottle of brown chocolate sauce (plain, no label text), (6) a swirl of white whipped cream topping on a tiny plate.\nrow 3: (7) a small round tin of green matcha powder with the lid off (plain, no text), (8) an empty clear plastic iced-drink cup with a lid and straw, (9) an empty cream-white ceramic mug.\nEach icon is a compact readable silhouette with a thin dark outline, no frame, no background tile, no shadow plate.",
+    "status": "adopted",
+    "scene": "job_cafe",
+    "review_notes": [],
+    "actual_size": [
+      1672,
+      941
+    ],
+    "adopted_on": "2026-12-04",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23edd-e2f5-78a1-832f-c81e4c6af878\\exec-c83e1c37-132b-4ca6-a107-cfd70c6bbaaa.png",
+    "ledger_status": "검토 후보·카페 재료·컵 아이콘 9종 (개별 그림으로 분리)"
+  },
+  {
+    "id": "ART-0096",
+    "key": "warehouse_icons",
+    "kind": "ui_icon_sheet",
+    "target": [
+      1672,
+      941
+    ],
+    "alpha": true,
+    "path": "Assets/Art/Jobs/Warehouse/warehouse_icons_sheet_v001.png",
+    "references": [
+      "Assets/Art/Jobs/Construction/construction_icons_sheet_v001.png"
+    ],
+    "prompt": "Use case: props for a warehouse conveyor sorting minigame. ONE landscape image, target 1672x941, TRANSPARENT background.\nBright soft pastel Korean 2D anime life-sim game art matching the references: thin crisp dark linework, flat cel shading, milky white, mint, peach, powder blue, lavender and soft wood tones. No people, no text, no letters, no numbers, no logos, no brand names, no watermark, no UI.\nDraw EXACTLY FOUR separate items in a clean 2 columns x 2 rows grid, each centered in its own cell with wide transparent gaps:\nrow 1: (1) a LONG straight horizontal conveyor belt segment in straight side view, grey belt with rollers and pale blue frame, filling the full width of its cell, (2) ONE plain kraft cardboard box, closed, straight front 3/4 view, with a blank white square label area on the front (no writing).\nrow 2: (3) ONE empty open-top rolling sorting cart / bin in pale grey with small wheels, straight front view, (4) a small sparkle burst effect in white and pale yellow.\nThin dark outline, no frame, no background tile, no shadow plate.",
+    "status": "adopted",
+    "scene": "job_warehouse",
+    "review_notes": [],
+    "actual_size": [
+      1602,
+      981
+    ],
+    "adopted_on": "2026-12-04",
+    "source": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23edd-e293-78b2-b24f-71946a46390a\\exec-27e150e7-51b6-4835-b305-94df78fbcd18.png",
+    "ledger_status": "검토 후보·물류센터 컨베이어·상자·수레·반짝임 (개별 그림으로 분리)"
   }
 ]

@@ -1,0 +1,6 @@
+Use case: props for a warehouse conveyor sorting minigame. ONE landscape image, target 1672x941, TRANSPARENT background.
+Bright soft pastel Korean 2D anime life-sim game art matching the references: thin crisp dark linework, flat cel shading, milky white, mint, peach, powder blue, lavender and soft wood tones. No people, no text, no letters, no numbers, no logos, no brand names, no watermark, no UI.
+Draw EXACTLY FOUR separate items in a clean 2 columns x 2 rows grid, each centered in its own cell with wide transparent gaps:
+row 1: (1) a LONG straight horizontal conveyor belt segment in straight side view, grey belt with rollers and pale blue frame, filling the full width of its cell, (2) ONE plain kraft cardboard box, closed, straight front 3/4 view, with a blank white square label area on the front (no writing).
+row 2: (3) ONE empty open-top rolling sorting cart / bin in pale grey with small wheels, straight front view, (4) a small sparkle burst effect in white and pale yellow.
+Thin dark outline, no frame, no background tile, no shadow plate.

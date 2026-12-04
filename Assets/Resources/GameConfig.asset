@@ -703,15 +703,234 @@ MonoBehaviour:
       worker: {fileID: 21300000, guid: 6c67b2b8f343aa34b986a0c05893ccf1, type: 3}
       workerEmpty: {fileID: 21300000, guid: 0ae3336432d1cf94abdcbe4376c8fae1, type: 3}
       puff: {fileID: 21300000, guid: 7758bbaac9be60941bc92667e312fa6a, type: 3}
+    office:
+      name: "\uC0AC\uBB34\uBCF4\uC870"
+      description: "\uC6D0\uBCF8\uACFC \uC785\uB825 \uBB38\uC11C\uB97C \uBE44\uAD50\uD574
+        \uD2C0\uB9B0 \uCE78\uC744 \uCC3E\uC544\uC694."
+      howto: "\uC67C\uCABD \uC6D0\uBCF8\uACFC \uC624\uB978\uCABD \uC785\uB825\uBCF8\uC744
+        \uBE44\uAD50\uD574\uC694. \uC624\uB978\uCABD\uC5D0\uC11C \uC6D0\uBCF8\uACFC
+        \uB2E4\uB978 \uCE78\uC744 \uB20C\uB7EC \uD45C\uC2DC\uD55C \uB4A4 \u300C\uC81C\uCD9C\u300D,
+        \uBAA8\uB450 \uAC19\uC73C\uBA74 \u300C\uC774\uC0C1 \uC5C6\uC74C\u300D\uC744
+        \uB204\uB974\uC138\uC694. \uD55C \uBB38\uC11C\uC758 \uD2C0\uB9B0 \uCE78\uC740
+        \uCD5C\uB300 2\uAC1C\uC608\uC694. \uB05D\uAE4C\uC9C0 \uADFC\uBB34\uD558\uBA74
+        \uAE30\uBCF8\uAE09\uC740 \uBCF4\uC7A5\uB3FC\uC694."
+      unlockDay: 2
+      durationSeconds: 60
+      basePay: 40000
+      docBonus: 5000
+      bonusCap: 35000
+      conditionCost: 5
+      docCount: 7
+      cleanDocsMin: 2
+      feedbackSeconds: 0.9
+      background: {fileID: 21300000, guid: 4f1aa4dfa205346478c2cc8b4df32877, type: 3}
+    cafe:
+      name: "\uCE74\uD398"
+      description: "\uC8FC\uBB38\uC5D0 \uB9DE\uB294 \uC7AC\uB8CC\uB97C \uC21C\uC11C\uB300\uB85C
+        \uACE8\uB77C \uC74C\uB8CC\uB97C \uB9CC\uB4E4\uC5B4\uC694."
+      howto: "\uC704\uCABD \uC8FC\uBB38\uC744 \uBCF4\uACE0 \uC544\uB798 \uC7AC\uB8CC\uB97C
+        \uB808\uC2DC\uD53C \uC21C\uC11C\uB300\uB85C 3\uAC1C \uACE0\uB978 \uB4A4 \u300C\uC644\uC131\u300D\uC744
+        \uB204\uB974\uC138\uC694. \uB808\uC2DC\uD53C\uB294 \uC624\uB978\uCABD\uC5D0
+        \uB298 \uBCF4\uC5EC\uC694. \uC21C\uC11C\uAC00 \uB2E4\uB974\uBA74 \uADF8 \uC794\uC758
+        \uBCF4\uB108\uC2A4\uB294 \uC5C6\uC9C0\uB9CC \uAE30\uBCF8\uAE09\uC740 \uADF8\uB300\uB85C\uC608\uC694."
+      unlockDay: 3
+      durationSeconds: 75
+      basePay: 55000
+      onTimeBonus: 5000
+      lateBonus: 2500
+      bonusCap: 45000
+      conditionCost: 14
+      maxOrders: 9
+      orderOnTimeSeconds: 7.5
+      wrongFeedbackSeconds: 0.5
+      rightFeedbackSeconds: 0.35
+      ingredients:
+      - id: ice
+        name: "\uC5BC\uC74C"
+        color: '#E3F4FF'
+        icon: {fileID: 21300000, guid: ed59a20495ac39e48a186c7d80623d0f, type: 3}
+      - id: milk
+        name: "\uC6B0\uC720"
+        color: '#FFFFFF'
+        icon: {fileID: 21300000, guid: 18f93eaa43617574c90d911781e354af, type: 3}
+      - id: shot
+        name: "\uC5D0\uC2A4\uD504\uB808\uC18C \uC0F7"
+        color: '#F1E2D3'
+        icon: {fileID: 21300000, guid: 8941e8e79f4cda94793ecb24e8c2c531, type: 3}
+      - id: strawberry
+        name: "\uB538\uAE30 \uBCA0\uC774\uC2A4"
+        color: '#FFE0E6'
+        icon: {fileID: 21300000, guid: d510b33ea455a9345823a9a67de5056c, type: 3}
+      - id: choco
+        name: "\uCD08\uCF54 \uC18C\uC2A4"
+        color: '#EBDCCF'
+        icon: {fileID: 21300000, guid: 99e53bd6c2250544f94f68136fce949c, type: 3}
+      - id: cream
+        name: "\uD718\uD551 \uD1A0\uD551"
+        color: '#FFF8EE'
+        icon: {fileID: 21300000, guid: ccc60e17acdb49f46b150d6448ab3b8b, type: 3}
+      - id: matcha
+        name: "\uB9D0\uCC28 \uAC00\uB8E8"
+        color: '#E2F2D9'
+        icon: {fileID: 21300000, guid: 584b82d07703aad4a8abc53ff52225c0, type: 3}
+      menus:
+      - id: ice_latte
+        name: "\uC544\uC774\uC2A4 \uB77C\uD14C"
+        color: '#E3F4FF'
+        iced: 1
+        steps:
+        - ice
+        - milk
+        - shot
+      - id: strawberry_latte
+        name: "\uB538\uAE30 \uB77C\uD14C"
+        color: '#FFE6EC'
+        iced: 1
+        steps:
+        - strawberry
+        - milk
+        - cream
+      - id: hot_choco
+        name: "\uD56B \uCD08\uCF54"
+        color: '#F1E4D8'
+        iced: 0
+        steps:
+        - choco
+        - milk
+        - cream
+      - id: iced_matcha
+        name: "\uC544\uC774\uC2A4 \uB9D0\uCC28"
+        color: '#E6F4DE'
+        iced: 1
+        steps:
+        - ice
+        - matcha
+        - milk
+      background: {fileID: 21300000, guid: 7c7da88ad99e56945885abf910beaed8, type: 3}
+      icedCup: {fileID: 21300000, guid: 7b306a8e10d719d47aecd349511b73ff, type: 3}
+      hotCup: {fileID: 21300000, guid: 9aa491773b1ecba4eafaefd92e9dd6f2, type: 3}
+    warehouse:
+      name: "\uBB3C\uB958\uC13C\uD130"
+      description: "\uCEE8\uBCA0\uC774\uC5B4 \uC704 \uC0C1\uC790\uB97C A\xB7B\xB7C
+        \uAD6C\uC5ED\uC73C\uB85C \uB04C\uC5B4\uB2E4 \uBD84\uB958\uD574\uC694."
+      howto: "\uC67C\uCABD\uC5D0\uC11C \uB4E4\uC5B4\uC624\uB294 \uC0C1\uC790\uB97C
+        \uB04C\uC5B4\uC11C \uC0C1\uC790\uC5D0 \uC801\uD78C \uAE00\uC790\xB7\uC0C9\uACFC
+        \uAC19\uC740 \uAD6C\uC5ED \uC218\uB808\uC5D0 \uB193\uC73C\uC138\uC694. \uB05D\uAE4C\uC9C0
+        \uC9C0\uB098\uAC00\uAC70\uB098 \uB2E4\uB978 \uAD6C\uC5ED\uC5D0 \uB123\uC740
+        \uC0C1\uC790\uB294 \uBCF4\uB108\uC2A4\uAC00 \uC5C6\uC5B4\uC694. \uCC98\uC74C
+        10\uCD08\uB294 \uCC9C\uCC9C\uD788 \uC6C0\uC9C1\uC5EC\uC694."
+      unlockDay: 4
+      durationSeconds: 75
+      basePay: 60000
+      boxBonus: 2000
+      bonusCap: 50000
+      conditionCost: 23
+      maxBoxes: 25
+      firstBoxSeconds: 2
+      spawnInterval: 2.5
+      slowSeconds: 10
+      slowSpeedMult: 0.6
+      travelSeconds: 9
+      maxOnBelt: 4
+      background: {fileID: 21300000, guid: ea5fe3b96d65e3c408ee366bc2131250, type: 3}
+      conveyor: {fileID: 21300000, guid: 111ee99f4fe210543aef2a098d7ce02d, type: 3}
+      box: {fileID: 21300000, guid: 120be48e34927fa44b83fd9817b14260, type: 3}
+      cart: {fileID: 21300000, guid: abe83661d6342f244a9760a95fb98b20, type: 3}
+      sparkle: {fileID: 21300000, guid: 11ddc92debbcb364486c8ef9ec3cac7c, type: 3}
+    snaps:
+    - kind: store
+      sceneId: SCN_JOB_STORE
+      lineNormal: "\uADFC\uBB34 \uB05D. \uC624\uB298 \uBC88 \uAC74 \uC9D1\uC5D0\uC11C
+        \uCC28\uBD84\uD788 \uD655\uC778\uD558\uC790."
+      linePerform: "\uC624\uB298 \uAF64 \uC798 \uC815\uB9AC\uD588\uB124. \uB0B4 \uC608\uC0B0\uB3C4
+        \uC774\uB807\uAC8C \uB9DE\uC544 \uC8FC\uBA74 \uC88B\uACA0\uB2E4."
+      lineTired: "\uC190\uB2D8\uD55C\uD14C \uC4F0\uB358 \uBC1D\uC740 \uBAA9\uC18C\uB9AC\uB3C4
+        \uC7A0\uAE50 \uD1F4\uADFC."
+      lineMistake: "\uB2E4\uC74C\uC5D4 \uACB0\uC81C \uBC29\uBC95\uBD80\uD130 \uD55C
+        \uBC88 \uB354."
+      mistakeKind: payment
+    - kind: construction
+      sceneId: SCN_JOB_CONSTRUCTION
+      lineNormal: "\uC624\uB298 \uBAAB\uC740 \uC5EC\uAE30\uAE4C\uC9C0. \uC800\uB141\uC740
+        \uC549\uC544\uC11C \uC2DC\uC791\uD558\uC790."
+      linePerform: "\uC62E\uAE34 \uB9CC\uD07C \uC313\uC774\uB294 \uAC74, \uBC14\uB85C
+        \uBCF4\uC5EC\uC11C \uC88B\uB124."
+      lineTired: "\uC9D0\uC740 \uB0B4\uB824\uB1A8\uB294\uB370 \uC5B4\uAE68\uB294
+        \uC544\uC9C1 \uADFC\uBB34 \uC911\uC774\uB124."
+      lineMistake: "\uB2E4\uC74C\uC5D4 \uB0B4\uAC00 \uBC84\uD2F8 \uB9CC\uD07C\uB9CC
+        \uB4E4\uC790."
+      mistakeKind: drop
+    - kind: delivery
+      sceneId: SCN_JOB_DELIVERY
+      lineNormal: "\uC774\uC81C \uB0B4 \uBAA9\uC801\uC9C0\uB294 \uC9D1."
+      linePerform: "\uC624\uB298 \uC775\uD78C \uAE38\uC740 \uB2E4\uC74C\uC5D0\uB3C4
+        \uAE30\uC5B5\uD574 \uB46C\uC57C\uC9C0."
+      lineTired: "\uC549\uC544\uC11C \uBCF4\uB294 \uD654\uBA74\uC774 \uC774\uB807\uAC8C
+        \uBC18\uAC00\uC6B8 \uC904\uC774\uC57C."
+      lineMistake: "\uB2E4\uC74C\uC5D4 \uADF8 \uAC08\uB9BC\uAE38\uBD80\uD130 \uB2E4\uC2DC
+        \uBCF4\uC790."
+      mistakeKind: late
+    - kind: tutor
+      sceneId: SCN_JOB_TUTOR
+      lineNormal: "\uC124\uBA85\uD588\uB358 \uAC74 \uC815\uB9AC \uB05D. \uB0B4 \uC0DD\uAC01\uB3C4
+        \uD55C \uC904 \uB0A8\uACA8 \uBCFC\uAE4C."
+      linePerform: "\uC624\uB298\uC740 \uC124\uBA85\uC774 \uC798 \uD1B5\uD588\uB124.
+        \uB0B4 \uC120\uD0DD\uB3C4 \uB9D0\uB85C \uC124\uBA85\uD560 \uC218 \uC788\uC73C\uBA74
+        \uC88B\uACA0\uB2E4."
+      lineTired: "\uB9D0\uC740 \uB9CE\uC774 \uD588\uC73C\uB2C8\uAE4C, \uC774\uC81C\uB294
+        \uC7A0\uAE50 \uC870\uC6A9\uD788."
+      lineMistake: "\uB098\uB3C4 \uB2E4\uC2DC \uC77D\uC73C\uB2C8\uAE4C \uBCF4\uC774\uB124."
+      mistakeKind: wrong
+    - kind: cafe
+      sceneId: SCN_JOB_CAFE
+      lineNormal: "\uC5EC\uAE30\uB294 \uC21C\uC11C\uB97C \uB9DE\uCD94\uBA74 \uC644\uC131\uC774\uB124.
+        \uC9D1\uC5D0 \uAC00\uBA74 \uB0B4 \uC21C\uC11C\uB97C \uC815\uD574 \uBCF4\uC790."
+      linePerform: "\uC190\uC774 \uC880 \uC775\uC5C8\uB124. \uB0B4\uC77C\uB3C4 \uC774
+        \uB290\uB08C \uAE30\uC5B5\uD574 \uB450\uC790."
+      lineTired: "\uCEF5\uC740 \uBC18\uB4EF\uD558\uAC8C. \uC5B4\uAE68\uB294 \uC870\uAE08
+        \uB290\uC2A8\uD558\uAC8C."
+      lineMistake: "\uC21C\uC11C \uD558\uB098\uAC00 \uB2EC\uB790\uAD6C\uB098. \uB2E4\uC74C\uC5D4
+        \uC644\uC131 \uC804\uC5D0 \uD655\uC778."
+      mistakeKind: wrong
+    - kind: office
+      sceneId: SCN_JOB_OFFICE
+      lineNormal: "\uC624\uB298 \uBB38\uC11C\uB294 \uC5EC\uAE30\uAE4C\uC9C0. \uB0B4
+        \uC608\uC0B0\uB3C4 \uD55C \uBC88 \uD655\uC778\uD558\uACE0."
+      linePerform: "\uAC19\uC740\uC9C0 \uB2E4\uB978\uC9C0 \uD655\uC778\uD558\uB294
+        \uAC74 \uC790\uC2E0 \uC788\uC9C0."
+      lineTired: "\uC791\uC740 \uAE00\uC528\uB294 \uC7A0\uAE50 \uC26C\uC5C8\uB2E4
+        \uBCF4\uC790."
+      lineMistake: "\uD55C \uBC88 \uB354 \uBD24\uC73C\uBA74 \uBCF4\uC600\uACA0\uB2E4.
+        \uB0B4\uC77C\uC740 \uC81C\uCD9C \uC804\uC5D0."
+      mistakeKind: wrong
+    - kind: warehouse
+      sceneId: SCN_JOB_WAREHOUSE
+      lineNormal: "\uC624\uB298 \uBB3C\uAC74\uC740 \uC815\uB9AC \uB05D. \uC774\uC81C
+        \uB0B4 \uC2DC\uAC04\uB3C4 \uC815\uB9AC\uD558\uC790."
+      linePerform: "\uD558\uB098\uC529 \uB05D\uB098\uB294 \uAC8C \uBCF4\uC5EC\uC11C
+        \uC88B\uB124."
+      lineTired: "\uC7A5\uAC11\uBD80\uD130 \uB0B4\uB824\uB193\uACE0, \uC7A0\uAE50
+        \uC190\uC5D0 \uD798 \uBE7C\uAE30."
+      lineMistake: "\uB2E4\uC74C\uC5D4 \uB77C\uBCA8\uC744 \uBA3C\uC800 \uBCF4\uACE0
+        \uC6C0\uC9C1\uC774\uC790."
+      mistakeKind: missort
+    snapRepeatGapDays: 2
+    snapPerformRatio: 0.6
+    snapTiredBelow: 85
     schedule:
       weekDays: 7
       choiceDaysPerWeek: 2
       maxSameStreak: 2
       firstDayKind: store
       title: "\uC774\uBC88 \uC8FC \uADFC\uBB34\uD45C"
-      note: "\uBBF8\uB9AC \uC815\uD574\uC9C4 \uC774\uBC88 \uC8FC \uC544\uCE68 \uC54C\uBC14\uC608\uC694.
-        \uACE0\uB974\uB294 \uB0A0\uC740 \uB458 \uC911 \uD558\uB098\uB97C \uD558\uACE0,
-        \uC26C\uB294 \uAC74 \uC5B8\uC81C\uB4E0 \uD560 \uC218 \uC788\uC5B4\uC694."
+      note: "\uB0A0\uB9C8\uB2E4 \uB450 \uC54C\uBC14 \uC911 \uD558\uB098\uB97C \uBBF8\uB9AC
+        \uACE8\uB77C \uB458 \uC218 \uC788\uC5B4\uC694. \uC544\uCE68\uC5D0 \uADFC\uBB34\uB97C
+        \uC2DC\uC791\uD558\uAE30 \uC804\uAE4C\uC9C0\uB294 \uBC14\uAFC0 \uC218 \uC788\uACE0,
+        \uC26C\uB294 \uAC74 \uC5B8\uC81C\uB4E0 \uAC00\uB2A5\uD574\uC694."
+      dailyPair: 1
+      lowCostMax: 14
+      highCostMin: 20
+      maxOffersPerWeek: 3
     conditionCost: 10
     customerPatienceSeconds: {x: 14, y: 20}
     nextCustomerDelay: 0.6
@@ -842,6 +1061,7 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 3f9a104ae67d45640b8d6cb042dffcd0, type: 3}
       useCharacterLayer: 1
+      characterOverride: {fileID: 0}
       screenOverlay: 0
       screenRect:
         serializedVersion: 2
@@ -875,6 +1095,7 @@ MonoBehaviour:
       secret: 0
       image: {fileID: -962670196277887176, guid: d5f7340db60a3b5478f581d0ab8c305a, type: 3}
       useCharacterLayer: 0
+      characterOverride: {fileID: 0}
       screenOverlay: 0
       screenRect:
         serializedVersion: 2
@@ -920,6 +1141,7 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 3f9a104ae67d45640b8d6cb042dffcd0, type: 3}
       useCharacterLayer: 1
+      characterOverride: {fileID: 0}
       screenOverlay: 0
       screenRect:
         serializedVersion: 2
@@ -964,6 +1186,7 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 3f9a104ae67d45640b8d6cb042dffcd0, type: 3}
       useCharacterLayer: 1
+      characterOverride: {fileID: 0}
       screenOverlay: 0
       screenRect:
         serializedVersion: 2
@@ -1001,6 +1224,7 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 3f9a104ae67d45640b8d6cb042dffcd0, type: 3}
       useCharacterLayer: 1
+      characterOverride: {fileID: 0}
       screenOverlay: 0
       screenRect:
         serializedVersion: 2
@@ -1045,6 +1269,7 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 3f9a104ae67d45640b8d6cb042dffcd0, type: 3}
       useCharacterLayer: 1
+      characterOverride: {fileID: 0}
       screenOverlay: 0
       screenRect:
         serializedVersion: 2
@@ -1087,6 +1312,7 @@ MonoBehaviour:
       secret: 0
       image: {fileID: -7097712052666167470, guid: 0e2e854687458c94ea17d675d14d71cf, type: 3}
       useCharacterLayer: 0
+      characterOverride: {fileID: 0}
       screenOverlay: 1
       screenRect:
         serializedVersion: 2
@@ -1129,6 +1355,7 @@ MonoBehaviour:
       secret: 0
       image: {fileID: -8616969264084677223, guid: facab21e0e023e74f9d4e590204a1ee8, type: 3}
       useCharacterLayer: 0
+      characterOverride: {fileID: 0}
       screenOverlay: 0
       screenRect:
         serializedVersion: 2
@@ -1171,6 +1398,7 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 3f9a104ae67d45640b8d6cb042dffcd0, type: 3}
       useCharacterLayer: 1
+      characterOverride: {fileID: 0}
       screenOverlay: 0
       screenRect:
         serializedVersion: 2
@@ -1207,6 +1435,7 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 5728388695101129027, guid: c97ee86f682302f4e82d52dcf3a762ed, type: 3}
       useCharacterLayer: 0
+      characterOverride: {fileID: 0}
       screenOverlay: 0
       screenRect:
         serializedVersion: 2
@@ -1242,6 +1471,7 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 3f9a104ae67d45640b8d6cb042dffcd0, type: 3}
       useCharacterLayer: 1
+      characterOverride: {fileID: 0}
       screenOverlay: 0
       screenRect:
         serializedVersion: 2
@@ -1286,6 +1516,7 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 3f9a104ae67d45640b8d6cb042dffcd0, type: 3}
       useCharacterLayer: 1
+      characterOverride: {fileID: 0}
       screenOverlay: 0
       screenRect:
         serializedVersion: 2
@@ -1325,6 +1556,7 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 3f9a104ae67d45640b8d6cb042dffcd0, type: 3}
       useCharacterLayer: 1
+      characterOverride: {fileID: 0}
       screenOverlay: 0
       screenRect:
         serializedVersion: 2
@@ -1361,6 +1593,7 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 3f9a104ae67d45640b8d6cb042dffcd0, type: 3}
       useCharacterLayer: 1
+      characterOverride: {fileID: 0}
       screenOverlay: 0
       screenRect:
         serializedVersion: 2
@@ -1400,6 +1633,7 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 3f9a104ae67d45640b8d6cb042dffcd0, type: 3}
       useCharacterLayer: 1
+      characterOverride: {fileID: 0}
       screenOverlay: 0
       screenRect:
         serializedVersion: 2
@@ -1439,6 +1673,7 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 3f9a104ae67d45640b8d6cb042dffcd0, type: 3}
       useCharacterLayer: 1
+      characterOverride: {fileID: 0}
       screenOverlay: 0
       screenRect:
         serializedVersion: 2
@@ -1476,6 +1711,7 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 0}
       useCharacterLayer: 0
+      characterOverride: {fileID: 0}
       screenOverlay: 0
       screenRect:
         serializedVersion: 2
@@ -1508,6 +1744,7 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 3f9a104ae67d45640b8d6cb042dffcd0, type: 3}
       useCharacterLayer: 1
+      characterOverride: {fileID: 0}
       screenOverlay: 0
       screenRect:
         serializedVersion: 2
@@ -1560,6 +1797,7 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 624c78ca1bc51d243ad97a680c012020, type: 3}
       useCharacterLayer: 0
+      characterOverride: {fileID: 0}
       screenOverlay: 0
       screenRect:
         serializedVersion: 2
@@ -1622,6 +1860,7 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 8032078125815313456, guid: 6b26ec3235079ce4b8ce3996868ddd7d, type: 3}
       useCharacterLayer: 0
+      characterOverride: {fileID: 0}
       screenOverlay: 0
       screenRect:
         serializedVersion: 2
@@ -1657,6 +1896,7 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 5044987795156496866, guid: 1b8cbf30315fe294ab16e1bbe97f053e, type: 3}
       useCharacterLayer: 0
+      characterOverride: {fileID: 0}
       screenOverlay: 0
       screenRect:
         serializedVersion: 2
@@ -1694,6 +1934,7 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 90acf25c8cea22142aa482dc46548d2a, type: 3}
       useCharacterLayer: 1
+      characterOverride: {fileID: 0}
       screenOverlay: 0
       screenRect:
         serializedVersion: 2
@@ -1743,6 +1984,7 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 90acf25c8cea22142aa482dc46548d2a, type: 3}
       useCharacterLayer: 1
+      characterOverride: {fileID: 0}
       screenOverlay: 0
       screenRect:
         serializedVersion: 2
@@ -1778,6 +2020,215 @@ MonoBehaviour:
       - speaker: "\uC11C\uD558"
         text: "\uB0B4\uC77C\uB3C4 \uC774\uB807\uAC8C \uD558\uB098\uC529 \uCC59\uAE30\uC790."
         expression: happy
+        image: {fileID: 0}
+    - id: SCN_JOB_STORE
+      title: "\uAC70\uC2A4\uB984\uB3C8\uC740 \uC790\uC2E0 \uC788\uB294\uB370"
+      category: "\uC54C\uBC14 \uC77C\uC0C1"
+      priority: 0
+      repeatable: 1
+      enabled: 1
+      countsForCollection: 1
+      secret: 0
+      image: {fileID: 21300000, guid: 624c78ca1bc51d243ad97a680c012020, type: 3}
+      useCharacterLayer: 1
+      characterOverride: {fileID: 0}
+      screenOverlay: 0
+      screenRect:
+        serializedVersion: 2
+        x: 0.6
+        y: 0.4
+        width: 0.33
+        height: 0.35
+      hint: "\uC774 \uC54C\uBC14\uB97C \uB05D\uAE4C\uC9C0 \uB9C8\uCCD0 \uBCF4\uC790."
+      conditionText: "\uD574\uB2F9 \uC54C\uBC14\uB97C \uB05D\uAE4C\uC9C0 \uB9C8\uCE5C
+        \uB0A0 (\uCCAB \uC644\uB8CC\uB294 \uD56D\uC0C1, \uC774\uD6C4 2\uC77C \uAC04\uACA9)"
+      conditions:
+        mode: 0
+        items: []
+      lines:
+      - speaker: "\uC11C\uD558"
+        text: "\uADFC\uBB34 \uB05D. \uC624\uB298 \uBC88 \uAC74 \uC9D1\uC5D0\uC11C
+          \uCC28\uBD84\uD788 \uD655\uC778\uD558\uC790."
+        expression: normal
+        image: {fileID: 0}
+    - id: SCN_JOB_CONSTRUCTION
+      title: "\uC548\uC804\uBAA8\uB97C \uB0B4\uB824\uB193\uB294 \uC800\uB141"
+      category: "\uC54C\uBC14 \uC77C\uC0C1"
+      priority: 0
+      repeatable: 1
+      enabled: 1
+      countsForCollection: 1
+      secret: 0
+      image: {fileID: 21300000, guid: 9b90ea33f29557e449fcf6f303126f31, type: 3}
+      useCharacterLayer: 1
+      characterOverride: {fileID: 21300000, guid: 0ae3336432d1cf94abdcbe4376c8fae1, type: 3}
+      screenOverlay: 0
+      screenRect:
+        serializedVersion: 2
+        x: 0.6
+        y: 0.4
+        width: 0.33
+        height: 0.35
+      hint: "\uC774 \uC54C\uBC14\uB97C \uB05D\uAE4C\uC9C0 \uB9C8\uCCD0 \uBCF4\uC790."
+      conditionText: "\uD574\uB2F9 \uC54C\uBC14\uB97C \uB05D\uAE4C\uC9C0 \uB9C8\uCE5C
+        \uB0A0 (\uCCAB \uC644\uB8CC\uB294 \uD56D\uC0C1, \uC774\uD6C4 2\uC77C \uAC04\uACA9)"
+      conditions:
+        mode: 0
+        items: []
+      lines:
+      - speaker: "\uC11C\uD558"
+        text: "\uC624\uB298 \uBAAB\uC740 \uC5EC\uAE30\uAE4C\uC9C0. \uC800\uB141\uC740
+          \uC549\uC544\uC11C \uC2DC\uC791\uD558\uC790."
+        expression: normal
+        image: {fileID: 0}
+    - id: SCN_JOB_DELIVERY
+      title: "\uB9C8\uC9C0\uB9C9 \uBAA9\uC801\uC9C0\uB294 \uC9D1"
+      category: "\uC54C\uBC14 \uC77C\uC0C1"
+      priority: 0
+      repeatable: 1
+      enabled: 1
+      countsForCollection: 1
+      secret: 0
+      image: {fileID: 21300000, guid: 783e41923b76afb43b1a3ae9bbcf4c40, type: 3}
+      useCharacterLayer: 1
+      characterOverride: {fileID: 0}
+      screenOverlay: 0
+      screenRect:
+        serializedVersion: 2
+        x: 0.6
+        y: 0.4
+        width: 0.33
+        height: 0.35
+      hint: "\uC774 \uC54C\uBC14\uB97C \uB05D\uAE4C\uC9C0 \uB9C8\uCCD0 \uBCF4\uC790."
+      conditionText: "\uD574\uB2F9 \uC54C\uBC14\uB97C \uB05D\uAE4C\uC9C0 \uB9C8\uCE5C
+        \uB0A0 (\uCCAB \uC644\uB8CC\uB294 \uD56D\uC0C1, \uC774\uD6C4 2\uC77C \uAC04\uACA9)"
+      conditions:
+        mode: 0
+        items: []
+      lines:
+      - speaker: "\uC11C\uD558"
+        text: "\uC774\uC81C \uB0B4 \uBAA9\uC801\uC9C0\uB294 \uC9D1."
+        expression: normal
+        image: {fileID: 0}
+    - id: SCN_JOB_TUTOR
+      title: "\uB0A8\uC758 \uD480\uC774, \uB0B4 \uBA54\uBAA8"
+      category: "\uC54C\uBC14 \uC77C\uC0C1"
+      priority: 0
+      repeatable: 1
+      enabled: 1
+      countsForCollection: 1
+      secret: 0
+      image: {fileID: 21300000, guid: b35a217754ce05244a8998a2daab9725, type: 3}
+      useCharacterLayer: 1
+      characterOverride: {fileID: 0}
+      screenOverlay: 0
+      screenRect:
+        serializedVersion: 2
+        x: 0.6
+        y: 0.4
+        width: 0.33
+        height: 0.35
+      hint: "\uC774 \uC54C\uBC14\uB97C \uB05D\uAE4C\uC9C0 \uB9C8\uCCD0 \uBCF4\uC790."
+      conditionText: "\uD574\uB2F9 \uC54C\uBC14\uB97C \uB05D\uAE4C\uC9C0 \uB9C8\uCE5C
+        \uB0A0 (\uCCAB \uC644\uB8CC\uB294 \uD56D\uC0C1, \uC774\uD6C4 2\uC77C \uAC04\uACA9)"
+      conditions:
+        mode: 0
+        items: []
+      lines:
+      - speaker: "\uC11C\uD558"
+        text: "\uC124\uBA85\uD588\uB358 \uAC74 \uC815\uB9AC \uB05D. \uB0B4 \uC0DD\uAC01\uB3C4
+          \uD55C \uC904 \uB0A8\uACA8 \uBCFC\uAE4C."
+        expression: normal
+        image: {fileID: 0}
+    - id: SCN_JOB_CAFE
+      title: "\uB808\uC2DC\uD53C\uB294 \uC21C\uC11C\uB300\uB85C"
+      category: "\uC54C\uBC14 \uC77C\uC0C1"
+      priority: 0
+      repeatable: 1
+      enabled: 1
+      countsForCollection: 1
+      secret: 0
+      image: {fileID: 21300000, guid: 7c7da88ad99e56945885abf910beaed8, type: 3}
+      useCharacterLayer: 1
+      characterOverride: {fileID: 0}
+      screenOverlay: 0
+      screenRect:
+        serializedVersion: 2
+        x: 0.6
+        y: 0.4
+        width: 0.33
+        height: 0.35
+      hint: "\uC774 \uC54C\uBC14\uB97C \uB05D\uAE4C\uC9C0 \uB9C8\uCCD0 \uBCF4\uC790."
+      conditionText: "\uD574\uB2F9 \uC54C\uBC14\uB97C \uB05D\uAE4C\uC9C0 \uB9C8\uCE5C
+        \uB0A0 (\uCCAB \uC644\uB8CC\uB294 \uD56D\uC0C1, \uC774\uD6C4 2\uC77C \uAC04\uACA9)"
+      conditions:
+        mode: 0
+        items: []
+      lines:
+      - speaker: "\uC11C\uD558"
+        text: "\uC5EC\uAE30\uB294 \uC21C\uC11C\uB97C \uB9DE\uCD94\uBA74 \uC644\uC131\uC774\uB124.
+          \uC9D1\uC5D0 \uAC00\uBA74 \uB0B4 \uC21C\uC11C\uB97C \uC815\uD574 \uBCF4\uC790."
+        expression: normal
+        image: {fileID: 0}
+    - id: SCN_JOB_OFFICE
+      title: "\uC22B\uC790\uB97C \uACE0\uCE58\uB358 \uC190"
+      category: "\uC54C\uBC14 \uC77C\uC0C1"
+      priority: 0
+      repeatable: 1
+      enabled: 1
+      countsForCollection: 1
+      secret: 0
+      image: {fileID: 21300000, guid: 4f1aa4dfa205346478c2cc8b4df32877, type: 3}
+      useCharacterLayer: 1
+      characterOverride: {fileID: 0}
+      screenOverlay: 0
+      screenRect:
+        serializedVersion: 2
+        x: 0.6
+        y: 0.4
+        width: 0.33
+        height: 0.35
+      hint: "\uC774 \uC54C\uBC14\uB97C \uB05D\uAE4C\uC9C0 \uB9C8\uCCD0 \uBCF4\uC790."
+      conditionText: "\uD574\uB2F9 \uC54C\uBC14\uB97C \uB05D\uAE4C\uC9C0 \uB9C8\uCE5C
+        \uB0A0 (\uCCAB \uC644\uB8CC\uB294 \uD56D\uC0C1, \uC774\uD6C4 2\uC77C \uAC04\uACA9)"
+      conditions:
+        mode: 0
+        items: []
+      lines:
+      - speaker: "\uC11C\uD558"
+        text: "\uC624\uB298 \uBB38\uC11C\uB294 \uC5EC\uAE30\uAE4C\uC9C0. \uB0B4 \uC608\uC0B0\uB3C4
+          \uD55C \uBC88 \uD655\uC778\uD558\uACE0."
+        expression: normal
+        image: {fileID: 0}
+    - id: SCN_JOB_WAREHOUSE
+      title: "\uC624\uB298\uC758 \uB9C8\uC9C0\uB9C9 \uBD84\uB958"
+      category: "\uC54C\uBC14 \uC77C\uC0C1"
+      priority: 0
+      repeatable: 1
+      enabled: 1
+      countsForCollection: 1
+      secret: 0
+      image: {fileID: 21300000, guid: ea5fe3b96d65e3c408ee366bc2131250, type: 3}
+      useCharacterLayer: 1
+      characterOverride: {fileID: 0}
+      screenOverlay: 0
+      screenRect:
+        serializedVersion: 2
+        x: 0.6
+        y: 0.4
+        width: 0.33
+        height: 0.35
+      hint: "\uC774 \uC54C\uBC14\uB97C \uB05D\uAE4C\uC9C0 \uB9C8\uCCD0 \uBCF4\uC790."
+      conditionText: "\uD574\uB2F9 \uC54C\uBC14\uB97C \uB05D\uAE4C\uC9C0 \uB9C8\uCE5C
+        \uB0A0 (\uCCAB \uC644\uB8CC\uB294 \uD56D\uC0C1, \uC774\uD6C4 2\uC77C \uAC04\uACA9)"
+      conditions:
+        mode: 0
+        items: []
+      lines:
+      - speaker: "\uC11C\uD558"
+        text: "\uC624\uB298 \uBB3C\uAC74\uC740 \uC815\uB9AC \uB05D. \uC774\uC81C
+          \uB0B4 \uC2DC\uAC04\uB3C4 \uC815\uB9AC\uD558\uC790."
+        expression: normal
         image: {fileID: 0}
     meetings:
     - id: manager_first_visit
@@ -2208,6 +2659,7 @@ MonoBehaviour:
       secret: 0
       image: {fileID: 21300000, guid: 3f9a104ae67d45640b8d6cb042dffcd0, type: 3}
       useCharacterLayer: 1
+      characterOverride: {fileID: 0}
       screenOverlay: 0
       screenRect:
         serializedVersion: 2

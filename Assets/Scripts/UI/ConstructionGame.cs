@@ -179,7 +179,7 @@ namespace StockGame
             var cfg = C;
             resultBase = finished ? cfg.basePay : 0;
             resultBonus = finished ? Bonus : 0;
-            resultGarnish = Game.I.CompleteJob(resultBase + resultBonus, "construction", finished);
+            resultGarnish = Game.I.CompleteJob(resultBase + resultBonus, "construction", finished, resultBonus, cfg.bonusCap, dropped > 0 ? "drop" : null);
         }
 
         void UpdateVisuals()
@@ -303,7 +303,7 @@ namespace StockGame
                     phase = Phase.Playing;
                     break;
                 case "back": if (phase == Phase.Intro) GameRoot.I.Go(ScreenId.Home); break;
-                case "done": GameRoot.I.Go(ScreenId.Home); break;
+                case "done": GameRoot.I.AfterJob(); break;
                 case "load1": ChooseLoad(1); break;
                 case "load2": ChooseLoad(2); break;
                 case "load3": ChooseLoad(3); break;

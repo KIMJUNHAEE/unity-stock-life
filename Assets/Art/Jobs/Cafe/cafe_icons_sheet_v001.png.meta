@@ -1,0 +1,403 @@
+fileFormatVersion: 2
+guid: 9a8171f66654f4943a4a0e55ce997adf
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5573551408436427087
+    second: cafe_icons_sheet_v001_0
+  - first:
+      213: 6517610384349337976
+    second: cafe_icons_sheet_v001_1
+  - first:
+      213: 2692342604370663875
+    second: cafe_icons_sheet_v001_2
+  - first:
+      213: -1452738886098780277
+    second: cafe_icons_sheet_v001_3
+  - first:
+      213: 8146506018446075379
+    second: cafe_icons_sheet_v001_4
+  - first:
+      213: -3697651792696702317
+    second: cafe_icons_sheet_v001_5
+  - first:
+      213: 7695777389535711634
+    second: cafe_icons_sheet_v001_6
+  - first:
+      213: 2730478636295020449
+    second: cafe_icons_sheet_v001_7
+  - first:
+      213: 4645648473726322851
+    second: cafe_icons_sheet_v001_8
+  - first:
+      213: 1262796858170974399
+    second: cafe_icons_sheet_v001_9
+  - first:
+      213: 1507362193275739222
+    second: cafe_icons_sheet_v001_10
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: cafe_icons_sheet_v001_0
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 590
+        width: 590
+        height: 330
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b6c4c22684c6a2b0800000000000000
+      internalID: -5573551408436427087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cafe_icons_sheet_v001_1
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 13
+        width: 495
+        height: 907
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8791a8fdc14337a50800000000000000
+      internalID: 6517610384349337976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cafe_icons_sheet_v001_2
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 655
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c9d923855f1d5520800000000000000
+      internalID: 2692342604370663875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cafe_icons_sheet_v001_3
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 648
+        width: 288
+        height: 272
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8f7fa61ea5d6dbe0800000000000000
+      internalID: -1452738886098780277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cafe_icons_sheet_v001_4
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 338
+        width: 208
+        height: 309
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f56f0ecf043e0170800000000000000
+      internalID: 8146506018446075379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cafe_icons_sheet_v001_5
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 617
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39a0a39194d4facc0800000000000000
+      internalID: -3697651792696702317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cafe_icons_sheet_v001_6
+      rect:
+        serializedVersion: 2
+        x: 1077
+        y: 325
+        width: 343
+        height: 302
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29152c503c4ecca60800000000000000
+      internalID: 7695777389535711634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cafe_icons_sheet_v001_7
+      rect:
+        serializedVersion: 2
+        x: 1057
+        y: 542
+        width: 29
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1af582f5adb94e520800000000000000
+      internalID: 2730478636295020449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cafe_icons_sheet_v001_8
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 360
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a80bc35ca8a87040800000000000000
+      internalID: 4645648473726322851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cafe_icons_sheet_v001_9
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 29
+        width: 397
+        height: 279
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb0a2ca4d0b568110800000000000000
+      internalID: 1262796858170974399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cafe_icons_sheet_v001_10
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 19
+        width: 432
+        height: 291
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65cdd0eade93be410800000000000000
+      internalID: 1507362193275739222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      cafe_icons_sheet_v001_0: -5573551408436427087
+      cafe_icons_sheet_v001_1: 6517610384349337976
+      cafe_icons_sheet_v001_10: 1507362193275739222
+      cafe_icons_sheet_v001_2: 2692342604370663875
+      cafe_icons_sheet_v001_3: -1452738886098780277
+      cafe_icons_sheet_v001_4: 8146506018446075379
+      cafe_icons_sheet_v001_5: -3697651792696702317
+      cafe_icons_sheet_v001_6: 7695777389535711634
+      cafe_icons_sheet_v001_7: 2730478636295020449
+      cafe_icons_sheet_v001_8: 4645648473726322851
+      cafe_icons_sheet_v001_9: 1262796858170974399
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,58 @@
+{
+  "asset_id": "ART-0094",
+  "key": "bg_warehouse",
+  "status": "review_candidate",
+  "created_on": "2026-12-04",
+  "purpose": "background",
+  "target_size_px": [
+    1672,
+    941
+  ],
+  "actual_generated_size_px": [
+    1672,
+    941
+  ],
+  "transparent_background_requested": false,
+  "png_color_type": 2,
+  "alpha_channel_present": false,
+  "tool": "Codex built-in image_gen (codex exec, requested by Claude via tools/codex_art.py)",
+  "model": null,
+  "seed": null,
+  "reference_files_and_hashes": [
+    {
+      "file": "Assets/Art/Backgrounds/bg_tutor_room_v001.png",
+      "sha256": "32d3c102b8b5d4f235e22e283488c84e0c2f6056481b7df8881d53cd01876a1a"
+    },
+    {
+      "file": "Assets/Art/Jobs/Construction/bg_construction_site_v001.png",
+      "sha256": "1d0c0d37867ac88c344a23122c948f0a3cb2c9ba63be00e8a7edbb37d997de8b"
+    }
+  ],
+  "prompt_file": "prompt.txt",
+  "prompt_sha256": "a380d6ddb9a3830a94836f53634ff076b22a3c82d0249c1fc62f4c44e0f8005c",
+  "codex_request_file": "codex_request.txt",
+  "original_file": "generated_original.png",
+  "original_sha256": "d77b5add78a927188125691c4d303c7505e8ddb3be8fc2b4191d2e31e994a336",
+  "generator_saved_output": "C:\\Users\\kkjjh\\.codex\\generated_images\\01a23edd-e292-77f0-b3d0-8306688df761\\exec-95d99d64-3035-4d4e-b0c7-e0e8d014dc7e.png",
+  "candidate_index": 2,
+  "candidates_generated": 2,
+  "project_file": "Assets/Art/Jobs/Warehouse/bg_warehouse_v001.png",
+  "project_sha256": "d77b5add78a927188125691c4d303c7505e8ddb3be8fc2b4191d2e31e994a336",
+  "transformations": [],
+  "terms_evidence": [
+    {
+      "file": "ThirdParty/Generated/ART-0001/terms/openai_terms_of_use_20261125.html",
+      "sha256": "82eac147f0161c0015cfec27f17e472bd6112be45b824341ab5bb900bf4badf6"
+    },
+    {
+      "file": "ThirdParty/Generated/ART-0001/terms/openai_service_terms_20261125.html",
+      "sha256": "934b8ca82062097727ac72c438f10c0ac5da2460ab753b00c14957d7d7c3defe"
+    }
+  ],
+  "terms_note": "Reuses the tool terms archived on 2026-11-25 for ART-0001; no new legal clearance claimed.",
+  "release_clearance": "not established; development candidate",
+  "review_notes": [
+    "Native output retained; no enlargement, retouch or color-profile conversion.",
+    "Appearance is a generated proposal, not automatic user approval."
+  ]
+}

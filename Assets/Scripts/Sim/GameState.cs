@@ -141,6 +141,10 @@ namespace StockGame
     {
         public int Day;
         public List<string> Jobs = new List<string>();
+        /// <summary>0·1 = 예전 방식(하루 한 알바, 주 2일 선택), 2 = 매일 두 후보</summary>
+        public int Rule;
+        /// <summary>미리 골라 둔 희망 알바 (근무 시작 전까지 변경 가능, 계획만으로 돈·컨디션은 변하지 않음)</summary>
+        public string Preferred;
     }
 
     /// <summary>하루 기록. 컷신·결산 판정에 쓰인다.</summary>
@@ -202,7 +206,12 @@ namespace StockGame
         public bool HappyProfitApplied, HappyCondEmptyApplied, HappyExtensionApplied, HappyRestApplied, HappyFurnitureApplied, HappyMealJudged;
         public List<string> HappyLog = new List<string>();
         public string MealKind;
-        public string JobKind;                      // 오늘 한 알바 (store/construction/delivery/tutor)
+        public string JobKind;                      // 오늘 한 알바 (JobKinds 중 하나)
+        public long JobBonus;                       // 실제 성과 보너스
+        public long JobBonusCap;                    // 그 근무의 보너스 상한
+        public string JobMistake;                   // 확인된 실수 종류 (payment/change/drop/late/wrong/missort), 없으면 null
+        public double JobEndCondition = -1;         // 근무 직후 컨디션
+        public bool JobSnapPlayed;                  // 오늘 퇴근 장면 재생함
         public bool JobQuit;                        // 중도 포기 (수입 0, 완료 횟수 제외)                     // 오늘 먹은 기본 식사 (비면 결식)
         public string LifeAction;                   // 오늘 한 생활 행동 (산책·휴식·취미)
         /// <summary>잠자리 판정(결식·밤 장면 선택)을 마쳤는지. 불러오기로 벌점·해금이 중복되지 않게 한다.</summary>
@@ -270,6 +279,10 @@ namespace StockGame
         public long CumulativeStartingDebtRepaid;
         public Dictionary<string, int> StoryUnlockedDay = new Dictionary<string, int>();
         public List<string> MeetingsDone = new List<string>();
+        /// <summary>이번 회차에 퇴근 장면을 본 알바 종류 (첫 완료 장면 판정)</summary>
+        public List<string> JobSnapKindsSeen = new List<string>();
+        /// <summary>마지막으로 퇴근 장면을 재생한 날 (반복 간격)</summary>
+        public int JobSnapLastDay = -99;
         /// <summary>사건을 미리 배정해 둔 마지막 틱 (연장 거래로 세션이 밀려도 빈 구간이 생기지 않게).</summary>
         public int EventsGeneratedUntil;
         public int ConsecutiveProfitNights;
