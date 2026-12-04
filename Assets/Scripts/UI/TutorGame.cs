@@ -87,6 +87,7 @@ namespace StockGame
             setRight = right;
             setsDone++;
             if (right) setsCorrect++;
+            SoundManager.Play(right ? "job_tutor_submit" : "job_wrong");
             feedback = fb;
             speech = right ? Pick("아, 이제 알겠어요!", "그렇구나. 다음엔 안 틀릴 것 같아요.", "설명 듣고 나니 쉽네요.") : Pick("아… 다시 볼게요.", "헷갈렸네요. 해설 기억해 둘게요.");
             stage = Stage.Feedback;
@@ -205,6 +206,7 @@ namespace StockGame
                     if (C.problems.Count == 0) { GameRoot.I.Toast("과외 문제 목록이 비어 있어요 (GameConfig ▸ 알바 ▸ 과외)."); break; }
                     phase = Phase.Playing;
                     ResetRun();
+                    Game.I.MarkJobStart();
                     break;
                 case "back": if (phase == Phase.Intro) GameRoot.I.Go(ScreenId.Home); break;
                 case "done": GameRoot.I.AfterJob(); break;

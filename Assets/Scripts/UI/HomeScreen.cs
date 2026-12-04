@@ -360,8 +360,7 @@ namespace StockGame
                         if (c.Index < 0 || c.Index >= careKeys.Count) break;
                         if (careMode == "job") { string k = careKeys[c.Index]; careMode = null; StartJob(k); break; }
                         string err = careMode == "food" ? g.UseRecoveryItem(careKeys[c.Index]) : g.DoLifeAction(careKeys[c.Index]);
-                        if (err != null) root.Toast(err);
-                        else { g.Save(); careMode = null; }
+                        if (!root.Fail(err)) { g.Save(); careMode = null; }
                         break;
                     }
                 case "close_shop": shopOpen = false; break;
@@ -372,7 +371,7 @@ namespace StockGame
                         var it = ItemAt(c);
                         if (it == null) return;
                         string err = g.BuyItem(it.id);
-                        if (err != null) root.Toast(err);
+                        if (root.Fail(err)) { }
                         else if (!string.IsNullOrEmpty(it.purchaseLine)) root.Say(it.purchaseLine, "happy");
                         break;
                     }

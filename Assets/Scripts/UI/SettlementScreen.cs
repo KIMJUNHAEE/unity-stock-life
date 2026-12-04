@@ -199,6 +199,7 @@ namespace StockGame
             var root = GameRoot.I;
             var cfg = GameConfig.Instance;
             var res = g.FinalizeSettlement();
+            if (res.NewThemes.Count > 0) SoundManager.Play("unlock");
             foreach (var th in res.NewThemes)
             {
                 var t = cfg != null ? cfg.Theme(th) : null;
@@ -219,6 +220,7 @@ namespace StockGame
             var root = GameRoot.I;
             var cfg = GameConfig.Instance;
             var res = g.PrepareNight();
+            if (res.NewUnlocks.Count > 0) SoundManager.Play("unlock");   // 새 장면 해금 (이미 판정한 날은 비어 있어 다시 나지 않음)
             foreach (var id in res.NewUnlocks)
             {
                 if (id == res.CutsceneId) continue;

@@ -6,6 +6,7 @@ namespace StockGame
     /// 설정·테마. 참거짓/행동 opt:reactions, opt:skip_seen, opt:skip_default, opt:exact, opt:markers, opt:confirm (토글)
     /// 목록 speeds: ts_label, ts_selected / 행동 ts
     /// 목록 themes: th_name, th_desc, th_unlocked, th_active, th_can_apply, 색 th_top, th_bottom / 행동 th_apply
+    /// 소리 (ch = master·bgm·sfx): 글 vol_val:ch, vol_mute_label:ch, snd_note / 참거짓 vol_muted:ch, vol_can_down:ch, vol_can_up:ch / 행동 vol_down:ch, vol_up:ch, vol_mute:ch
     /// </summary>
     public class SettingsApp : UISource
     {
@@ -35,6 +36,9 @@ namespace StockGame
                 case "th_active": { var t = ThemeAt(c); return t != null && Palette.ActiveThemeKey() == t.key; }
                 case "th_can_apply": return Flag("th_unlocked", c) && !Flag("th_active", c);
             }
+            if (key.StartsWith("vol_muted:")) return SoundManager.Muted(key.Substring(10));
+            if (key.StartsWith("vol_can_down:")) return SoundManager.Channel(key.Substring(13)) > 0.001f;
+            if (key.StartsWith("vol_can_up:")) return SoundManager.Channel(key.Substring(11)) < 0.999f;
             return false;
         }
 
@@ -51,7 +55,15 @@ namespace StockGame
                         return Flag("th_unlocked", c) ? t.description : "잠김 · " + (string.IsNullOrEmpty(t.unlockHint) ? "조건 달성 시 해금" : t.unlockHint);
                     }
                 case "th_button": return Flag("th_active", c) ? "사용 중" : "적용";
+                case "snd_note":
+                    {
+                        int total, n = SoundManager.ConnectedCount(out total);
+                        return n == 0 ? "아직 연결된 음원이 없어요 (예약 " + total + "종). 음원을 넣으면 이 설정대로 들려요."
+                                      : "연결된 음원 " + n + " / " + total + "종";
+                    }
             }
+            if (key.StartsWith("vol_val:")) { string ch = key.Substring(8); return SoundManager.Muted(ch) ? "꺼짐" : Mathf.RoundToInt(SoundManager.Channel(ch) * 100) + "%"; }
+            if (key.StartsWith("vol_mute_label:")) return SoundManager.Muted(key.Substring(15)) ? "소리 켜기" : "음소거";
             return null;
         }
 
@@ -76,6 +88,7 @@ namespace StockGame
         {
             var g = Game.I;
             var st = g.Settings;
+            if (action.StartsWith("vol_")) { ActVolume(st, action); g.SaveMeta(); return; }
             switch (action)
             {
                 case "opt:reactions": st.Reactions = !st.Reactions; break;
@@ -94,6 +107,23 @@ namespace StockGame
                 default: return;
             }
             g.SaveMeta();
+        }
+
+        static void ActVolume(SettingsData st, string action)
+        {
+            int colon = action.IndexOf(':');
+            if (colon < 0) return;
+            string op = action.Substring(0, colon), ch = action.Substring(colon + 1);
+            var cfg = GameConfig.Instance;
+            float step = cfg != null ? cfg.sound.volumeStep : 0.1f;
+            if (op == "vol_mute")
+            {
+                if (ch == "master") st.MasterMute = !st.MasterMute; else if (ch == "bgm") st.BgmMute = !st.BgmMute; else st.SfxMute = !st.SfxMute;
+                return;
+            }
+            float v = SoundManager.Channel(ch) + (op == "vol_up" ? step : -step);
+            v = Mathf.Clamp01(Mathf.Round(v * 100f) / 100f);
+            if (ch == "master") st.MasterVolume = v; else if (ch == "bgm") st.BgmVolume = v; else st.SfxVolume = v;
         }
     }
 }

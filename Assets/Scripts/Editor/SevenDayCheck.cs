@@ -11,7 +11,7 @@ namespace StockGame.EditorTools
     /// docs/플레이 밸런스 및 진행 설계.md 의 "현재 MVP로 7일 플레이 확인"을 실제 게임 로직(Game API)으로 돌리는 점검 도구.
     /// 플레이 모드에서 실행한다. 시작 전에 저장 폴더를 통째로 백업하고, 끝나면 원래 파일로 되돌린 뒤 갤러리를 다시 읽는다.
     /// 화면 클릭 대신 Game 의 공개 함수로 진행하므로 UI 배치·조작감은 따로 확인해야 한다.
-    /// 결과: docs/previews/seven_day_check_v001.json · .md
+    /// 결과: docs/previews/seven_day_check_&lt;일자&gt;_v&lt;NNN&gt;.json · .md (증거 ID EV-LOGIC-7D-NNN, 과거 버전은 덮어쓰지 않음)
     /// </summary>
     public static class SevenDayCheck
     {
@@ -55,6 +55,8 @@ namespace StockGame.EditorTools
             TestSaveSandbox.Begin();
             var before = g.S;
             var list = new List<Scenario>();
+            bool logWas = Game.PlayLogEnabled;
+            Game.PlayLogEnabled = false;   // 자동 진행은 직접 플레이 기록에 남기지 않는다
             try
             {
                 list.Add(Watch(g));
@@ -66,15 +68,20 @@ namespace StockGame.EditorTools
             {
                 g.S = before;
                 g.LoadMeta();
+                Game.PlayLogEnabled = logWas;
             }
-            string root = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
-            Directory.CreateDirectory(Path.Combine(root, "docs/previews"));
-            File.WriteAllText(Path.Combine(root, "docs/previews/seven_day_check_v001.json"), MiniJson.Serialize(ToTree(list), true) + "\n", new UTF8Encoding(false));
-            string md = ToMarkdown(list);
-            File.WriteAllText(Path.Combine(root, "docs/previews/seven_day_check_v001.md"), md, new UTF8Encoding(false));
+            int version;
+            string bas = ReportFiles.NextBase("seven_day_check", out version);
+            var tree = new Dictionary<string, object>
+            {
+                { "version", version }, { "evidence_id", "EV-LOGIC-7D-" + version.ToString("000") },
+                { "config_sha256", ReportFiles.ConfigSha256() }, { "scenarios", ToTree(list) },
+            };
+            ReportFiles.Write(bas + ".json", MiniJson.Serialize(tree, true) + "\n");
+            ReportFiles.Write(bas + ".md", ToMarkdown(list, version, bas));
             int pass = 0, fail = 0;
             foreach (var s in list) { pass += s.Pass; fail += s.Fail; }
-            return "7일 점검 완료: 통과 " + pass + " · 실패 " + fail + " (docs/previews/seven_day_check_v001.md)";
+            return "7일 점검 완료: 통과 " + pass + " · 실패 " + fail + " (" + ReportFiles.Rel(bas + ".md") + ")";
         }
 
         // ───────────── 하루 진행 ─────────────
@@ -316,12 +323,14 @@ namespace StockGame.EditorTools
             return res;
         }
 
-        static string ToMarkdown(List<Scenario> list)
+        static string ToMarkdown(List<Scenario> list, int version, string bas)
         {
             var sb = new StringBuilder();
-            sb.AppendLine("# 7일 플레이 점검 결과 v001");
-            sb.AppendLine();
-            sb.AppendLine("생성: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm") + " · Unity " + Application.unityVersion + " · 도구: Assets/Scripts/Editor/SevenDayCheck.cs (메뉴 StockGame ▸ 검증 ▸ 7일 플레이 점검)");
+            var seeds = new List<string>();
+            foreach (var s in list) seeds.Add(s.Name + " " + s.Seed);
+            sb.Append(ReportFiles.Header("7일 플레이 점검 결과", "Game API 로직 7일 (관망·혼합·저자금·불변식), 편의점 기본급 60,000원 주입, 화면·손 조작 제외",
+                version, bas, "EV-LOGIC-7D-" + version.ToString("000"), "AC-001 일부 · AC-002 · AC-004 · AC-012 일부 (이 수치만으로 AC 전체 통과로 표시하지 않음)",
+                string.Join(" · ", seeds.ToArray()), "Assets/Scripts/Editor/SevenDayCheck.cs (메뉴 StockGame ▸ 검증 ▸ 7일 플레이 점검)"));
             sb.AppendLine();
             sb.AppendLine("실제 게임 로직(Game API)으로 진행했다. 화면 클릭·UI 배치·읽는 시간은 포함하지 않는다. 근무는 기본급 60,000원만 넣고 손님 보너스는 제외했다. '주입'은 검증할 상황을 만들기 위해 상태를 직접 바꾼 단계다. 실제 저장 폴더는 읽기만 하고, 점검은 저장 복사본(saves_test_sandbox)에서 진행했다. 각 시나리오는 갤러리 기록이 없는 첫 회차 기준이다.");
             foreach (var s in list)

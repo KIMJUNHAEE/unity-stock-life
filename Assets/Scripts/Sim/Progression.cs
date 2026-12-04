@@ -103,6 +103,8 @@ namespace StockGame
             if (S.Today.Settled) return res;
             S.Today.Settled = true;
             S.Today.EndedEarly = S.Today.TradingStarted && S.CurrentTick < S.SessionEnd;
+            LogSessionClose();
+            if (S.Today.TradingStarted) Sfx("market_close");   // 결산 확정 때 하루 한 번
             S.Today.EndInvestable = InvestableAssets();
             S.Today.EndNetFinancial = NetFinancialAssets();
             S.Today.EndLifeProgress = LifeProgress();
@@ -402,7 +404,9 @@ namespace StockGame
             S.Today.FurnitureSpent += price;
             S.CumulativeFurnitureSpent += price;
             if (price > 0) HappyFurniture();
+            S.Today.LogPurchases.Add(J.S(item, "name", id));
             React("buy_furniture");
+            Sfx("unlock");
             Save();
             return null;
         }

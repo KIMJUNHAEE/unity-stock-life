@@ -4,6 +4,23 @@
 
 현재 MVP에 필요한 이미지 슬롯을 기준으로 제작했다. 모든 이미지의 원본·요청 크기·실제 크기·프롬프트·참조·해시는 각 ThirdParty/Generated/ART-xxxx/provenance.json에 보관한다. 원본을 늘려 목표 해상도로 표시하지 않는다.
 
+이 문서는 2026-11-25 제작분의 역사 목록이다. 현재 전체 에셋 수나 최신 미구현 목록으로 사용하지 않는다. 보완일은 2026-12-04이며, 현재 실행 가격은 [기준 문서](현재%20구현%20기준%20및%20검증%20계획.md), 최신 제작물은 [리소스 관리대장](리소스%20관리대장.md)을 따른다.
+
+## 2026-12-04 현재 연결과 교체 이력
+
+GameConfig의 Sprite GUID와 `.meta`를 대조했다. 연결 상태는 현재 직렬화 참조 기준이며 실제 화면 표시·최종 외형 승인·출시 권리 확인과 별개다. 아래 대응이 과거 v001 목록보다 우선한다.
+
+| 항목 | 현재 설정 | 현재 파일·등록 ID | 이전 버전·처리 |
+| --- | --- | --- | --- |
+| 집 낮 | shop.roomDay | bg_home_stage01_day_v002.png · ART-0082 | ART-0008 v001은 원본·이력 보관 |
+| 집 밤 | shop.roomNight | bg_home_stage01_night_v002.png · ART-0084 | 공용 컷신의 밤 배경 ART-0012와 용도가 다름 |
+| 뉴스 로고 | names.sites.news.logo | ui_site_news_logo_v001.png · ART-0080, 게임용 512×512 | 사이트 이름 텍스트와 이미지 함께 사용 |
+| 커뮤니티 로고 | names.sites.community.logo | ui_site_community_logo_v001.png · ART-0081, 게임용 512×512 | v001 당시 '이미지 미사용'은 과거 상태 |
+| 쿠션 의자 | shop.items chair_cushion.image | prop_chair_cushion_v002.png · ART-0048 | ART-0030 v001 교체 보관 |
+| 인체공학 의자 | shop.items chair_ergonomic.image | prop_chair_ergo_v002.png · ART-0049 | ART-0031 v001 교체 보관 |
+
+ART ID는 파일·제작 이력의 식별자, furn_chair_*는 논리적 이미지 용도다. 같은 용도의 버전이 키를 공유해도 ART ID와 실제 참조 파일로 구분한다. 문서 정리를 위해 실행 키·파일명·GUID를 바꾸지 않는다. 512는 현재 게임용 로고 크기이며 생성 원본 1254×1254와 구분한다.
+
 ## 인물
 
 | 인물 | 나이·역할 | 시트 |
@@ -89,9 +106,9 @@
 - [방·편의점·바탕화면](previews/mvp_backgrounds_contact_v001.png)
 - [정확한 생성 요청 목록](../tools/mvp_art_jobs.json)
 
-## 이번 범위에서 제외한 것
+## v001 아트 제작 당시 제외한 것 (이력)
 
-기존 assets.json의 site_news_logo·site_community_logo는 현재 uGUI에서 이미지 슬롯으로 사용하지 않아 사이트 이름을 실제 UI 텍스트로 유지한다. 비활성 선물 장면 CS_liquidation도 이번 제작 대상에 포함하지 않았다. 점장·동료 만남, 투자 복기, 거래 연장, 생활 진척 통계는 이번 아트 작업으로 구현 완료 처리하지 않는다.
+v001 제작 당시 사이트 로고 이미지는 연결하지 않았다. 2026-12-04에는 ART-0080·0081 게임용 512×512 로고를 names.sites의 Sprite로 연결하고 이름 텍스트를 함께 표시한다. 비활성 선물 장면 CS_liquidation도 이번 제작 대상에 포함하지 않았다. 점장·동료 만남, 투자 복기, 거래 연장, 생활 진척 통계는 이번 아트 작업으로 구현 완료 처리하지 않는다.
 
 ## Unity 화면 확인 결과
 
@@ -105,3 +122,7 @@ Unity 6000.3.29f1 컴파일·Sprite 연결 검증과 플레이 모드 화면 점
 - [바탕화면](previews/mvp_desktop_v001.png)
 - [공용 무대 컷신](previews/mvp_cutscene_v001.png)
 - [검증 수치](previews/mvp_art_validation.json)
+
+## 결정·반영 기록
+
+- [2026-12-04] v001을 역사 목록으로 명시하고 집·로고·의자 현재 연결표 추가. 과거 생성 크기·파일·검증 기록은 보존.

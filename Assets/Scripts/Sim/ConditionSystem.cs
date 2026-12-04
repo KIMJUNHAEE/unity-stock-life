@@ -109,7 +109,10 @@ namespace StockGame
             S.Cash -= price;
             S.Today.ItemUses[key] = used + 1;
             double decay = Math.Pow(J.D(it, "repeat_decay", 1.0), used);
-            S.Condition = Math.Min(max, S.Condition + J.D(it, "restore", 0) * decay);
+            double before = S.Condition;
+            double raw = S.Condition + J.D(it, "restore", 0) * decay;
+            S.Condition = Math.Min(max, raw);
+            LogFood(key, J.S(it, "name", key), price, before, S.Condition, Math.Max(0, raw - max));
             int suppress = (int)Math.Round(J.D(it, "suppress_drain_ticks", 0) * decay);
             if (suppress > 0) S.DrainSuppressUntil = Math.Max(S.DrainSuppressUntil, S.CurrentTick) + suppress;
             int reduce = J.I(it, "reduce_drain_ticks", 0);
@@ -123,6 +126,7 @@ namespace StockGame
             double happy = J.D(it, "happiness", 0);
             if (happy != 0 && (!J.B(it, "happiness_first_only", false) || used == 0)) ChangeHappiness(happy, J.S(it, "name", key));
             React("use_" + key);
+            Sfx("ui_success");
             return null;
         }
     }

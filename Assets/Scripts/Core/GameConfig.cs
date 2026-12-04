@@ -18,6 +18,7 @@ namespace StockGame
         [Label("가구 카탈로그")] public ShopConfig shop = new ShopConfig();
         [Label("테마·색·앱")] public ThemeConfig theme = new ThemeConfig();
         [Label("가상 사이트·닉네임")] public NamesConfig names = new NamesConfig();
+        [Label("사운드 (SND 예약 슬롯)")] public SoundConfig sound = new SoundConfig();
 
         public static event Action Changed;
         static GameConfig instance;
@@ -415,6 +416,7 @@ namespace StockGame
     {
         [Label("data 파일 변경 확인 간격 (초)")] public float hotReloadPollSeconds = 1;
         [Label("F12 디버그 패널 허용", "출시 빌드에서는 끄기")] public bool debugPanel = true;
+        [Label("직접 플레이 일별 기록 남기기", "잠자리에 들 때 playlogs 폴더에 하루 기록 저장 (EV-MANUAL-7D-001용). 출시 빌드에서는 끄기")] public bool playLog = true;
     }
 
     // ───────────────────────── 알바 ─────────────────────────
@@ -878,5 +880,37 @@ namespace StockGame
         [Label("사이트")] public SitesCfg sites = new SitesCfg();
         [Label("뉴스 매체명")] public List<string> newsOutlets = new List<string>();
         [Label("커뮤니티 닉네임")] public List<string> nicknames = new List<string>();
+    }
+
+    // ───────────────────────── 사운드 ─────────────────────────
+
+    /// <summary>사운드 기획 SND-001~022 예약 슬롯 하나. 음원(clip)이 비어 있으면 아무 소리도 내지 않는다.</summary>
+    [Serializable] public class SoundSlotCfg
+    {
+        [Label("예약 ID", "사운드 기획의 SND 번호")] public string id;
+        [Label("이벤트 키", "코드가 부르는 이름")] public string key;
+        [Label("배경음인가")] public bool bgm;
+        [Label("음원", "비어 있으면 무음. 채택한 파일만 Assets/Audio/ 에 두고 연결")] public AudioClip clip;
+        [Label("슬롯 볼륨"), Range(0, 1)] public float volume = 1f;
+        [Label("같은 소리 최소 간격 (초)", "연타·몰림 제한. 새 글 알림은 길게 잡아 묶어서 알림")] public float minInterval = 0.08f;
+        [Label("용도 메모")] public string note;
+    }
+
+    [Serializable] public class SoundConfig
+    {
+        [Label("전체 볼륨 기본값"), Range(0, 1)] public float masterDefault = 0.8f;
+        [Label("배경음 볼륨 기본값"), Range(0, 1)] public float bgmDefault = 0.6f;
+        [Label("효과음 볼륨 기본값"), Range(0, 1)] public float sfxDefault = 0.8f;
+        [Label("설정 볼륨 한 칸"), Range(0.05f, 0.5f)] public float volumeStep = 0.1f;
+        [Label("배경음 전환 시간 (초)")] public float bgmFadeSeconds = 0.6f;
+        [Label("동시에 나는 효과음 최대 개수")] public int maxVoices = 6;
+        [Label("창이 비활성일 때 소리 끄기")] public bool muteWhenUnfocused = true;
+        [Label("SND 슬롯 22종")] public List<SoundSlotCfg> slots = new List<SoundSlotCfg>();
+
+        public SoundSlotCfg Slot(string key)
+        {
+            foreach (var s in slots) if (s != null && s.key == key) return s;
+            return null;
+        }
     }
 }

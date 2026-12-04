@@ -53,6 +53,7 @@ namespace StockGame
             if (action == "reload") { root.ReloadAll(); return; }
             if (action == "close") { gameObject.SetActive(false); return; }
             if (S == null) return;
+            g.MarkDebugUsed();   // 직접 플레이 기록에 「디버그 패널 사용」으로 표시
             switch (action)
             {
                 case "cash_100k": S.Cash += 100000; break;

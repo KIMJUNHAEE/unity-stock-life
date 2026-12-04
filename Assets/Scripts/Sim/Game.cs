@@ -143,6 +143,7 @@ namespace StockGame
         {
             if (S.Phase != "night") return;
             if (!S.Today.NightPrepared) PrepareNight();
+            ExportPlayLog();
             S.Condition = Math.Min(Cfg.D("balance", "condition.max_value", 100), Cfg.D("balance", "condition.sleep_restore", 100));
             S.DrainSuppressUntil = 0;
             S.DrainReduceUntil = 0;

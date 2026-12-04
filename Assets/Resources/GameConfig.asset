@@ -384,6 +384,7 @@ MonoBehaviour:
     dev:
       hotReloadPollSeconds: 1
       debugPanel: 1
+      playLog: 1
   job:
     howto: "\uC190\uB2D8\uC774 \uC62C\uB824\uB454 \uC0C1\uD488\uC744 \uB20C\uB7EC
       \uC2A4\uCE94\uD558\uC138\uC694. \uBAA8\uB450 \uCC0D\uC73C\uBA74 \uC190\uB2D8\uC774
@@ -3127,3 +3128,173 @@ MonoBehaviour:
     - "\uBCF5\uC2B5\uD558\uB294\uAC1C\uBBF8"
     - "\uADF8\uB798\uD504\uB355\uD6C4"
     - "\uD3C9\uB2E8\uAD00\uB9AC\uC911"
+  sound:
+    masterDefault: 0.8
+    bgmDefault: 0.6
+    sfxDefault: 0.8
+    volumeStep: 0.1
+    bgmFadeSeconds: 0.6
+    maxVoices: 6
+    muteWhenUnfocused: 1
+    slots:
+    - id: SND-001
+      key: bgm_home
+      bgm: 1
+      clip: {fileID: 0}
+      volume: 1
+      minInterval: 0.08
+      note: "\uC9D1\xB7\uC800\uB141 \uC900\uBE44\xB7\uC0DD\uD65C \uBC30\uACBD\uC74C
+        (\uACB0\uC0B0 \uC804 \uC9D1 \uD654\uBA74 \uD3EC\uD568)"
+    - id: SND-002
+      key: bgm_job
+      bgm: 1
+      clip: {fileID: 0}
+      volume: 1
+      minInterval: 0.08
+      note: "\uC54C\uBC14 7\uC885 \uACF5\uC6A9 \uBC30\uACBD\uC74C"
+    - id: SND-003
+      key: bgm_market
+      bgm: 1
+      clip: {fileID: 0}
+      volume: 1
+      minInterval: 0.08
+      note: "\uC7A5\uC911\xB7\uACB0\uC0B0\xB7\uBC24 \uC7A5\uBA74 \uBC30\uACBD\uC74C,
+        \uB0AE\uAC8C"
+    - id: SND-004
+      key: ui_click
+      bgm: 0
+      clip: {fileID: 0}
+      volume: 1
+      minInterval: 0.06
+      note: "\uC77C\uBC18 \uBC84\uD2BC \uC120\uD0DD"
+    - id: SND-005
+      key: ui_open
+      bgm: 0
+      clip: {fileID: 0}
+      volume: 1
+      minInterval: 0.12
+      note: "\uC571\xB7\uD328\uB110\xB7\uD655\uC778 \uCC3D \uC5F4\uAE30"
+    - id: SND-006
+      key: ui_close
+      bgm: 0
+      clip: {fileID: 0}
+      volume: 1
+      minInterval: 0.12
+      note: "\uB2EB\uAE30\xB7\uCDE8\uC18C"
+    - id: SND-007
+      key: ui_invalid
+      bgm: 0
+      clip: {fileID: 0}
+      volume: 1
+      minInterval: 0.25
+      note: "\uD5C8\uC6A9\uB418\uC9C0 \uC54A\uB294 \uC785\uB825 (\uC2E4\uD328 \uC0AC\uC720
+        \uC54C\uB9BC\uACFC \uD568\uAED8)"
+    - id: SND-008
+      key: ui_success
+      bgm: 0
+      clip: {fileID: 0}
+      volume: 1
+      minInterval: 0.15
+      note: "\uD589\uB3D9\xB7\uACFC\uC81C \uC131\uACF5, \uC54C\uBC14 \uACF5\uC6A9"
+    - id: SND-009
+      key: job_wrong
+      bgm: 0
+      clip: {fileID: 0}
+      volume: 1
+      minInterval: 0.25
+      note: "\uC54C\uBC14 \uC624\uB2F5\xB7\uB204\uB77D"
+    - id: SND-010
+      key: feed_new
+      bgm: 0
+      clip: {fileID: 0}
+      volume: 1
+      minInterval: 2.5
+      note: "\uC0C8 \uACF5\uAC1C \uAE00 \uC54C\uB9BC, \uAC04\uACA9 \uC548\uC758 \uAE00\uC740
+        \uBB36\uC5B4\uC11C \uD55C \uBC88"
+    - id: SND-011
+      key: unlock
+      bgm: 0
+      clip: {fileID: 0}
+      volume: 1
+      minInterval: 1
+      note: "\uAC00\uAD6C \uAD6C\uB9E4\xB7\uC0C8 \uC7A5\uBA74\xB7\uD14C\uB9C8 \uD574\uAE08"
+    - id: SND-012
+      key: job_store_scan
+      bgm: 0
+      clip: {fileID: 0}
+      volume: 1
+      minInterval: 0.05
+      note: "\uD3B8\uC758\uC810 \uBC14\uCF54\uB4DC \uC2A4\uCE94"
+    - id: SND-013
+      key: job_construction_warn
+      bgm: 0
+      clip: {fileID: 0}
+      volume: 1
+      minInterval: 0.3
+      note: "\uACF5\uC0AC\uC7A5 \uD718\uCCAD\uC784 \uB9C9\uB300\uAC00 \uB098\uD0C0\uB0A0
+        \uB54C"
+    - id: SND-014
+      key: job_delivery_arrive
+      bgm: 0
+      clip: {fileID: 0}
+      volume: 1
+      minInterval: 0.3
+      note: "\uBC30\uB2EC \uBAA9\uC801\uC9C0 \uCC98\uB9AC"
+    - id: SND-015
+      key: job_tutor_submit
+      bgm: 0
+      clip: {fileID: 0}
+      volume: 1
+      minInterval: 0.3
+      note: "\uACFC\uC678 \uD655\uC778 \uBB38\uC81C \uC815\uB2F5 \uC81C\uCD9C"
+    - id: SND-016
+      key: job_cafe_ingredient
+      bgm: 0
+      clip: {fileID: 0}
+      volume: 1
+      minInterval: 0.05
+      note: "\uCE74\uD398 \uC7AC\uB8CC \uB123\uAE30"
+    - id: SND-017
+      key: job_office_submit
+      bgm: 0
+      clip: {fileID: 0}
+      volume: 1
+      minInterval: 0.2
+      note: "\uC0AC\uBB34\uBCF4\uC870 \uBB38\uC11C \uC815\uD655\uD788 \uC81C\uCD9C"
+    - id: SND-018
+      key: job_warehouse_drop
+      bgm: 0
+      clip: {fileID: 0}
+      volume: 1
+      minInterval: 0.08
+      note: "\uBB3C\uB958\uC13C\uD130 \uC0C1\uC790\uB97C \uB9DE\uB294 \uAD6C\uC5ED\uC5D0"
+    - id: SND-019
+      key: trade_buy
+      bgm: 0
+      clip: {fileID: 0}
+      volume: 1
+      minInterval: 0.15
+      note: "\uB9E4\uC218 \uCCB4\uACB0 \uD655\uC815 \uB4A4"
+    - id: SND-020
+      key: trade_sell
+      bgm: 0
+      clip: {fileID: 0}
+      volume: 1
+      minInterval: 0.15
+      note: "\uB9E4\uB3C4 \uCCB4\uACB0 \uD655\uC815 \uB4A4 (\uC190\uC775\uACFC \uBB34\uAD00\uD55C
+        \uAC19\uC740 \uD1A4)"
+    - id: SND-021
+      key: market_open
+      bgm: 0
+      clip: {fileID: 0}
+      volume: 1
+      minInterval: 1
+      note: "\uC624\uB298 \uAC70\uB798 \uC2DC\uC791 \uD655\uC815"
+    - id: SND-022
+      key: market_close
+      bgm: 0
+      clip: {fileID: 0}
+      volume: 1
+      minInterval: 1
+      note: "\uC7A5 \uB9C8\uAC10\xB7\uC870\uAE30 \uC885\uB8CC \uACB0\uC0B0 \uD655\uC815
+        (\uD558\uB8E8 1\uD68C)"

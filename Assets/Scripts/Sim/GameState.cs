@@ -205,19 +205,33 @@ namespace StockGame
         public Dictionary<string, double> HappyMarks = new Dictionary<string, double>();
         public bool HappyProfitApplied, HappyCondEmptyApplied, HappyExtensionApplied, HappyRestApplied, HappyFurnitureApplied, HappyMealJudged;
         public List<string> HappyLog = new List<string>();
-        public string MealKind;
+        public string MealKind;                     // 오늘 먹은 기본 식사 (비면 결식)
         public string JobKind;                      // 오늘 한 알바 (JobKinds 중 하나)
         public long JobBonus;                       // 실제 성과 보너스
         public long JobBonusCap;                    // 그 근무의 보너스 상한
         public string JobMistake;                   // 확인된 실수 종류 (payment/change/drop/late/wrong/missort), 없으면 null
         public double JobEndCondition = -1;         // 근무 직후 컨디션
         public bool JobSnapPlayed;                  // 오늘 퇴근 장면 재생함
-        public bool JobQuit;                        // 중도 포기 (수입 0, 완료 횟수 제외)                     // 오늘 먹은 기본 식사 (비면 결식)
+        public bool JobQuit;                        // 중도 포기 (수입 0, 완료 횟수 제외)
         public string LifeAction;                   // 오늘 한 생활 행동 (산책·휴식·취미)
         /// <summary>잠자리 판정(결식·밤 장면 선택)을 마쳤는지. 불러오기로 벌점·해금이 중복되지 않게 한다.</summary>
         public bool NightPrepared;
         public string NightStoryMilestone;
         public bool NightCutsceneIsNew;
+
+        // ── 직접 플레이 기록 (현재 구현 기준 및 검증 계획: EV-MANUAL-7D-001 일별 필수 열) ──
+        public double LogJobSeconds = -1;           // 근무 시작 버튼부터 결과까지 실제 초 (모달로 멈춘 시간 포함)
+        public double LogReadSeconds;               // 저녁 동안 브라우저(뉴스·커뮤니티)가 앞에 있던 실제 초
+        public double LogTradeSeconds;              // 저녁 동안 증권 앱이 앞에 있던 실제 초
+        public double LogPausedSeconds;             // 장중 수동 정지로 멈춰 있던 실제 초
+        public List<string> LogFood = new List<string>();      // 음식 사용: 종류·시장 분·비용·회복 전후·버려진 회복량
+        public double LogWastedRestore;             // 상한에 막혀 버려진 회복량 합계
+        public List<string> LogBlinks = new List<string>();    // 눈 감김: 시각·배속·실제 초·가려진 시장 분
+        public List<string> LogPurchases = new List<string>(); // 구매한 가구
+        public int LogSessionEndMinute = -1;        // 장 종료(결산 확정) 시장 분
+        public double LogCloseCondition = -1;       // 장 종료 시 컨디션
+        public int LogAutoTicks;                    // 디버그 강제 진행으로 넘긴 시장 분 (자동 진행 구간 표시)
+        public bool LogDebugUsed;                   // F12 디버그 패널 행동을 쓴 날
     }
 
     /// <summary>한 회차의 전체 진행 상태. 그대로 저장 파일이 된다.</summary>
@@ -334,5 +348,12 @@ namespace StockGame
         public float TextSpeed = 1f;
         public bool ShowNewsMarkers = true;
         public bool OrderConfirm = false;
+        // 사운드 (사운드 기획: 전체·배경음·효과음 볼륨과 음소거 분리). 음수는 아직 정하지 않음 → GameConfig 기본값
+        public float MasterVolume = -1f;
+        public float BgmVolume = -1f;
+        public float SfxVolume = -1f;
+        public bool MasterMute;
+        public bool BgmMute;
+        public bool SfxMute;
     }
 }

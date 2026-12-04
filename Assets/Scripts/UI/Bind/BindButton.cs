@@ -19,7 +19,20 @@ namespace StockGame
 
         void OnClick()
         {
-            if (Src != null && !string.IsNullOrEmpty(action)) Src.Act(action, Context);
+            if (Src == null || string.IsNullOrEmpty(action)) return;
+            UiSound(action);
+            Src.Act(action, Context);
+        }
+
+        /// <summary>행동 이름으로 공용 UI 소리를 고른다 (열기 SND-005 · 닫기 SND-006 · 그 밖 선택 SND-004).
+        /// 행동이 더 구체적인 소리(성공·실패·알바 판정)를 내면 같은 프레임의 선택음은 생략된다.</summary>
+        static void UiSound(string a)
+        {
+            if (a.StartsWith("open") || a == "menu" || a == "settings" || a == "condition" || a == "pause_settings" || a == "schedule" || a.EndsWith("_open"))
+                SoundManager.Play("ui_open");
+            else if (a == "close" || a == "back" || a == "cancel" || a == "minimize" || a.EndsWith("_close") || a.StartsWith("close"))
+                SoundManager.Play("ui_close");
+            else SoundManager.Click();
         }
 
         void LateUpdate()

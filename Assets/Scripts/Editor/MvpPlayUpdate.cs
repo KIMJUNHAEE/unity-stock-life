@@ -55,6 +55,8 @@ namespace StockGame.EditorTools
             if (UIBuilder.AddOfficeScreen(t, gr, cfg.job.office)) log.Add("알바: 사무보조 화면");
             if (UIBuilder.AddCafeScreen(t, gr, cfg.job.cafe)) log.Add("알바: 카페 화면");
             if (UIBuilder.AddWarehouseScreen(t, gr, cfg.job.warehouse)) log.Add("알바: 물류센터 화면");
+            var settingsApp = t.GetComponentsInChildren<SettingsApp>(true);
+            if (settingsApp.Length > 0 && UIBuilder.AddSoundSettings(settingsApp[0].transform.Find("Options"))) log.Add("설정: 소리 볼륨·음소거");
             var jobLabel = t.Find("Screen_Home") != null ? FindChildDeep(t.Find("Screen_Home"), "Btn_Job/Label") : null;
             var jl = jobLabel != null ? jobLabel.GetComponent<UnityEngine.UI.Text>() : null;
             if (jl != null && jl.text.StartsWith("편의점 출근")) { Undo.RecordObject(jl, "label"); jl.text = "아침 알바 하러 가기"; }
@@ -160,6 +162,7 @@ namespace StockGame.EditorTools
             changed |= EnsureDailyPlay(cfg, log);
             changed |= EnsurePartTimeJobs(cfg, log);
             changed |= EnsureSevenJobs(cfg, log);
+            changed |= EnsureSoundSlots(cfg, log);
             changed |= EnsureHappinessContent(cfg, log);
             changed |= EnsureBrowseTutorial(cfg, log);
             changed |= UpgradeLineImage(cfg, FirstGoalB, "cg_first_goal_b_sticker_v001", "cg_first_goal_b_sticker_v002", log);
@@ -598,6 +601,52 @@ namespace StockGame.EditorTools
         }
 
         /// <summary>알바 7종: 카페 재료·메뉴, 새 알바 그림, 퇴근 장면(SCN_JOB) 대사와 갤러리 장면.</summary>
+        /// <summary>사운드 기획 SND-001~022 예약 슬롯. 음원은 넣지 않는다 (파일 선정·권리 확인 전). 있는 슬롯은 건드리지 않는다.</summary>
+        static bool EnsureSoundSlots(GameConfig cfg, List<string> log)
+        {
+            if (cfg.sound == null) cfg.sound = new SoundConfig();
+            string[,] defs =
+            {
+                { "SND-001", "bgm_home", "1", "0.08", "집·저녁 준비·생활 배경음 (결산 전 집 화면 포함)" },
+                { "SND-002", "bgm_job", "1", "0.08", "알바 7종 공용 배경음" },
+                { "SND-003", "bgm_market", "1", "0.08", "장중·결산·밤 장면 배경음, 낮게" },
+                { "SND-004", "ui_click", "0", "0.06", "일반 버튼 선택" },
+                { "SND-005", "ui_open", "0", "0.12", "앱·패널·확인 창 열기" },
+                { "SND-006", "ui_close", "0", "0.12", "닫기·취소" },
+                { "SND-007", "ui_invalid", "0", "0.25", "허용되지 않는 입력 (실패 사유 알림과 함께)" },
+                { "SND-008", "ui_success", "0", "0.15", "행동·과제 성공, 알바 공용" },
+                { "SND-009", "job_wrong", "0", "0.25", "알바 오답·누락" },
+                { "SND-010", "feed_new", "0", "2.5", "새 공개 글 알림, 간격 안의 글은 묶어서 한 번" },
+                { "SND-011", "unlock", "0", "1.0", "가구 구매·새 장면·테마 해금" },
+                { "SND-012", "job_store_scan", "0", "0.05", "편의점 바코드 스캔" },
+                { "SND-013", "job_construction_warn", "0", "0.3", "공사장 휘청임 막대가 나타날 때" },
+                { "SND-014", "job_delivery_arrive", "0", "0.3", "배달 목적지 처리" },
+                { "SND-015", "job_tutor_submit", "0", "0.3", "과외 확인 문제 정답 제출" },
+                { "SND-016", "job_cafe_ingredient", "0", "0.05", "카페 재료 넣기" },
+                { "SND-017", "job_office_submit", "0", "0.2", "사무보조 문서 정확히 제출" },
+                { "SND-018", "job_warehouse_drop", "0", "0.08", "물류센터 상자를 맞는 구역에" },
+                { "SND-019", "trade_buy", "0", "0.15", "매수 체결 확정 뒤" },
+                { "SND-020", "trade_sell", "0", "0.15", "매도 체결 확정 뒤 (손익과 무관한 같은 톤)" },
+                { "SND-021", "market_open", "0", "1.0", "오늘 거래 시작 확정" },
+                { "SND-022", "market_close", "0", "1.0", "장 마감·조기 종료 결산 확정 (하루 1회)" },
+            };
+            int added = 0;
+            for (int i = 0; i < defs.GetLength(0); i++)
+            {
+                bool has = false;
+                foreach (var sl in cfg.sound.slots) if (sl != null && sl.id == defs[i, 0]) has = true;
+                if (has) continue;
+                cfg.sound.slots.Add(new SoundSlotCfg
+                {
+                    id = defs[i, 0], key = defs[i, 1], bgm = defs[i, 2] == "1", clip = null, volume = 1f,
+                    minInterval = float.Parse(defs[i, 3], System.Globalization.CultureInfo.InvariantCulture), note = defs[i, 4]
+                });
+                added++;
+            }
+            if (added > 0) log.Add("사운드: SND 예약 슬롯 " + added + "종 (음원 없음)");
+            return added > 0;
+        }
+
         static bool EnsureSevenJobs(GameConfig cfg, List<string> log)
         {
             bool changed = false;

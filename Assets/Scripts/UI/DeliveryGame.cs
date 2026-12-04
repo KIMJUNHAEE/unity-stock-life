@@ -309,7 +309,7 @@ namespace StockGame
                 else { o.State = OrderState.Late; late++; bonus += C.lateBonus; }
                 done++;
             }
-            if (done > 0) Hint(DestNames[dest] + "에 " + done + "건 배달!");
+            if (done > 0) { SoundManager.Play("job_delivery_arrive"); Hint(DestNames[dest] + "에 " + done + "건 배달!"); }   // 정시·지각은 글과 표시로 구분
         }
 
         void Finish(bool finished)
@@ -446,6 +446,7 @@ namespace StockGame
                     if (phase != Phase.Intro) break;
                     ResetRun();
                     phase = Phase.Playing;
+                    Game.I.MarkJobStart();
                     break;
                 case "back": if (phase == Phase.Intro) GameRoot.I.Go(ScreenId.Home); break;
                 case "done": GameRoot.I.AfterJob(); break;

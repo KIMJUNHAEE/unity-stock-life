@@ -101,7 +101,9 @@ namespace StockGame
             game.LoadMeta();
             game.OnToast += Toast;
             game.OnReaction += OnReaction;
-            game.OnBlink += d => { BlinkDuration = d; BlinkTimer = d; };
+            game.OnBlink += d => { BlinkDuration = d; BlinkTimer = d; game.LogBlinkStart(d, MarketSpeed()); };
+            Game.PlayLogEnabled = true;   // 직접 플레이 일별 기록 (GameConfig ▸ 개발 ▸ 직접 플레이 일별 기록)
+            if (GetComponent<SoundManager>() == null) gameObject.AddComponent<SoundManager>();
 
             if (GameConfig.Instance == null) Toast("Assets/Resources/GameConfig.asset 이 없습니다. StockGame ▸ 설정 에셋 만들기를 실행하세요.");
             foreach (var err in store.Errors()) Toast("[데이터 오류] " + err);
@@ -116,7 +118,7 @@ namespace StockGame
 
         void OnDestroy() { GameConfig.Changed -= OnGameConfigChanged; }
 
-        void OnGameConfigChanged() { configDirty = true; }
+        void OnGameConfigChanged() { configDirty = true; Game.ResetConfigHash(); }
 
         void InjectGameConfig()
         {
@@ -154,9 +156,15 @@ namespace StockGame
                 if (Toasts[i].Value <= 0) Toasts.RemoveAt(i);
             }
             if (BubbleTimer > 0) BubbleTimer -= dt;
-            if (BlinkTimer > 0) BlinkTimer -= dt;
+            if (BlinkTimer > 0) { BlinkTimer -= dt; if (BlinkTimer <= 0) Game.I.LogBlinkEnd(); }
 
             var g = Game.I;
+            if (g.S != null && desktop != null)
+            {
+                bool clear = Screen == ScreenId.Desktop && modals.Count == 0 && !g.UserPaused;
+                g.LogRealtime(dt, Screen == ScreenId.Desktop, clear && desktop.Overlay == null && desktop.StockInFront,
+                    clear && desktop.Overlay == null && desktop.BrowserInFront, g.UserPaused && g.MarketOpenNow() && g.S.Today.TradingStarted);
+            }
             if (g.S != null && MarketShouldRun()) g.Advance(dt, MarketSpeed());
             if (g.S != null && Screen != ScreenId.Title) g.CheckGuideProgress();
 
@@ -226,6 +234,7 @@ namespace StockGame
             Set(settlement, id == ScreenId.Settlement);
             Set(story, id == ScreenId.Story);
             Set(cutscene, id == ScreenId.Cutscene);
+            SoundManager.Bgm(SoundManager.BgmFor(id));
             if (id == ScreenId.Desktop && desktop != null) desktop.OnEnter();
             if (id == ScreenId.Home && home != null) home.OnEnter();
         }
@@ -254,7 +263,7 @@ namespace StockGame
                     e.Use();
                     break;
                 case KeyCode.Escape:
-                    if (modals.Count > 0) { modals.RemoveAt(modals.Count - 1); e.Use(); }
+                    if (modals.Count > 0) { modals.RemoveAt(modals.Count - 1); SoundManager.Play("ui_close"); e.Use(); }
                     else if (infoOverlay != null && infoOverlay.gameObject.activeSelf) { infoOverlay.gameObject.SetActive(false); e.Use(); }
                     break;
                 case KeyCode.Space:
@@ -289,6 +298,7 @@ namespace StockGame
             m.Buttons.AddRange(buttons);
             if (m.Buttons.Count == 0) m.Buttons.Add(new ModalButton("확인", true, null));
             modals.Add(m);
+            SoundManager.Play("ui_open");
             if (modalLayer != null) modalLayer.gameObject.SetActive(true);
             return m;
         }
@@ -304,12 +314,22 @@ namespace StockGame
             if (m == null || index < 0 || index >= m.Buttons.Count) return;
             modals.Remove(m);
             var b = m.Buttons[index];
+            if (!b.Primary && m.Buttons.Count > 1) SoundManager.Play("ui_close");
             if (b.OnClick != null) b.OnClick();
         }
 
         public void CloseAllModals() { modals.Clear(); }
 
         // ───────────────────────── 알림·반응 ─────────────────────────
+
+        /// <summary>규칙 함수가 돌려준 실패 사유를 알리고 「허용되지 않는 입력」 소리를 낸다. 실패였으면 참.</summary>
+        public bool Fail(string err)
+        {
+            if (string.IsNullOrEmpty(err)) return false;
+            Toast(err);
+            SoundManager.Play("ui_invalid");
+            return true;
+        }
 
         public void Toast(string msg)
         {

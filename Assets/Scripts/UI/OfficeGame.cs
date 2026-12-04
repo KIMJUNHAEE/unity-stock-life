@@ -153,6 +153,7 @@ namespace StockGame
             bool right = true;
             for (int i = 0; i < 4; i++) if (marks[i] != Cur.Wrong[i]) right = false;
             judged++;
+            SoundManager.Play(right ? "job_office_submit" : "job_wrong");
             if (right) { correct++; hint = "정확해요! +" + Fmt.Won(C.docBonus); }
             else
             {
@@ -256,7 +257,7 @@ namespace StockGame
         {
             switch (action)
             {
-                case "start": if (phase == Phase.Intro) { ResetRun(); phase = Phase.Playing; } break;
+                case "start": if (phase == Phase.Intro) { ResetRun(); phase = Phase.Playing; Game.I.MarkJobStart(); } break;
                 case "back": if (phase == Phase.Intro) GameRoot.I.Go(ScreenId.Home); break;
                 case "done": GameRoot.I.AfterJob(); break;
                 case "mark0": Mark(0); break;

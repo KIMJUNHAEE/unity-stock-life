@@ -69,7 +69,7 @@ namespace StockGame
         {
             if (phase != Phase.Playing || feedback || slots.Count >= 3) return;
             var ing = IngAt(i);
-            if (ing != null) slots.Add(ing.id);
+            if (ing != null) { slots.Add(ing.id); SoundManager.Play("job_cafe_ingredient"); }
         }
 
         public void Undo() { if (phase == Phase.Playing && !feedback && slots.Count > 0) slots.RemoveAt(slots.Count - 1); }
@@ -86,12 +86,14 @@ namespace StockGame
                 long add = inTime ? cfg.onTimeBonus : cfg.lateBonus;
                 bonus += add;
                 if (inTime) onTime++; else late++;
+                SoundManager.Play("ui_success");
                 hint = (inTime ? "완성! 제시간에 나갔어요 +" : "완성! 조금 늦었어요 +") + Fmt.Won(add);
                 feedbackT = cfg.rightFeedbackSeconds;
             }
             else
             {
                 wrong++;
+                SoundManager.Play("job_wrong");
                 hint = "순서가 달라요. 정답: " + Recipe(Menu);
                 feedbackT = cfg.wrongFeedbackSeconds + 0.7f;
             }
@@ -210,7 +212,7 @@ namespace StockGame
             if (action.StartsWith("ing")) { int i; if (int.TryParse(action.Substring(3), out i)) AddIngredient(i); return; }
             switch (action)
             {
-                case "start": if (phase == Phase.Intro) { ResetRun(); phase = Phase.Playing; } break;
+                case "start": if (phase == Phase.Intro) { ResetRun(); phase = Phase.Playing; Game.I.MarkJobStart(); } break;
                 case "back": if (phase == Phase.Intro) GameRoot.I.Go(ScreenId.Home); break;
                 case "done": GameRoot.I.AfterJob(); break;
                 case "undo": Undo(); break;

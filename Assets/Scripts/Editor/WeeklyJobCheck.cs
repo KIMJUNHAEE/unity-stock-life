@@ -10,7 +10,7 @@ namespace StockGame.EditorTools
     /// <summary>
     /// 알바 7종 주간 구인표 점검 (알바 7종 및 주간 선택 설계 5장). 실제 저장은 건드리지 않는다(테스트 샌드박스).
     /// ① 시드 300개 × 4주 구인표 규칙, ② 계획·잠금·기존 주 보존, ③ 실제 구인표를 따라 14일 진행(저소모만/고소모만) 급여·컨디션 기록.
-    /// 결과: docs/previews/weekly_job_check_v001.md
+    /// 결과: docs/previews/weekly_job_check_&lt;일자&gt;_v&lt;NNN&gt;.md (증거 ID EV-SCHEDULE-7-NNN, 과거 버전은 덮어쓰지 않음)
     /// </summary>
     public static class WeeklyJobCheck
     {
@@ -22,8 +22,20 @@ namespace StockGame.EditorTools
             if (!Application.isPlaying) throw new InvalidOperationException("플레이 모드에서 실행하세요.");
             TestSaveSandbox.Begin();
             var g = Game.I;
+            bool logWas = Game.PlayLogEnabled;
+            Game.PlayLogEnabled = false;   // 자동 진행은 직접 플레이 기록에 남기지 않는다
+            try { return RunInner(g); }
+            finally { Game.PlayLogEnabled = logWas; }
+        }
+
+        static string RunInner(Game g)
+        {
+            int version;
+            string bas = ReportFiles.NextBase("weekly_job_check", out version);
             var md = new StringBuilder();
-            md.AppendLine("# 알바 7종 주간 구인표 점검 v001");
+            md.Append(ReportFiles.Header("알바 7종 주간 구인표 점검", "구인표 생성 규칙(시드 300개 × 4주)·미리 고르기·잠금·기존 주 보존·구인표대로 14일 진행(투자 없음, 보너스 60% 가정)",
+                version, bas, "EV-SCHEDULE-7-" + version.ToString("000"), "AC-008 · AC-009 · AC-010 일부 (실제 성과 분포·손 조작은 미포함)",
+                "구인표 생성 시드 (1~300) × 104729 · 잠금·보존과 14일 진행 시드 7919", "Assets/Scripts/Editor/WeeklyJobCheck.cs (메뉴 StockGame ▸ 검증 ▸ 알바 7종 주간 구인표 점검)"));
             md.AppendLine();
             md.AppendLine("`StockGame ▸ 검증 ▸ 알바 7종 주간 구인표 점검`으로 만든 기록이다. 테스트 샌드박스에서 실행해 실제 저장은 바꾸지 않는다. 실제 손 조작 플레이를 대신하지 않는다.");
             md.AppendLine();
@@ -159,9 +171,8 @@ namespace StockGame.EditorTools
             md.Insert(0, "");
             string summary = "알바 7종 점검: 통과 " + pass + " · 실패 " + fail;
             md.AppendLine("**" + summary + "**");
-            string root = Directory.GetParent(Application.dataPath).FullName;
-            File.WriteAllText(Path.Combine(root, "docs/previews/weekly_job_check_v001.md"), md.ToString(), new UTF8Encoding(false));
-            return summary + " (docs/previews/weekly_job_check_v001.md)";
+            ReportFiles.Write(bas + ".md", md.ToString());
+            return summary + " (" + ReportFiles.Rel(bas + ".md") + ")";
         }
 
         static string Labels(Game g, int from, int to)

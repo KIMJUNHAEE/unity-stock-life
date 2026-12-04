@@ -75,6 +75,7 @@ namespace StockGame
             S.Today.FeesPaid += fee;
             HappyFee(fee);
             React(S.Today.TookLoan ? "buy_with_loan" : "buy");
+            Sfx("trade_buy");   // 실제 체결 뒤에만
             return null;
         }
 
@@ -119,6 +120,7 @@ namespace StockGame
             if (realized > 0) React(realized >= Cfg.L("dialogue", "thresholds.big_profit", 50000) ? "sell_big_profit" : "sell_profit");
             else if (realized < 0) React(-realized >= Cfg.L("dialogue", "thresholds.big_loss", 50000) ? "sell_big_loss" : "sell_loss");
             else React("sell_flat");
+            Sfx("trade_sell");   // 실제 체결 뒤에만, 손익과 무관한 같은 소리
             return null;
         }
 

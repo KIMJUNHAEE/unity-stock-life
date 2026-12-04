@@ -372,6 +372,7 @@ namespace StockGame
         public long CompleteJob(long pay, string kind, bool finished, long bonus, long bonusCap, string mistake)
         {
             if (S.Today.JobDone || S.Phase != "morning") return 0;
+            LogJobEnd();
             S.Today.JobBonus = bonus;
             S.Today.JobBonusCap = bonusCap;
             S.Today.JobMistake = mistake;

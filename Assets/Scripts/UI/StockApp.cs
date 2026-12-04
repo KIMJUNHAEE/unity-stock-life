@@ -226,7 +226,7 @@ namespace StockGame
             Action exec = () =>
             {
                 string err = buy ? g.Buy(id, q) : g.Sell(id, q);
-                if (err != null) root.Toast(err);
+                if (root.Fail(err)) { }
                 else root.Toast((buy ? "매수 체결: " : "매도 체결: ") + Game.CompanyName(id) + " " + q + "주 @ " + Fmt.Won(S.Trades[S.Trades.Count - 1].Price));
             };
             if (g.Settings.OrderConfirm)

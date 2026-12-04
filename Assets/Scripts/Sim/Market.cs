@@ -145,8 +145,10 @@ namespace StockGame
         {
             EnsureTradingStarted();
             int target = Math.Min(S.SessionEnd, S.CurrentTick + ticks);
+            int from = S.CurrentTick;
             int guard = 0;
             while (S.CurrentTick < target && MarketOpenNow() && guard++ < 100000) StepSub();
+            if (S.Today != null) S.Today.LogAutoTicks += S.CurrentTick - from;   // 직접 플레이 기록에 자동 진행 구간으로 표시
         }
 
         public void EnsureTradingStarted()
@@ -154,6 +156,7 @@ namespace StockGame
             if (S.Today.TradingStarted || S.Phase != "evening") return;
             S.Today.TradingStarted = true;
             S.Today.StartCapital = InvestableAssets();
+            Sfx("market_open");
         }
 
         void StepSub()
@@ -164,7 +167,9 @@ namespace StockGame
             {
                 foreach (var st in S.Stocks.Values)
                     st.Live = new Candle { Tick = tick, O = st.Price, H = st.Price, L = st.Price, C = st.Price, V = 0 };
+                int feedBefore = S.Feed.Count;
                 ProcessPending(tick);
+                if (S.Feed.Count > feedBefore) Sfx("feed_new");   // 이번 시장 분에 막 공개된 글 (공개된 정보만, 슬롯 간격으로 묶어서 한 번)
             }
 
             int subs = S.Substeps;

@@ -129,6 +129,7 @@ namespace StockGame
             b.Dragging = false;
             if (zone < 0) { Place(b); return; }
             b.Done = true;
+            SoundManager.Play(zone == b.Zone ? "job_warehouse_drop" : "job_wrong");
             if (zone == b.Zone) { sorted++; Remove(b, ZoneLetters[zone] + " 구역 정확! +" + Fmt.Won(C.boxBonus)); }
             else { wrongZone++; Remove(b, "앗, 그 상자는 " + ZoneLetters[b.Zone] + " 구역이었어요."); }
         }
@@ -209,7 +210,7 @@ namespace StockGame
         {
             switch (action)
             {
-                case "start": if (phase == Phase.Intro) { ResetRun(); phase = Phase.Playing; } break;
+                case "start": if (phase == Phase.Intro) { ResetRun(); phase = Phase.Playing; Game.I.MarkJobStart(); } break;
                 case "back": if (phase == Phase.Intro) GameRoot.I.Go(ScreenId.Home); break;
                 case "done": GameRoot.I.AfterJob(); break;
                 case "quit":

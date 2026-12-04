@@ -459,6 +459,7 @@ namespace StockGame.EditorTools
             Txt(l, "SpeedLabel", 32, 440, 790, 30, "대사 속도", 22, TextC);
             var ts = RowList(l, "Speeds", 32, 478, 790, 44, "speeds", 150, 10);
             MakeTab(ts.gameObject, "×1", "ts", "ts_selected", 18, "ts_label");
+            AddSoundSettings(l);
 
             var r = Box(root.transform, "Themes", 878, 0, 854, 872, P("panel", Color.white)).transform;
             Txt(r, "Title", 32, 26, 790, 40, "컴퓨터 테마", 28, TextC, TextAnchor.MiddleLeft, true);
@@ -471,6 +472,27 @@ namespace StockGame.EditorTools
             Btn(row, "Btn_Apply", 620, 30, 150, 50, "적용", "th_apply", Kind.Primary, 20, "th_can_apply", "th_button");
             Txt(r, "Note", 32, 780, 790, 60, "테마는 외형만 바꾸며 거래 기능·정보량은 모두 같습니다.", 17, Dim, TextAnchor.UpperLeft);
             return view;
+        }
+
+        /// <summary>설정 앱 왼쪽 판(표시와 연출)에 소리 볼륨 줄을 더한다: 전체·배경음·효과음 볼륨과 음소거. 이미 있으면 거짓.</summary>
+        public static bool AddSoundSettings(Transform options)
+        {
+            if (options == null || options.Find("Sound") != null) return false;
+            var root = Node(options, "Sound", 32, 540, 790, 310).transform;
+            Txt(root, "Label", 0, 0, 790, 30, "소리", 22, TextC);
+            string[,] ch = { { "master", "전체" }, { "bgm", "배경음" }, { "sfx", "효과음" } };
+            for (int i = 0; i < ch.GetLength(0); i++)
+            {
+                string k = ch[i, 0];
+                float y = 40 + i * 54;
+                Txt(root, "Name_" + k, 0, y, 150, 44, ch[i, 1], 20, TextC);
+                Btn(root, "Down_" + k, 160, y, 60, 44, "−", "vol_down:" + k, Kind.Normal, 24, "vol_can_down:" + k);
+                Txt(root, "Value_" + k, 228, y, 100, 44, "80%", 20, TextC, TextAnchor.MiddleCenter, true, "vol_val:" + k);
+                Btn(root, "Up_" + k, 336, y, 60, 44, "+", "vol_up:" + k, Kind.Normal, 24, "vol_can_up:" + k);
+                Btn(root, "Mute_" + k, 420, y, 170, 44, "음소거", "vol_mute:" + k, Kind.Normal, 18, null, "vol_mute_label:" + k);
+            }
+            Txt(root, "Note", 0, 212, 790, 60, "아직 연결된 음원이 없어요.", 16, Dim, TextAnchor.UpperLeft, false, "snd_note");
+            return true;
         }
 
         static void Switch(Transform parent, string name, float x, float y, float w, float h, string label, string key)

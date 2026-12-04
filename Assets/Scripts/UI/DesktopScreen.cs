@@ -333,7 +333,7 @@ namespace StockGame
                     if (c.Index < itemKeys.Count)
                     {
                         string err = g.UseRecoveryItem(itemKeys[c.Index]);
-                        if (err != null) root.Toast(err);
+                        root.Fail(err);
                     }
                     break;
                 case "end_day":

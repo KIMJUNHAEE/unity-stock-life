@@ -85,6 +85,7 @@ namespace StockGame
             if (cur.Patience <= 0)
             {
                 mistakes++;
+                SoundManager.Play("job_wrong");
                 Flash(Pick(C.lines.customerLeft, "손님이 기다리다 돌아갔어요…"));
                 cur.Step = Step.Leaving;
                 cur.LeaveTimer = 0.8f;
@@ -93,7 +94,7 @@ namespace StockGame
 
         string Pick(List<string> list, string def) { return list == null || list.Count == 0 ? def : list[rng.Next(list.Count)]; }
         void Flash(string t) { flash = t; flashTimer = 1.6f; }
-        void Wrong(string t) { mistakes++; Flash(t); inputLock = Mathf.Max(0.1f, Cfg.F("job", "wrong_input_lock_seconds", 0.6f)); }
+        void Wrong(string t) { mistakes++; SoundManager.Play("job_wrong"); Flash(t); inputLock = Mathf.Max(0.1f, Cfg.F("job", "wrong_input_lock_seconds", 0.6f)); }
         bool Locked { get { return inputLock > 0; } }
 
         Customer NewCustomer()
@@ -167,6 +168,7 @@ namespace StockGame
         void Served()
         {
             served++;
+            SoundManager.Play("ui_success");
             cur.Step = Step.Leaving;
             cur.LeaveTimer = 0.7f;
             Flash(Pick(C.lines.thanks, "감사합니다!"));
@@ -303,6 +305,7 @@ namespace StockGame
                     duration = C.durationSeconds;
                     timeLeft = duration;
                     nextCustomerDelay = 0.5f;
+                    Game.I.MarkJobStart();
                     Game.I.React("job_start");
                     break;
                 case "back": GameRoot.I.Go(ScreenId.Home); break;
@@ -314,6 +317,7 @@ namespace StockGame
                 case "scan":
                     if (cur != null && cur.Step == Step.Scanning && c.Index < counter.Count)
                     {
+                        if (!cur.Scanned[counter[c.Index]]) SoundManager.Play("job_store_scan");
                         cur.Scanned[counter[c.Index]] = true;
                         if (!cur.Scanned.Contains(false)) cur.Step = Step.Paying;
                     }

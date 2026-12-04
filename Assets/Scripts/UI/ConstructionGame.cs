@@ -98,6 +98,7 @@ namespace StockGame
                         pos = wobbleAt[wobbleIdx];
                         step = Step.Wobble;
                         wobbleT = 0;
+                        SoundManager.Play("job_construction_warn");   // 휘청임 막대가 나타나는 순간 (화면 표시와 함께)
                         zoneWidth = Zone(load);
                         zoneCenter = Mathf.Lerp(0.25f + zoneWidth / 2f, 0.85f - zoneWidth / 2f, (float)rng.NextDouble());
                     }
@@ -106,6 +107,7 @@ namespace StockGame
                         pos = 1f;
                         delivered += load;
                         trips++;
+                        SoundManager.Play("ui_success");
                         Hint(load + "포대 내려놓기! +" + Fmt.Won(load * cfg.bagBonus) + (delivered * cfg.bagBonus >= cfg.bonusCap ? " (보너스 상한)" : ""));
                         puffT = 0.6f;
                         load = 0;
@@ -157,6 +159,7 @@ namespace StockGame
             {
                 wobbleIdx++;
                 step = Step.Carry;
+                SoundManager.Play("ui_success");
                 Hint("버텼다!", 1.0f);
             }
             else Drop("타이밍이 어긋나 떨어뜨렸어요…");
@@ -166,6 +169,7 @@ namespace StockGame
         {
             dropped += load;
             load = 0;
+            SoundManager.Play("job_wrong");
             step = Step.Stunned;
             stunT = C.dropStunSeconds;
             puffT = 0.8f;
@@ -301,6 +305,7 @@ namespace StockGame
                     if (phase != Phase.Intro) break;
                     ResetRun();
                     phase = Phase.Playing;
+                    Game.I.MarkJobStart();
                     break;
                 case "back": if (phase == Phase.Intro) GameRoot.I.Go(ScreenId.Home); break;
                 case "done": GameRoot.I.AfterJob(); break;
