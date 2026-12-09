@@ -1,0 +1,263 @@
+{
+	"checks": [
+		{
+			"detail": 3000000,
+			"name": "new_cash",
+			"pass": true
+		},
+		{
+			"detail": 300000000,
+			"name": "new_debt",
+			"pass": true
+		},
+		{
+			"detail": 180,
+			"name": "day1",
+			"pass": true
+		},
+		{
+			"detail": [
+				"store"
+			],
+			"name": "first_store",
+			"pass": true
+		},
+		{
+			"detail": 3060000,
+			"name": "job_pay",
+			"pass": true
+		},
+		{
+			"detail": 90.0,
+			"name": "job_condition",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "job_duplicate",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "preparation",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "buy",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "sell",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "food",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "one_meal",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "load",
+			"pass": true
+		},
+		{
+			"detail": [
+				3045995.0,
+				3045995.0
+			],
+			"name": "cash_resume",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "seed_resume",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "weekly_resume",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "market_resume",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "publication_resume",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "settlement_once",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "night",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "next_day",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "sleep_restore",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "future_plan",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "week_two",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "previous_week_preserved",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "unity_import",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "unity_import_read_only",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "unity_import_fields",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "unity_meta_preserved",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "unity_meta_read_only",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "loan_cash_threshold",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "loan_before_trading",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "loan_during_trading_blocked",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "elapsed_market_time_035",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "extension_offer",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "extension_accept",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "extension_drain",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "same_day_no_interest",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "free_night_recovery",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "meal_penalty_once",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "next_day_interest_once",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "interest_repaid_first",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "starting_debt_repayment",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "furniture_progress",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "happiness_daily_cap",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "first_story",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "unset_story_blocked",
+			"pass": true
+		},
+		{
+			"detail": null,
+			"name": "gallery_settings_persist",
+			"pass": true
+		}
+	],
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"failures": [],
+	"kind": "automatic model tests, not human play",
+	"seed": "12345"
+}

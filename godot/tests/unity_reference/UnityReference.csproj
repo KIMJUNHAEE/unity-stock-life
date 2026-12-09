@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../Assets/Scripts/Sim/*.cs" />
+    <Compile Include="../../../Assets/Scripts/Core/HashRng.cs;../../../Assets/Scripts/Core/ConfigTree.cs;../../../Assets/Scripts/Core/GameConfig.cs;../../../Assets/Scripts/Core/J.cs;../../../Assets/Scripts/Core/JsonMapper.cs;../../../Assets/Scripts/Core/MiniJson.cs;../../../Assets/Scripts/Core/ConfigStore.cs;../../../Assets/Scripts/Core/Fmt.cs" />
+  </ItemGroup>
+</Project>

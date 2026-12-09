@@ -1,0 +1,23 @@
+{
+  "start": {
+    "differences": 0,
+    "sample": [],
+    "candles": 540,
+    "publications": 13,
+    "events": 6
+  },
+  "midday": {
+    "differences": 0,
+    "sample": [],
+    "candles": 630,
+    "publications": 14,
+    "events": 6
+  },
+  "week2": {
+    "differences": 0,
+    "sample": [],
+    "candles": 4320,
+    "publications": 65,
+    "events": 15
+  }
+}
