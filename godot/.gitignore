@@ -1,0 +1,13 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+/tools/vendor/
+/tools/.dotnet/
+/tools/local_environment.json
+**/__pycache__/
+/tests/unity_reference/bin/
+/tests/unity_reference/obj/
+/tests/results/latest_engine_log.txt
+/tests/results/*.log
+/tests/results/unity_reference/
+/tests/results/godot_reference/
