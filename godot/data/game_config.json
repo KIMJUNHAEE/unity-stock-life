@@ -1,0 +1,5750 @@
+{
+  "m_ObjectHideFlags": 0,
+  "m_CorrespondingSourceObject": {
+    "fileID": 0
+  },
+  "m_PrefabInstance": {
+    "fileID": 0
+  },
+  "m_PrefabAsset": {
+    "fileID": 0
+  },
+  "m_GameObject": {
+    "fileID": 0
+  },
+  "m_Enabled": 1,
+  "m_EditorHideFlags": 0,
+  "m_Script": {
+    "fileID": 11500000,
+    "guid": "53f6674d4074e094aa022541a1d3e678",
+    "type": 3
+  },
+  "m_Name": "GameConfig",
+  "m_EditorClassIdentifier": "Assembly-CSharp::StockGame.GameConfig",
+  "balance": {
+    "run": {
+      "fixedSeed": 0
+    },
+    "economy": {
+      "startingCash": 3000000
+    },
+    "debt": {
+      "startingDebt": 300000000,
+      "repayOptions": [
+        10000,
+        50000,
+        100000
+      ]
+    },
+    "trading": {
+      "feeRate": 0.001,
+      "minFee": 0,
+      "sellTaxRate": 0
+    },
+    "market": {
+      "tradableCompanyIds": [
+        "momo_bio",
+        "starlight_drink",
+        "dawn_tech"
+      ],
+      "tradableCompanyCount": 3,
+      "sessionStartMinute": 1260,
+      "sessionLengthTicks": 180,
+      "substepsPerTick": 5,
+      "secondsPerTick": 1.2,
+      "speedOptions": [
+        1,
+        2,
+        4
+      ],
+      "browseSpeed": 0.35,
+      "extensionTicks": 60,
+      "extensionOfferBeforeTicks": 10,
+      "initialPriceRange": {
+        "x": 1000,
+        "y": 8000
+      },
+      "companyOverrides": [
+        {
+          "key": "momo_bio",
+          "initialPrice": 1000,
+          "volatilityMult": 1.2
+        },
+        {
+          "key": "starlight_drink",
+          "initialPrice": 2700,
+          "volatilityMult": 1
+        },
+        {
+          "key": "dawn_tech",
+          "initialPrice": 5400,
+          "volatilityMult": 0.8
+        }
+      ],
+      "volatilityRunSpread": 0.25,
+      "baseVolatilityPerTick": 0.004,
+      "marketFactorVolPerTick": 0.0015,
+      "meanReversionPerTick": 0.01,
+      "driftPerTick": 0,
+      "attentionVolBoost": 0.35,
+      "baseVolumePerTick": 4000,
+      "volumeReturnSensitivity": 60,
+      "minPrice": 100,
+      "tickSizes": [
+        {
+          "x": 2000,
+          "y": 1
+        },
+        {
+          "x": 5000,
+          "y": 5
+        },
+        {
+          "x": 20000,
+          "y": 10
+        },
+        {
+          "x": 50000,
+          "y": 50
+        },
+        {
+          "x": 200000,
+          "y": 100
+        },
+        {
+          "x": 500000,
+          "y": 500
+        },
+        {
+          "x": "1e+12",
+          "y": 1000
+        }
+      ]
+    },
+    "events": {
+      "perDayMin": 1,
+      "perDayMax": 2,
+      "officialOffsetTicks": {
+        "x": 20,
+        "y": 165
+      },
+      "rumorChance": 0.65,
+      "rumorLeadTicks": {
+        "x": 25,
+        "y": 200
+      },
+      "leakWindowTicks": {
+        "x": 5,
+        "y": 25
+      },
+      "followUpDelayTicks": {
+        "x": 20,
+        "y": 90
+      },
+      "pricedInWithRumor": {
+        "x": 0.35,
+        "y": 0.85
+      },
+      "pricedInWithoutRumor": {
+        "x": 0,
+        "y": 0.4
+      },
+      "rumorHypeChance": 0.6,
+      "rumorHype": {
+        "x": 0.01,
+        "y": 0.06
+      },
+      "sellTheNewsRatio": {
+        "x": 0,
+        "y": 0.6
+      },
+      "officialJumpShare": {
+        "x": 0.4,
+        "y": 0.8
+      },
+      "attentionPerImpact": 12,
+      "minGapBetweenCompanyEvents": 10
+    },
+    "eventOutcomes": [
+      {
+        "key": "development_success",
+        "tone": 0,
+        "weight": 0.7,
+        "impact": {
+          "x": 0.07,
+          "y": 0.2
+        }
+      },
+      {
+        "key": "development_delay",
+        "tone": 1,
+        "weight": 1,
+        "impact": {
+          "x": -0.05,
+          "y": 0.01
+        }
+      },
+      {
+        "key": "development_failure",
+        "tone": 2,
+        "weight": 1,
+        "impact": {
+          "x": -0.18,
+          "y": -0.06
+        }
+      },
+      {
+        "key": "launch_strong",
+        "tone": 0,
+        "weight": 0.8,
+        "impact": {
+          "x": 0.05,
+          "y": 0.15
+        }
+      },
+      {
+        "key": "launch_mixed",
+        "tone": 1,
+        "weight": 1,
+        "impact": {
+          "x": -0.03,
+          "y": 0.03
+        }
+      },
+      {
+        "key": "launch_weak",
+        "tone": 2,
+        "weight": 1,
+        "impact": {
+          "x": -0.12,
+          "y": -0.04
+        }
+      },
+      {
+        "key": "contract_signed",
+        "tone": 0,
+        "weight": 0.7,
+        "impact": {
+          "x": 0.06,
+          "y": 0.16
+        }
+      },
+      {
+        "key": "contract_negotiating",
+        "tone": 1,
+        "weight": 1,
+        "impact": {
+          "x": -0.03,
+          "y": 0.03
+        }
+      },
+      {
+        "key": "contract_cancelled",
+        "tone": 2,
+        "weight": 0.9,
+        "impact": {
+          "x": -0.15,
+          "y": -0.05
+        }
+      },
+      {
+        "key": "earnings_above",
+        "tone": 0,
+        "weight": 0.8,
+        "impact": {
+          "x": 0.04,
+          "y": 0.12
+        }
+      },
+      {
+        "key": "earnings_mixed",
+        "tone": 1,
+        "weight": 1,
+        "impact": {
+          "x": -0.03,
+          "y": 0.03
+        }
+      },
+      {
+        "key": "earnings_below",
+        "tone": 2,
+        "weight": 1,
+        "impact": {
+          "x": -0.12,
+          "y": -0.04
+        }
+      },
+      {
+        "key": "expansion_ready",
+        "tone": 0,
+        "weight": 0.7,
+        "impact": {
+          "x": 0.03,
+          "y": 0.1
+        }
+      },
+      {
+        "key": "expansion_delayed",
+        "tone": 1,
+        "weight": 1,
+        "impact": {
+          "x": -0.04,
+          "y": 0.01
+        }
+      },
+      {
+        "key": "expansion_reduced",
+        "tone": 2,
+        "weight": 0.9,
+        "impact": {
+          "x": -0.1,
+          "y": -0.03
+        }
+      },
+      {
+        "key": "review_passed",
+        "tone": 0,
+        "weight": 0.7,
+        "impact": {
+          "x": 0.06,
+          "y": 0.18
+        }
+      },
+      {
+        "key": "review_pending",
+        "tone": 1,
+        "weight": 1,
+        "impact": {
+          "x": -0.04,
+          "y": 0.02
+        }
+      },
+      {
+        "key": "review_failed",
+        "tone": 2,
+        "weight": 0.9,
+        "impact": {
+          "x": -0.18,
+          "y": -0.06
+        }
+      },
+      {
+        "key": "supply_improved",
+        "tone": 0,
+        "weight": 0.8,
+        "impact": {
+          "x": 0.03,
+          "y": 0.09
+        }
+      },
+      {
+        "key": "supply_stable",
+        "tone": 1,
+        "weight": 1,
+        "impact": {
+          "x": -0.02,
+          "y": 0.02
+        }
+      },
+      {
+        "key": "supply_disrupted",
+        "tone": 2,
+        "weight": 0.9,
+        "impact": {
+          "x": -0.1,
+          "y": -0.03
+        }
+      },
+      {
+        "key": "partner_signed",
+        "tone": 0,
+        "weight": 0.7,
+        "impact": {
+          "x": 0.05,
+          "y": 0.14
+        }
+      },
+      {
+        "key": "partner_discussing",
+        "tone": 1,
+        "weight": 1,
+        "impact": {
+          "x": -0.03,
+          "y": 0.03
+        }
+      },
+      {
+        "key": "partner_ended",
+        "tone": 2,
+        "weight": 0.9,
+        "impact": {
+          "x": -0.12,
+          "y": -0.04
+        }
+      }
+    ],
+    "feed": {
+      "rumorPostsPerEventMin": 1,
+      "rumorPostsPerEventMax": 2,
+      "generalPostsPerDayMin": 4,
+      "generalPostsPerDayMax": 7,
+      "generalCommentsPerPostMin": 1,
+      "generalCommentsPerPostMax": 3,
+      "postViews": {
+        "x": 30,
+        "y": 1500
+      },
+      "newsViews": {
+        "x": 300,
+        "y": 8000
+      }
+    },
+    "loan": {
+      "enabled": 1,
+      "limit": 500000,
+      "amountOptions": [
+        100000,
+        300000,
+        500000
+      ],
+      "repayOptions": [
+        10000,
+        50000,
+        100000
+      ],
+      "dailyInterestRate": 0.01,
+      "dailyInterestCap": 10000,
+      "maxAccumulatedInterest": 100000,
+      "termDays": 5,
+      "onlyBeforeTradingStarts": 1,
+      "cashThreshold": 150000,
+      "overdueJobIncomeRatio": 0.3
+    },
+    "condition": {
+      "startValue": 100,
+      "maxValue": 100,
+      "drainPerTick": 0.3,
+      "extensionDrainPerTick": 0.45,
+      "sleepRestore": 100,
+      "firstBlinkDelayTicks": 6,
+      "blinkCloseFraction": 0.18,
+      "stages": [
+        {
+          "name": "양호",
+          "min": 70,
+          "vignette": 0,
+          "hasBlink": 0,
+          "blinkIntervalTicks": {
+            "x": 18,
+            "y": 30
+          },
+          "blinkDurationSeconds": {
+            "x": 0.5,
+            "y": 1
+          },
+          "effectText": "정상 화면. 거래에 집중할 수 있어요."
+        },
+        {
+          "name": "피곤",
+          "min": 45,
+          "vignette": 0.35,
+          "hasBlink": 0,
+          "blinkIntervalTicks": {
+            "x": 18,
+            "y": 30
+          },
+          "blinkDurationSeconds": {
+            "x": 0.5,
+            "y": 1
+          },
+          "effectText": "하품과 화면 가장자리 흐림. 핵심 정보는 그대로 읽을 수 있어요."
+        },
+        {
+          "name": "매우 피곤",
+          "min": 20,
+          "vignette": 0.5,
+          "hasBlink": 1,
+          "blinkIntervalTicks": {
+            "x": 18,
+            "y": 30
+          },
+          "blinkDurationSeconds": {
+            "x": 0.5,
+            "y": 1
+          },
+          "effectText": "가끔 짧게 눈이 감겨 차트 일부를 실시간으로 놓칠 수 있어요."
+        },
+        {
+          "name": "한계 직전",
+          "min": 0.01,
+          "vignette": 0.65,
+          "hasBlink": 1,
+          "blinkIntervalTicks": {
+            "x": 8,
+            "y": 16
+          },
+          "blinkDurationSeconds": {
+            "x": 1,
+            "y": 2
+          },
+          "effectText": "눈 감김이 더 길고 잦아져요. 회복이나 휴식이 필요해요."
+        },
+        {
+          "name": "소진",
+          "min": -1,
+          "vignette": 0.75,
+          "hasBlink": 0,
+          "blinkIntervalTicks": {
+            "x": 18,
+            "y": 30
+          },
+          "blinkDurationSeconds": {
+            "x": 0.5,
+            "y": 1
+          },
+          "effectText": "시장이 멈추고, 회복하거나 오늘 거래를 마쳐야 해요."
+        }
+      ],
+      "items": [
+        {
+          "key": "home_basic",
+          "name": "집의 비상식",
+          "price": 0,
+          "restore": 8,
+          "limitPerNight": 1,
+          "description": "집에 늘 있는 간단한 먹거리. 무료, 하루 식사로 인정.",
+          "reduceDrainTicks": 0,
+          "reduceDrainMult": 1,
+          "suppressDrainTicks": 0,
+          "repeatDecay": 1,
+          "isMeal": 1,
+          "happiness": 0,
+          "happinessFirstOnly": 0
+        },
+        {
+          "key": "home_cooked",
+          "name": "간단한 집밥",
+          "price": 6000,
+          "restore": 18,
+          "limitPerNight": 1,
+          "description": "밥과 반찬 몇 가지.",
+          "reduceDrainTicks": 0,
+          "reduceDrainMult": 1,
+          "suppressDrainTicks": 0,
+          "repeatDecay": 1,
+          "isMeal": 1,
+          "happiness": 2,
+          "happinessFirstOnly": 0
+        },
+        {
+          "key": "snack",
+          "name": "간식",
+          "price": 2000,
+          "restore": 8,
+          "limitPerNight": 3,
+          "description": "소량 즉시 회복. 식사로 치지 않아요.",
+          "reduceDrainTicks": 0,
+          "reduceDrainMult": 1,
+          "suppressDrainTicks": 0,
+          "repeatDecay": 1,
+          "isMeal": 0,
+          "happiness": 1,
+          "happinessFirstOnly": 1
+        },
+        {
+          "key": "meal",
+          "name": "따뜻한 식사",
+          "price": 9000,
+          "restore": 25,
+          "limitPerNight": 1,
+          "description": "크게 회복하고 한동안 소모가 줄어요.",
+          "reduceDrainTicks": 60,
+          "reduceDrainMult": 0.6,
+          "suppressDrainTicks": 0,
+          "repeatDecay": 1,
+          "isMeal": 1,
+          "happiness": 4,
+          "happinessFirstOnly": 0
+        },
+        {
+          "key": "delivery_fav",
+          "name": "좋아하는 배달 음식",
+          "price": 14000,
+          "restore": 25,
+          "limitPerNight": 1,
+          "description": "오늘은 먹고 싶은 걸로.",
+          "reduceDrainTicks": 60,
+          "reduceDrainMult": 0.6,
+          "suppressDrainTicks": 0,
+          "repeatDecay": 1,
+          "isMeal": 1,
+          "happiness": 8,
+          "happinessFirstOnly": 0
+        },
+        {
+          "key": "energy_drink",
+          "name": "에너지 음료",
+          "price": 3500,
+          "restore": 0,
+          "limitPerNight": 3,
+          "description": "잠시 컨디션 감소를 막아요. 연속으로 마실수록 효과가 줄고, 식사로 치지 않아요.",
+          "reduceDrainTicks": 0,
+          "reduceDrainMult": 1,
+          "suppressDrainTicks": 40,
+          "repeatDecay": 0.5,
+          "isMeal": 0,
+          "happiness": 0,
+          "happinessFirstOnly": 0
+        }
+      ]
+    },
+    "happiness": {
+      "startValue": 65,
+      "maxValue": 100,
+      "dailyNegativeCap": 30,
+      "baseFloor": 60000,
+      "lossTiers": [
+        {
+          "minRatio": 0.01,
+          "total": 2
+        },
+        {
+          "minRatio": 0.03,
+          "total": 5
+        },
+        {
+          "minRatio": 0.05,
+          "total": 9
+        },
+        {
+          "minRatio": 0.1,
+          "total": 15
+        },
+        {
+          "minRatio": 0.2,
+          "total": 22
+        }
+      ],
+      "profitRatio": 0.01,
+      "profitBonus": 4,
+      "restBonus": 6,
+      "missedMeal": 6,
+      "missedMealStreakDays": 3,
+      "missedMealStreakExtra": 4,
+      "conditionEmpty": 3,
+      "extension": 2,
+      "firstFurniture": 6,
+      "lifeActions": [
+        {
+          "key": "walk",
+          "name": "동네 산책",
+          "price": 0,
+          "condition": 5,
+          "happiness": 4,
+          "description": "밤공기를 마시며 한 바퀴."
+        },
+        {
+          "key": "rest",
+          "name": "집에서 가벼운 휴식",
+          "price": 0,
+          "condition": 10,
+          "happiness": 3,
+          "description": "음악을 틀고 잠깐 누워 있기."
+        },
+        {
+          "key": "hobby",
+          "name": "취미 시간",
+          "price": 12000,
+          "condition": 0,
+          "happiness": 8,
+          "description": "좋아하는 일에 조금 써 보기."
+        }
+      ]
+    },
+    "dev": {
+      "hotReloadPollSeconds": 1,
+      "debugPanel": 1,
+      "playLog": 1
+    }
+  },
+  "job": {
+    "howto": "손님이 올려둔 상품을 눌러 스캔하세요. 모두 찍으면 손님이 말한 결제 방법을 고르고, 현금이면 거스름돈을 맞게 고릅니다. 끝까지 근무하면 기본급을 받고, 빠르고 정확하게 응대할수록 근무 보너스가 붙어요.",
+    "durationSeconds": 75,
+    "basePay": 60000,
+    "bonusPerCustomer": 3000,
+    "mistakePenalty": 1500,
+    "perfectBonus": 5000,
+    "perfectMinCustomers": 1,
+    "bonusCap": 30000,
+    "wrongInputLockSeconds": 0.6,
+    "delivery": {
+      "name": "배달",
+      "description": "작은 동네 지도에서 길을 골라 주문을 마감 전에 배달해요.",
+      "howto": "갈림길에서 다음 교차로를 눌러 이동해요. 가게(편의점 아이콘)를 지나면 새 주문을 싣고, 목적지에 닿으면 실은 주문을 배달해요. 공사 구간은 느리니 돌아갈지 고르세요. 끝까지 근무하면 기본급은 보장돼요.",
+      "unlockDay": 3,
+      "unlockJobsDone": 0,
+      "durationSeconds": 75,
+      "basePay": 45000,
+      "onTimeBonus": 10000,
+      "lateBonus": 5000,
+      "bonusCap": 60000,
+      "conditionCost": 20,
+      "segmentSeconds": 1.6,
+      "slowSegmentSeconds": 3.8,
+      "obstacleCount": 3,
+      "orderSpawnTimes": [
+        0,
+        0,
+        0,
+        16,
+        30,
+        44
+      ],
+      "orderDeadline": {
+        "x": 22,
+        "y": 32
+      },
+      "ground": {
+        "fileID": 21300000,
+        "guid": "7454295df057c024d8025d1c17ec7927",
+        "type": 3
+      },
+      "store": {
+        "fileID": 21300000,
+        "guid": "97395f39b0059e64eb0424e1113c97fa",
+        "type": 3
+      },
+      "apartment": {
+        "fileID": 21300000,
+        "guid": "db28e1b1418bcbc4f8d66333305794ee",
+        "type": 3
+      },
+      "office": {
+        "fileID": 21300000,
+        "guid": "0e6dedac3216331499f975f05b67c2ee",
+        "type": 3
+      },
+      "house": {
+        "fileID": 21300000,
+        "guid": "fafaf45d067d2f046906f98e4180bd8f",
+        "type": 3
+      },
+      "rider": {
+        "fileID": 21300000,
+        "guid": "007376a4ab4104a4dad9d4dd4d9728d7",
+        "type": 3
+      },
+      "cone": {
+        "fileID": 21300000,
+        "guid": "f147a3ae0680c4547a7baf13de1aff3b",
+        "type": 3
+      }
+    },
+    "tutor": {
+      "name": "과외",
+      "description": "성인 수강생의 풀이에서 틀린 줄을 찾고 설명해요.",
+      "howto": "수강생 풀이에서 틀린 줄을 고르고, 맞는 설명 카드를 고른 뒤 확인 문제를 풀어요. 설명과 확인 문제를 모두 맞히면 세트 보너스를 받아요. 틀리면 한 줄 해설을 보고 다음 세트로 넘어가요.",
+      "unlockDay": 5,
+      "unlockJobsDone": 0,
+      "durationSeconds": 90,
+      "basePay": 50000,
+      "setBonus": 10000,
+      "bonusCap": 50000,
+      "conditionCost": 8,
+      "maxSets": 5,
+      "student": {
+        "fileID": 21300000,
+        "guid": "dfd2f39cd19140945b82586bc533b254",
+        "type": 3
+      },
+      "background": {
+        "fileID": 21300000,
+        "guid": "b35a217754ce05244a8998a2daab9725",
+        "type": 3
+      },
+      "problems": [
+        {
+          "id": "p_discount",
+          "topic": "퍼센트 할인",
+          "problem": "규칙: 할인가 = 정가 × (1 − 할인율)\n문제: 정가 24,000원짜리 셔츠를 25% 할인하면 얼마일까?",
+          "steps": [
+            "25%를 소수로 바꾸면 0.25",
+            "24,000 × 0.25 = 6,000",
+            "그래서 할인가는 6,000원"
+          ],
+          "wrongStep": 2,
+          "explanations": [
+            "6,000원은 깎아 주는 금액이라 정가에서 빼야 해요.",
+            "25%는 0.025로 바꿔야 해요.",
+            "할인율은 정가에 더해야 해요."
+          ],
+          "check": "정가 40,000원을 10% 할인하면?",
+          "checkChoices": [
+            "36,000원",
+            "4,000원",
+            "44,000원"
+          ],
+          "hint": "할인액(정가 × 할인율)을 정가에서 빼야 할인가예요."
+        },
+        {
+          "id": "p_average",
+          "topic": "평균",
+          "problem": "규칙: 평균 = 합계 ÷ 개수\n문제: 사흘 걸음 수가 6,000 · 8,000 · 10,000보일 때 평균은?",
+          "steps": [
+            "합계 = 6,000 + 8,000 + 10,000 = 24,000",
+            "날짜는 3일",
+            "평균 = 24,000 ÷ 2 = 12,000보"
+          ],
+          "wrongStep": 2,
+          "explanations": [
+            "나누는 수는 날짜 수 3이어야 해요.",
+            "합계를 다시 더해야 해요.",
+            "평균은 가장 큰 값이에요."
+          ],
+          "check": "5 · 7 · 9의 평균은?",
+          "checkChoices": [
+            7,
+            21,
+            10.5
+          ],
+          "hint": "개수로 나눠야 평균이에요."
+        },
+        {
+          "id": "p_minutes",
+          "topic": "시간 환산",
+          "problem": "규칙: 1시간 = 60분\n문제: 2시간 15분은 몇 분일까?",
+          "steps": [
+            "2시간 = 2 × 100 = 200분",
+            "200분 + 15분 = 215분"
+          ],
+          "wrongStep": 0,
+          "explanations": [
+            "1시간은 100분이 아니라 60분이에요.",
+            "15분을 60으로 나눠야 해요.",
+            "시간과 분은 서로 곱해야 해요."
+          ],
+          "check": "1시간 40분은 몇 분?",
+          "checkChoices": [
+            "100분",
+            "140분",
+            "60분"
+          ],
+          "hint": "시간을 분으로 바꿀 땐 60을 곱해요."
+        },
+        {
+          "id": "p_recipe",
+          "topic": "비율",
+          "problem": "규칙: 재료는 인분 수에 맞춰 같은 비율로 늘린다\n문제: 2인분에 쌀 300g이 들면 5인분에는?",
+          "steps": [
+            "1인분 = 300 ÷ 2 = 150g",
+            "5인분 = 150 + 5 = 155g"
+          ],
+          "wrongStep": 1,
+          "explanations": [
+            "1인분 양에 5를 곱해야 해요.",
+            "2인분 양에 5를 더해야 해요.",
+            "1인분은 300 × 2로 구해요."
+          ],
+          "check": "3인분에 물 600ml면 1인분은?",
+          "checkChoices": [
+            "200ml",
+            "1,800ml",
+            "300ml"
+          ],
+          "hint": "인분이 늘면 1인분 양에 인분 수를 곱해요."
+        },
+        {
+          "id": "p_interest",
+          "topic": "단리 이자",
+          "problem": "규칙: 단리 이자 = 원금 × 연이율 × 기간(년)\n문제: 100만 원을 연 5% 단리로 2년 맡기면 이자는?",
+          "steps": [
+            "연 5% = 0.05",
+            "1,000,000 × 0.05 = 50,000",
+            "2년 이자도 50,000원"
+          ],
+          "wrongStep": 2,
+          "explanations": [
+            "기간 2년을 곱해야 해요.",
+            "이율에 5를 한 번 더 곱해야 해요.",
+            "이자에서 원금을 빼야 해요."
+          ],
+          "check": "200만 원, 연 3%, 1년 단리 이자는?",
+          "checkChoices": [
+            "60,000원",
+            "600,000원",
+            "6,000원"
+          ],
+          "hint": "단리는 1년치 이자에 기간을 곱해요."
+        },
+        {
+          "id": "p_change",
+          "topic": "거스름돈",
+          "problem": "규칙: 거스름돈 = 낸 돈 − 가격\n문제: 3,700원짜리를 사고 10,000원을 냈다.",
+          "steps": [
+            "거스름돈 = 10,000 − 3,700",
+            "= 7,300원"
+          ],
+          "wrongStep": 1,
+          "explanations": [
+            "받아내림을 다시 해야 해요. 10,000 − 3,700 = 6,300이에요.",
+            "가격에 낸 돈을 더해야 해요.",
+            "가격을 10으로 나눠야 해요."
+          ],
+          "check": "5,000원을 내고 2,400원어치를 사면?",
+          "checkChoices": [
+            "2,600원",
+            "3,600원",
+            "7,400원"
+          ],
+          "hint": "윗자리에서 빌려온 것을 잊지 말아요."
+        },
+        {
+          "id": "p_wage",
+          "topic": "시급 계산",
+          "problem": "규칙: 급여 = 시급 × 일한 시간(시간 단위)\n문제: 시급 10,000원으로 3시간 30분 일했다.",
+          "steps": [
+            "3시간 30분 = 3.3시간",
+            "10,000 × 3.3 = 33,000원"
+          ],
+          "wrongStep": 0,
+          "explanations": [
+            "30분은 0.5시간이에요.",
+            "시급을 30으로 나눠야 해요.",
+            "분은 계산에서 빼요."
+          ],
+          "check": "1시간 15분은 몇 시간?",
+          "checkChoices": [
+            "1.25시간",
+            "1.15시간",
+            "1.5시간"
+          ],
+          "hint": "분 ÷ 60이 시간이에요."
+        },
+        {
+          "id": "p_change_rate",
+          "topic": "변화율",
+          "problem": "규칙: 변화율 = (나중 값 − 처음 값) ÷ 처음 값\n문제: 10,000에서 12,000이 되었다. 변화율은?",
+          "steps": [
+            "차이 = 12,000 − 10,000 = 2,000",
+            "2,000 ÷ 12,000 ≈ 16.7%"
+          ],
+          "wrongStep": 1,
+          "explanations": [
+            "처음 값 10,000으로 나눠야 해요.",
+            "차이를 다시 구해야 해요.",
+            "나중 값에 처음 값을 곱해요."
+          ],
+          "check": "50,000에서 45,000이 되면 변화율은?",
+          "checkChoices": [
+            "−10%",
+            "−11.1%",
+            "+10%"
+          ],
+          "hint": "변화율의 기준은 처음 값이에요."
+        },
+        {
+          "id": "p_order",
+          "topic": "계산 순서",
+          "problem": "규칙: 괄호가 없으면 곱셈·나눗셈을 덧셈·뺄셈보다 먼저\n문제: 2 + 3 × 4 = ?",
+          "steps": [
+            "먼저 2 + 3 = 5",
+            "5 × 4 = 20"
+          ],
+          "wrongStep": 0,
+          "explanations": [
+            "곱셈 3 × 4를 먼저 해야 해요.",
+            "나눗셈부터 해야 해요.",
+            "왼쪽부터 차례로 하는 게 맞아요."
+          ],
+          "check": "10 − 2 × 3 = ?",
+          "checkChoices": [
+            4,
+            24,
+            6
+          ],
+          "hint": "괄호가 없으면 곱셈이 먼저예요."
+        },
+        {
+          "id": "p_speed",
+          "topic": "속력",
+          "problem": "규칙: 걸리는 시간 = 거리 ÷ 속력\n문제: 시속 60km로 90km를 가면 얼마나 걸릴까?",
+          "steps": [
+            "90 ÷ 60 = 1.5",
+            "1.5시간 = 1시간 50분"
+          ],
+          "wrongStep": 1,
+          "explanations": [
+            "0.5시간은 30분이에요.",
+            "90 × 60을 해야 해요.",
+            "속력을 거리로 나눠야 해요."
+          ],
+          "check": "시속 40km로 60km를 가면?",
+          "checkChoices": [
+            "1시간 30분",
+            "1시간 50분",
+            "2시간 40분"
+          ],
+          "hint": "0.1시간은 6분이에요."
+        }
+      ]
+    },
+    "construction": {
+      "name": "공사장 일용직",
+      "description": "자재를 지고 공사장 길을 날라요. 많이 질수록 많이 벌지만 휘청이기 쉬워요.",
+      "howto": "자재 더미에서 몇 포대를 질지 고르면 작업 지점까지 걸어가요. 2포대 이상이면 중간에 휘청이는데, 왕복하는 표시가 초록 구간에 들어올 때 「버티기」(Space)를 누르세요. 놓치면 짐을 떨어뜨려요. 현장 체력이 모자라면 자재 더미에서 잠깐 숨을 골라요. 끝까지 근무하면 기본급은 보장돼요.",
+      "unlockDay": 2,
+      "durationSeconds": 75,
+      "basePay": 70000,
+      "bagBonus": 2500,
+      "bonusCap": 45000,
+      "conditionCost": 28,
+      "walkSeconds": [
+        3,
+        4,
+        5.2
+      ],
+      "returnSeconds": 1.6,
+      "staminaMax": 100,
+      "staminaCost": [
+        15,
+        36,
+        45
+      ],
+      "staminaRegen": 9,
+      "wobbleCount": [
+        0,
+        1,
+        2
+      ],
+      "wobbleZone": [
+        0.34,
+        0.26,
+        0.18
+      ],
+      "wobbleSweepSeconds": 0.9,
+      "wobbleMaxSweeps": 3,
+      "dropStunSeconds": 1.2,
+      "background": {
+        "fileID": 21300000,
+        "guid": "9b90ea33f29557e449fcf6f303126f31",
+        "type": 3
+      },
+      "pile": {
+        "fileID": 21300000,
+        "guid": "76924993ea58c3f46861076075883a7d",
+        "type": 3
+      },
+      "bag": {
+        "fileID": 21300000,
+        "guid": "8418ac8eb7d3e784eab1106ea6711495",
+        "type": 3
+      },
+      "platform": {
+        "fileID": 21300000,
+        "guid": "f430cbe6b4626884486f0757a11a3ad2",
+        "type": 3
+      },
+      "worker": {
+        "fileID": 21300000,
+        "guid": "6c67b2b8f343aa34b986a0c05893ccf1",
+        "type": 3
+      },
+      "workerEmpty": {
+        "fileID": 21300000,
+        "guid": "0ae3336432d1cf94abdcbe4376c8fae1",
+        "type": 3
+      },
+      "puff": {
+        "fileID": 21300000,
+        "guid": "7758bbaac9be60941bc92667e312fa6a",
+        "type": 3
+      }
+    },
+    "office": {
+      "name": "사무보조",
+      "description": "원본과 입력 문서를 비교해 틀린 칸을 찾아요.",
+      "howto": "왼쪽 원본과 오른쪽 입력본을 비교해요. 오른쪽에서 원본과 다른 칸을 눌러 표시한 뒤 「제출」, 모두 같으면 「이상 없음」을 누르세요. 한 문서의 틀린 칸은 최대 2개예요. 끝까지 근무하면 기본급은 보장돼요.",
+      "unlockDay": 2,
+      "durationSeconds": 60,
+      "basePay": 40000,
+      "docBonus": 5000,
+      "bonusCap": 35000,
+      "conditionCost": 5,
+      "docCount": 7,
+      "cleanDocsMin": 2,
+      "feedbackSeconds": 0.9,
+      "background": {
+        "fileID": 21300000,
+        "guid": "4f1aa4dfa205346478c2cc8b4df32877",
+        "type": 3
+      }
+    },
+    "cafe": {
+      "name": "카페",
+      "description": "주문에 맞는 재료를 순서대로 골라 음료를 만들어요.",
+      "howto": "위쪽 주문을 보고 아래 재료를 레시피 순서대로 3개 고른 뒤 「완성」을 누르세요. 레시피는 오른쪽에 늘 보여요. 순서가 다르면 그 잔의 보너스는 없지만 기본급은 그대로예요.",
+      "unlockDay": 3,
+      "durationSeconds": 75,
+      "basePay": 55000,
+      "onTimeBonus": 5000,
+      "lateBonus": 2500,
+      "bonusCap": 45000,
+      "conditionCost": 14,
+      "maxOrders": 9,
+      "orderOnTimeSeconds": 7.5,
+      "wrongFeedbackSeconds": 0.5,
+      "rightFeedbackSeconds": 0.35,
+      "ingredients": [
+        {
+          "id": "ice",
+          "name": "얼음",
+          "color": "#E3F4FF",
+          "icon": {
+            "fileID": 21300000,
+            "guid": "ed59a20495ac39e48a186c7d80623d0f",
+            "type": 3
+          }
+        },
+        {
+          "id": "milk",
+          "name": "우유",
+          "color": "#FFFFFF",
+          "icon": {
+            "fileID": 21300000,
+            "guid": "18f93eaa43617574c90d911781e354af",
+            "type": 3
+          }
+        },
+        {
+          "id": "shot",
+          "name": "에스프레소 샷",
+          "color": "#F1E2D3",
+          "icon": {
+            "fileID": 21300000,
+            "guid": "8941e8e79f4cda94793ecb24e8c2c531",
+            "type": 3
+          }
+        },
+        {
+          "id": "strawberry",
+          "name": "딸기 베이스",
+          "color": "#FFE0E6",
+          "icon": {
+            "fileID": 21300000,
+            "guid": "d510b33ea455a9345823a9a67de5056c",
+            "type": 3
+          }
+        },
+        {
+          "id": "choco",
+          "name": "초코 소스",
+          "color": "#EBDCCF",
+          "icon": {
+            "fileID": 21300000,
+            "guid": "99e53bd6c2250544f94f68136fce949c",
+            "type": 3
+          }
+        },
+        {
+          "id": "cream",
+          "name": "휘핑 토핑",
+          "color": "#FFF8EE",
+          "icon": {
+            "fileID": 21300000,
+            "guid": "ccc60e17acdb49f46b150d6448ab3b8b",
+            "type": 3
+          }
+        },
+        {
+          "id": "matcha",
+          "name": "말차 가루",
+          "color": "#E2F2D9",
+          "icon": {
+            "fileID": 21300000,
+            "guid": "584b82d07703aad4a8abc53ff52225c0",
+            "type": 3
+          }
+        }
+      ],
+      "menus": [
+        {
+          "id": "ice_latte",
+          "name": "아이스 라테",
+          "color": "#E3F4FF",
+          "iced": 1,
+          "steps": [
+            "ice",
+            "milk",
+            "shot"
+          ]
+        },
+        {
+          "id": "strawberry_latte",
+          "name": "딸기 라테",
+          "color": "#FFE6EC",
+          "iced": 1,
+          "steps": [
+            "strawberry",
+            "milk",
+            "cream"
+          ]
+        },
+        {
+          "id": "hot_choco",
+          "name": "핫 초코",
+          "color": "#F1E4D8",
+          "iced": 0,
+          "steps": [
+            "choco",
+            "milk",
+            "cream"
+          ]
+        },
+        {
+          "id": "iced_matcha",
+          "name": "아이스 말차",
+          "color": "#E6F4DE",
+          "iced": 1,
+          "steps": [
+            "ice",
+            "matcha",
+            "milk"
+          ]
+        }
+      ],
+      "background": {
+        "fileID": 21300000,
+        "guid": "7c7da88ad99e56945885abf910beaed8",
+        "type": 3
+      },
+      "icedCup": {
+        "fileID": 21300000,
+        "guid": "7b306a8e10d719d47aecd349511b73ff",
+        "type": 3
+      },
+      "hotCup": {
+        "fileID": 21300000,
+        "guid": "9aa491773b1ecba4eafaefd92e9dd6f2",
+        "type": 3
+      }
+    },
+    "warehouse": {
+      "name": "물류센터",
+      "description": "컨베이어 위 상자를 A·B·C 구역으로 끌어다 분류해요.",
+      "howto": "왼쪽에서 들어오는 상자를 끌어서 상자에 적힌 글자·색과 같은 구역 수레에 놓으세요. 끝까지 지나가거나 다른 구역에 넣은 상자는 보너스가 없어요. 처음 10초는 천천히 움직여요.",
+      "unlockDay": 4,
+      "durationSeconds": 75,
+      "basePay": 60000,
+      "boxBonus": 2000,
+      "bonusCap": 50000,
+      "conditionCost": 23,
+      "maxBoxes": 25,
+      "firstBoxSeconds": 2,
+      "spawnInterval": 2.5,
+      "slowSeconds": 10,
+      "slowSpeedMult": 0.6,
+      "travelSeconds": 9,
+      "maxOnBelt": 4,
+      "background": {
+        "fileID": 21300000,
+        "guid": "ea5fe3b96d65e3c408ee366bc2131250",
+        "type": 3
+      },
+      "conveyor": {
+        "fileID": 21300000,
+        "guid": "111ee99f4fe210543aef2a098d7ce02d",
+        "type": 3
+      },
+      "box": {
+        "fileID": 21300000,
+        "guid": "120be48e34927fa44b83fd9817b14260",
+        "type": 3
+      },
+      "cart": {
+        "fileID": 21300000,
+        "guid": "abe83661d6342f244a9760a95fb98b20",
+        "type": 3
+      },
+      "sparkle": {
+        "fileID": 21300000,
+        "guid": "11ddc92debbcb364486c8ef9ec3cac7c",
+        "type": 3
+      }
+    },
+    "snaps": [
+      {
+        "kind": "store",
+        "sceneId": "SCN_JOB_STORE",
+        "lineNormal": "근무 끝. 오늘 번 건 집에서 차분히 확인하자.",
+        "linePerform": "오늘 꽤 잘 정리했네. 내 예산도 이렇게 맞아 주면 좋겠다.",
+        "lineTired": "손님한테 쓰던 밝은 목소리도 잠깐 퇴근.",
+        "lineMistake": "다음엔 결제 방법부터 한 번 더.",
+        "mistakeKind": "payment"
+      },
+      {
+        "kind": "construction",
+        "sceneId": "SCN_JOB_CONSTRUCTION",
+        "lineNormal": "오늘 몫은 여기까지. 저녁은 앉아서 시작하자.",
+        "linePerform": "옮긴 만큼 쌓이는 건, 바로 보여서 좋네.",
+        "lineTired": "짐은 내려놨는데 어깨는 아직 근무 중이네.",
+        "lineMistake": "다음엔 내가 버틸 만큼만 들자.",
+        "mistakeKind": "drop"
+      },
+      {
+        "kind": "delivery",
+        "sceneId": "SCN_JOB_DELIVERY",
+        "lineNormal": "이제 내 목적지는 집.",
+        "linePerform": "오늘 익힌 길은 다음에도 기억해 둬야지.",
+        "lineTired": "앉아서 보는 화면이 이렇게 반가울 줄이야.",
+        "lineMistake": "다음엔 그 갈림길부터 다시 보자.",
+        "mistakeKind": "late"
+      },
+      {
+        "kind": "tutor",
+        "sceneId": "SCN_JOB_TUTOR",
+        "lineNormal": "설명했던 건 정리 끝. 내 생각도 한 줄 남겨 볼까.",
+        "linePerform": "오늘은 설명이 잘 통했네. 내 선택도 말로 설명할 수 있으면 좋겠다.",
+        "lineTired": "말은 많이 했으니까, 이제는 잠깐 조용히.",
+        "lineMistake": "나도 다시 읽으니까 보이네.",
+        "mistakeKind": "wrong"
+      },
+      {
+        "kind": "cafe",
+        "sceneId": "SCN_JOB_CAFE",
+        "lineNormal": "여기는 순서를 맞추면 완성이네. 집에 가면 내 순서를 정해 보자.",
+        "linePerform": "손이 좀 익었네. 내일도 이 느낌 기억해 두자.",
+        "lineTired": "컵은 반듯하게. 어깨는 조금 느슨하게.",
+        "lineMistake": "순서 하나가 달랐구나. 다음엔 완성 전에 확인.",
+        "mistakeKind": "wrong"
+      },
+      {
+        "kind": "office",
+        "sceneId": "SCN_JOB_OFFICE",
+        "lineNormal": "오늘 문서는 여기까지. 내 예산도 한 번 확인하고.",
+        "linePerform": "같은지 다른지 확인하는 건 자신 있지.",
+        "lineTired": "작은 글씨는 잠깐 쉬었다 보자.",
+        "lineMistake": "한 번 더 봤으면 보였겠다. 내일은 제출 전에.",
+        "mistakeKind": "wrong"
+      },
+      {
+        "kind": "warehouse",
+        "sceneId": "SCN_JOB_WAREHOUSE",
+        "lineNormal": "오늘 물건은 정리 끝. 이제 내 시간도 정리하자.",
+        "linePerform": "하나씩 끝나는 게 보여서 좋네.",
+        "lineTired": "장갑부터 내려놓고, 잠깐 손에 힘 빼기.",
+        "lineMistake": "다음엔 라벨을 먼저 보고 움직이자.",
+        "mistakeKind": "missort"
+      }
+    ],
+    "snapRepeatGapDays": 2,
+    "snapPerformRatio": 0.6,
+    "snapTiredBelow": 85,
+    "schedule": {
+      "weekDays": 7,
+      "choiceDaysPerWeek": 2,
+      "maxSameStreak": 2,
+      "firstDayKind": "store",
+      "title": "이번 주 근무표",
+      "note": "날마다 두 알바 중 하나를 미리 골라 둘 수 있어요. 아침에 근무를 시작하기 전까지는 바꿀 수 있고, 쉬는 건 언제든 가능해요.",
+      "dailyPair": 1,
+      "lowCostMax": 14,
+      "highCostMin": 20,
+      "maxOffersPerWeek": 3
+    },
+    "conditionCost": 10,
+    "customerPatienceSeconds": {
+      "x": 14,
+      "y": 20
+    },
+    "nextCustomerDelay": 0.6,
+    "itemsPerCustomer": {
+      "x": 1,
+      "y": 4
+    },
+    "cashBills": [
+      1000,
+      5000,
+      10000,
+      50000
+    ],
+    "items": [
+      {
+        "name": "삼각김밥",
+        "price": 1300,
+        "color": {
+          "r": 0.99215686,
+          "g": 0.94509804,
+          "b": 0.8235294,
+          "a": 1
+        },
+        "image": {
+          "fileID": 21300000,
+          "guid": "8738ab863714f1b43826b9b99c9e401f",
+          "type": 3
+        },
+        "barcode": 8801043
+      },
+      {
+        "name": "바나나우유",
+        "price": 1700,
+        "color": {
+          "r": 1,
+          "g": 0.95686275,
+          "b": 0.7607843,
+          "a": 1
+        },
+        "image": {
+          "fileID": 21300000,
+          "guid": "b7d14cbe1499b0244886bb9e8481c3cf",
+          "type": 3
+        },
+        "barcode": 8801104
+      },
+      {
+        "name": "컵라면",
+        "price": 1500,
+        "color": {
+          "r": 1,
+          "g": 0.88235295,
+          "b": 0.8392157,
+          "a": 1
+        },
+        "image": {
+          "fileID": 21300000,
+          "guid": "6a833b162f5efc94db70f446a5ba6c6f",
+          "type": 3
+        },
+        "barcode": 8801073
+      },
+      {
+        "name": "생수",
+        "price": 900,
+        "color": {
+          "r": 0.8901961,
+          "g": 0.9529412,
+          "b": 1,
+          "a": 1
+        },
+        "image": {
+          "fileID": 21300000,
+          "guid": "5a42756fd2a120f4eab97ca3d6cab9ec",
+          "type": 3
+        },
+        "barcode": 8801094
+      },
+      {
+        "name": "도시락",
+        "price": 4800,
+        "color": {
+          "r": 0.9137255,
+          "g": 0.96862745,
+          "b": 0.9098039,
+          "a": 1
+        },
+        "image": {
+          "fileID": 21300000,
+          "guid": "4dbf3ac2b4edd8b48be6510ffa2f3670",
+          "type": 3
+        },
+        "barcode": 8801118
+      },
+      {
+        "name": "탄산음료",
+        "price": 1800,
+        "color": {
+          "r": 0.9098039,
+          "g": 0.9019608,
+          "b": 1,
+          "a": 1
+        },
+        "image": {
+          "fileID": 21300000,
+          "guid": "f8fc462a0ef5c91429ad87c041895bcc",
+          "type": 3
+        },
+        "barcode": 8801056
+      },
+      {
+        "name": "젤리",
+        "price": 1200,
+        "color": {
+          "r": 1,
+          "g": 0.8901961,
+          "b": 0.9411765,
+          "a": 1
+        },
+        "image": {
+          "fileID": 21300000,
+          "guid": "570e42df69f86fe4a90285bffb04fa52",
+          "type": 3
+        },
+        "barcode": 8801117
+      },
+      {
+        "name": "샌드위치",
+        "price": 3200,
+        "color": {
+          "r": 1,
+          "g": 0.9411765,
+          "b": 0.87058824,
+          "a": 1
+        },
+        "image": {
+          "fileID": 21300000,
+          "guid": "e975518f919e8fc4cab768f00767c0f1",
+          "type": 3
+        },
+        "barcode": 8801128
+      },
+      {
+        "name": "커피",
+        "price": 2500,
+        "color": {
+          "r": 0.94509804,
+          "g": 0.9019608,
+          "b": 0.8627451,
+          "a": 1
+        },
+        "image": {
+          "fileID": 21300000,
+          "guid": "4bc3e3706b2290b458270518247037e9",
+          "type": 3
+        },
+        "barcode": 8801037
+      },
+      {
+        "name": "과자",
+        "price": 1600,
+        "color": {
+          "r": 1,
+          "g": 0.92156863,
+          "b": 0.81960785,
+          "a": 1
+        },
+        "image": {
+          "fileID": 21300000,
+          "guid": "b781fc35263c6f74d88bf634cf5cd3f8",
+          "type": 3
+        },
+        "barcode": 8801019
+      },
+      {
+        "name": "아이스크림",
+        "price": 2000,
+        "color": {
+          "r": 0.9019608,
+          "g": 0.9647059,
+          "b": 1,
+          "a": 1
+        },
+        "image": {
+          "fileID": 21300000,
+          "guid": "cdbca7c4be14cf846a2cd875a30f4cad",
+          "type": 3
+        },
+        "barcode": 8801062
+      },
+      {
+        "name": "볼펜",
+        "price": 1000,
+        "color": {
+          "r": 0.93333334,
+          "g": 0.94509804,
+          "b": 0.9607843,
+          "a": 1
+        },
+        "image": {
+          "fileID": 21300000,
+          "guid": "685eb70dc655fe540b053b8db525114f",
+          "type": 3
+        },
+        "barcode": 8801099
+      }
+    ],
+    "payments": [
+      {
+        "id": "card",
+        "label": "카드 결제",
+        "lines": [
+          "카드로 할게요.",
+          "카드요.",
+          "카드로 계산해 주세요."
+        ]
+      },
+      {
+        "id": "cash",
+        "label": "현금 결제",
+        "lines": [
+          "현금이요.",
+          "현금으로 낼게요.",
+          "잔돈 있어요? 현금이요."
+        ]
+      },
+      {
+        "id": "mobile",
+        "label": "간편결제 (폰·바코드)",
+        "lines": [
+          "폰으로 결제할게요.",
+          "바코드 결제 되죠?",
+          "앱으로 할게요."
+        ]
+      }
+    ],
+    "customers": [
+      {
+        "name": "강하린 · 출근길 직장인",
+        "image": {
+          "fileID": 21300000,
+          "guid": "81807d5ef3860884aaea70881a4a599f",
+          "type": 3
+        }
+      },
+      {
+        "name": "백소은 · 대학생",
+        "image": {
+          "fileID": 21300000,
+          "guid": "dfd2f39cd19140945b82586bc533b254",
+          "type": 3
+        }
+      },
+      {
+        "name": "차나리 · 아침 러너",
+        "image": {
+          "fileID": 21300000,
+          "guid": "0a1472b902db91f469045351064d959b",
+          "type": 3
+        }
+      },
+      {
+        "name": "이도아 · 야간 근무자",
+        "image": {
+          "fileID": 21300000,
+          "guid": "0936880c510d7bd4e806918c1f035cbd",
+          "type": 3
+        }
+      }
+    ],
+    "lines": {
+      "greetings": [
+        "이거 계산해 주세요.",
+        "안녕하세요, 이것만요.",
+        "봉투는 괜찮아요.",
+        "급해서요, 빨리 부탁해요!",
+        "적립은 안 해도 돼요."
+      ],
+      "thanks": [
+        "감사합니다! 안녕히 가세요.",
+        "적립하시겠어요? …감사합니다!",
+        "좋은 하루 되세요!"
+      ],
+      "wrongPayment": [
+        "앗, 손님이 말한 결제 방법이 아니에요.",
+        "결제 방법을 다시 확인해 주세요."
+      ],
+      "wrongChange": [
+        "거스름돈이 맞지 않아요.",
+        "다시 계산해 볼까요?"
+      ],
+      "customerLeft": [
+        "손님이 기다리다 돌아갔어요…",
+        "앗, 너무 오래 걸렸나 봐요."
+      ]
+    }
+  },
+  "cutscenes": {
+    "settings": {
+      "charsPerSecond": 28,
+      "cameraZoomPerSecond": 0.004
+    },
+    "defaultScene": {
+      "id": "CS_default_sleep",
+      "title": "오늘도 수고했어",
+      "category": "기타",
+      "priority": 0,
+      "repeatable": 1,
+      "enabled": 1,
+      "countsForCollection": 1,
+      "secret": 0,
+      "image": {
+        "fileID": 21300000,
+        "guid": "3f9a104ae67d45640b8d6cb042dffcd0",
+        "type": 3
+      },
+      "useCharacterLayer": 1,
+      "characterOverride": {
+        "fileID": 0
+      },
+      "screenOverlay": 0,
+      "screenRect": {
+        "serializedVersion": 2,
+        "x": 0.6,
+        "y": 0.4,
+        "width": 0.33,
+        "height": 0.35
+      },
+      "hint": null,
+      "conditionText": null,
+      "conditions": {
+        "mode": 0,
+        "items": []
+      },
+      "lines": [
+        {
+          "speaker": "서하",
+          "text": "알람 맞췄고… 내일 근무복도 꺼내 뒀고.",
+          "expression": "tired",
+          "image": {
+            "fileID": 0
+          }
+        },
+        {
+          "speaker": "서하",
+          "text": "잘 자, 나.",
+          "expression": "normal",
+          "image": {
+            "fileID": 0
+          }
+        }
+      ]
+    },
+    "scenes": [
+      {
+        "id": "CS_first_profit",
+        "title": "오늘 디저트는 두 개",
+        "category": "성공",
+        "priority": 30,
+        "repeatable": 0,
+        "enabled": 1,
+        "countsForCollection": 1,
+        "secret": 0,
+        "image": {
+          "fileID": "-962670196277887176",
+          "guid": "d5f7340db60a3b5478f581d0ab8c305a",
+          "type": 3
+        },
+        "useCharacterLayer": 0,
+        "characterOverride": {
+          "fileID": 0
+        },
+        "screenOverlay": 0,
+        "screenRect": {
+          "serializedVersion": 2,
+          "x": 0.6,
+          "y": 0.4,
+          "width": 0.33,
+          "height": 0.35
+        },
+        "hint": "처음으로 웃으며 끝난 밤",
+        "conditionText": "거래가 있었던 밤에 일일 실현 순손익이 처음으로 플러스",
+        "conditions": {
+          "mode": 0,
+          "items": [
+            {
+              "stat": "trades_today",
+              "op": 0,
+              "value": 1
+            },
+            {
+              "stat": "realized_today",
+              "op": 1,
+              "value": 0
+            }
+          ]
+        },
+        "lines": [
+          {
+            "speaker": "서하",
+            "text": "오늘 실현 손익… 플러스. 수수료까지 빼고도.",
+            "expression": "surprised",
+            "image": {
+              "fileID": "-962670196277887176",
+              "guid": "d5f7340db60a3b5478f581d0ab8c305a",
+              "type": 3
+            }
+          },
+          {
+            "speaker": null,
+            "text": "편의점에서 사 온 봉투를 작은 식탁에 내려놓는다. 서하는 딸기 롤케이크와 푸딩을 번갈아 든다.",
+            "expression": null,
+            "image": {
+              "fileID": "6435332589438124401",
+              "guid": "d00cfb481b9130c49a8d25d19eacbb98",
+              "type": 3
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "…오늘은 두 개. 딱 오늘만.",
+            "expression": "happy",
+            "image": {
+              "fileID": "-8519630604027102365",
+              "guid": "fd646a920fb115249810aa146b3b06fe",
+              "type": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "CS_big_win",
+        "title": "표정 관리 실패",
+        "category": "성공",
+        "priority": 50,
+        "repeatable": 1,
+        "enabled": 1,
+        "countsForCollection": 1,
+        "secret": 0,
+        "image": {
+          "fileID": 21300000,
+          "guid": "3f9a104ae67d45640b8d6cb042dffcd0",
+          "type": 3
+        },
+        "useCharacterLayer": 1,
+        "characterOverride": {
+          "fileID": 0
+        },
+        "screenOverlay": 0,
+        "screenRect": {
+          "serializedVersion": 2,
+          "x": 0.6,
+          "y": 0.4,
+          "width": 0.33,
+          "height": 0.35
+        },
+        "hint": "침착한 척이 어려운 밤",
+        "conditionText": "하루 실현 순이익 50,000원 이상이면서 거래 시작 자금 대비 10% 이상",
+        "conditions": {
+          "mode": 0,
+          "items": [
+            {
+              "stat": "realized_today",
+              "op": 0,
+              "value": 50000
+            },
+            {
+              "stat": "return_today",
+              "op": 0,
+              "value": 0.1
+            }
+          ]
+        },
+        "lines": [
+          {
+            "speaker": "서하",
+            "text": "음. 괜찮네. 계획대로였어.",
+            "expression": "focus",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": null,
+            "text": "노트북을 덮고 침대로 몸을 던진다. 베개에 얼굴을 묻고 발을 동동.",
+            "expression": null,
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "…계획대로였다니까!",
+            "expression": "happy",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "CS_confidence",
+        "title": "조금씩 쌓인 자신감",
+        "category": "성공",
+        "priority": 45,
+        "repeatable": 1,
+        "enabled": 1,
+        "countsForCollection": 1,
+        "secret": 0,
+        "image": {
+          "fileID": 21300000,
+          "guid": "3f9a104ae67d45640b8d6cb042dffcd0",
+          "type": 3
+        },
+        "useCharacterLayer": 1,
+        "characterOverride": {
+          "fileID": 0
+        },
+        "screenOverlay": 0,
+        "screenRect": {
+          "serializedVersion": 2,
+          "x": 0.6,
+          "y": 0.4,
+          "width": 0.33,
+          "height": 0.35
+        },
+        "hint": "거래한 밤이 여러 번 이어지면",
+        "conditionText": "거래가 있었던 밤에 3번 연속 실현 순이익",
+        "conditions": {
+          "mode": 0,
+          "items": [
+            {
+              "stat": "consecutive_profit_nights",
+              "op": 0,
+              "value": 3
+            }
+          ]
+        },
+        "lines": [
+          {
+            "speaker": null,
+            "text": "매일 적던 가계부. 최근 칸에는 작은 플러스가 이어져 있다.",
+            "expression": null,
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "운이었을 수도 있어. 그래도 내가 고른 거야.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "CS_nobody_believed",
+        "title": "아무도 안 믿던 글",
+        "category": "정보",
+        "priority": 55,
+        "repeatable": 1,
+        "enabled": 1,
+        "countsForCollection": 1,
+        "secret": 0,
+        "image": {
+          "fileID": 21300000,
+          "guid": "3f9a104ae67d45640b8d6cb042dffcd0",
+          "type": 3
+        },
+        "useCharacterLayer": 1,
+        "characterOverride": {
+          "fileID": 0
+        },
+        "screenOverlay": 0,
+        "screenRect": {
+          "serializedVersion": 2,
+          "x": 0.6,
+          "y": 0.4,
+          "width": 0.33,
+          "height": 0.35
+        },
+        "hint": "묻혀 있던 글을 다시 찾아보게 되는 밤",
+        "conditionText": "관련 소문을 읽고 공식 확인 전에 매수, 같은 사건의 호재 확인 뒤 10,000원 이상 이익 실현",
+        "conditions": {
+          "mode": 0,
+          "items": [
+            {
+              "stat": "rumor_early_profit_today",
+              "op": 0,
+              "value": 10000
+            }
+          ]
+        },
+        "lines": [
+          {
+            "speaker": null,
+            "text": "추천 0, 댓글 하나. 서하는 오래전 글을 다시 열어 본다.",
+            "expression": null,
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "이 글 쓴 사람도 지금 웃고 있으려나.",
+            "expression": "happy",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "…다음엔 이렇게 운 좋지 않을 수도 있지만.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "CS_so_many_likes",
+        "title": "추천은 많았는데",
+        "category": "정보",
+        "priority": 52,
+        "repeatable": 1,
+        "enabled": 1,
+        "countsForCollection": 1,
+        "secret": 0,
+        "image": {
+          "fileID": 21300000,
+          "guid": "3f9a104ae67d45640b8d6cb042dffcd0",
+          "type": 3
+        },
+        "useCharacterLayer": 1,
+        "characterOverride": {
+          "fileID": 0
+        },
+        "screenOverlay": 0,
+        "screenRect": {
+          "serializedVersion": 2,
+          "x": 0.6,
+          "y": 0.4,
+          "width": 0.33,
+          "height": 0.35
+        },
+        "hint": "추천 수를 다시 세어 보는 밤",
+        "conditionText": "관련 소문을 읽고 공식 발표 전에 매수, 같은 사건이 악재로 확인된 뒤 10,000원 이상 손실 확정",
+        "conditions": {
+          "mode": 0,
+          "items": [
+            {
+              "stat": "false_rumor_loss_today",
+              "op": 0,
+              "value": 10000
+            }
+          ]
+        },
+        "lines": [
+          {
+            "speaker": null,
+            "text": "인기글 표시가 붙어 있던 글. 추천 수는 그대로다.",
+            "expression": null,
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "숫자가 많다고 맞는 건 아니었네.",
+            "expression": "sad",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": null,
+            "text": "서하는 조용히 브라우저 탭을 닫는다.",
+            "expression": null,
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "CS_news_was_true",
+        "title": "기사는 진짜였잖아",
+        "category": "정보",
+        "priority": 48,
+        "repeatable": 1,
+        "enabled": 1,
+        "countsForCollection": 1,
+        "secret": 0,
+        "image": {
+          "fileID": "-7097712052666167470",
+          "guid": "0e2e854687458c94ea17d675d14d71cf",
+          "type": 3
+        },
+        "useCharacterLayer": 0,
+        "characterOverride": {
+          "fileID": 0
+        },
+        "screenOverlay": 1,
+        "screenRect": {
+          "serializedVersion": 2,
+          "x": 0.598,
+          "y": 0.395,
+          "width": 0.332,
+          "height": 0.36
+        },
+        "hint": "사실과 가격 사이에서",
+        "conditionText": "확인된 호재 뉴스를 읽은 뒤 진입했지만 그 종목에서 5,000원 이상 손실 확정",
+        "conditions": {
+          "mode": 0,
+          "items": [
+            {
+              "stat": "news_chase_loss_today",
+              "op": 0,
+              "value": 5000
+            }
+          ]
+        },
+        "lines": [
+          {
+            "speaker": "서하",
+            "text": "기사는 맞았는데.",
+            "expression": "sad",
+            "image": {
+              "fileID": "-7097712052666167470",
+              "guid": "0e2e854687458c94ea17d675d14d71cf",
+              "type": 3
+            }
+          },
+          {
+            "speaker": null,
+            "text": "기사 게시 시각과 차트를 번갈아 본다. 그 전에 이미 올라 있던 캔들.",
+            "expression": null,
+            "image": {
+              "fileID": "-7097712052666167470",
+              "guid": "0e2e854687458c94ea17d675d14d71cf",
+              "type": 3
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "내가 산 가격은…….",
+            "expression": "tired",
+            "image": {
+              "fileID": "8283235002595709618",
+              "guid": "890e6be880d14194ba88b1279d93dfc2",
+              "type": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "CS_first_loan",
+        "title": "빌린 돈의 무게",
+        "category": "대출",
+        "priority": 40,
+        "repeatable": 0,
+        "enabled": 1,
+        "countsForCollection": 1,
+        "secret": 0,
+        "image": {
+          "fileID": "-8616969264084677223",
+          "guid": "facab21e0e023e74f9d4e590204a1ee8",
+          "type": 3
+        },
+        "useCharacterLayer": 0,
+        "characterOverride": {
+          "fileID": 0
+        },
+        "screenOverlay": 0,
+        "screenRect": {
+          "serializedVersion": 2,
+          "x": 0.6,
+          "y": 0.4,
+          "width": 0.33,
+          "height": 0.35
+        },
+        "hint": "평소보다 주문 버튼이 무거운 밤",
+        "conditionText": "처음 대출을 받은 날 한 번 이상 체결",
+        "conditions": {
+          "mode": 0,
+          "items": [
+            {
+              "stat": "took_loan_today",
+              "op": 4,
+              "value": 1
+            },
+            {
+              "stat": "trades_today",
+              "op": 0,
+              "value": 1
+            }
+          ]
+        },
+        "lines": [
+          {
+            "speaker": null,
+            "text": "평소라면 아무렇지 않게 눌렀을 금액. 커서가 매수 버튼 위에서 멈춘다.",
+            "expression": null,
+            "image": {
+              "fileID": "-8616969264084677223",
+              "guid": "facab21e0e023e74f9d4e590204a1ee8",
+              "type": 3
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "이건 내 돈이 아니야. 갚아야 하는 돈이야.",
+            "expression": "focus",
+            "image": {
+              "fileID": "4052707167708311217",
+              "guid": "eb0f1d4f27167694dac2c8ec59f6677f",
+              "type": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "CS_loan_cleared",
+        "title": "내 돈으로 돌아온 밤",
+        "category": "대출",
+        "priority": 60,
+        "repeatable": 1,
+        "enabled": 1,
+        "countsForCollection": 1,
+        "secret": 0,
+        "image": {
+          "fileID": 21300000,
+          "guid": "3f9a104ae67d45640b8d6cb042dffcd0",
+          "type": 3
+        },
+        "useCharacterLayer": 1,
+        "characterOverride": {
+          "fileID": 0
+        },
+        "screenOverlay": 0,
+        "screenRect": {
+          "serializedVersion": 2,
+          "x": 0.6,
+          "y": 0.4,
+          "width": 0.33,
+          "height": 0.35
+        },
+        "hint": "남아 있던 숫자가 0이 되는 밤",
+        "conditionText": "이전 날짜부터 남아 있던 추가 대출과 이자를 전액 상환",
+        "conditions": {
+          "mode": 0,
+          "items": [
+            {
+              "stat": "loan_cleared_today",
+              "op": 4,
+              "value": 1
+            }
+          ]
+        },
+        "lines": [
+          {
+            "speaker": null,
+            "text": "상환 완료. 서하는 화면을 한참 본다.",
+            "expression": null,
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "오늘은 편의점 푸딩. 내 돈으로.",
+            "expression": "happy",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "CS_first_repay",
+        "title": "줄어든 숫자",
+        "category": "부채",
+        "priority": 32,
+        "repeatable": 0,
+        "enabled": 1,
+        "countsForCollection": 1,
+        "secret": 0,
+        "image": {
+          "fileID": "5728388695101129027",
+          "guid": "c97ee86f682302f4e82d52dcf3a762ed",
+          "type": 3
+        },
+        "useCharacterLayer": 0,
+        "characterOverride": {
+          "fileID": 0
+        },
+        "screenOverlay": 0,
+        "screenRect": {
+          "serializedVersion": 2,
+          "x": 0.6,
+          "y": 0.4,
+          "width": 0.33,
+          "height": 0.35
+        },
+        "hint": "아주 조금이라도",
+        "conditionText": "시작 부채를 처음으로 상환",
+        "conditions": {
+          "mode": 0,
+          "items": [
+            {
+              "stat": "repaid_starting_debt_today",
+              "op": 1,
+              "value": 0
+            }
+          ]
+        },
+        "lines": [
+          {
+            "speaker": null,
+            "text": "상환 안내서의 숫자가 아주 조금 바뀌었다. 끝자리 몇 개.",
+            "expression": null,
+            "image": {
+              "fileID": "5728388695101129027",
+              "guid": "c97ee86f682302f4e82d52dcf3a762ed",
+              "type": 3
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "티도 안 나네. …그래도 줄었어.",
+            "expression": "normal",
+            "image": {
+              "fileID": "-3377027057905332445",
+              "guid": "8b8eda94ea782954691d46334e21e8e9",
+              "type": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "CS_still_working",
+        "title": "내일도 출근",
+        "category": "생활",
+        "priority": 35,
+        "repeatable": 1,
+        "enabled": 1,
+        "countsForCollection": 1,
+        "secret": 0,
+        "image": {
+          "fileID": 21300000,
+          "guid": "3f9a104ae67d45640b8d6cb042dffcd0",
+          "type": 3
+        },
+        "useCharacterLayer": 1,
+        "characterOverride": {
+          "fileID": 0
+        },
+        "screenOverlay": 0,
+        "screenRect": {
+          "serializedVersion": 2,
+          "x": 0.6,
+          "y": 0.4,
+          "width": 0.33,
+          "height": 0.35
+        },
+        "hint": "알람을 한 번 더 확인하는 밤",
+        "conditionText": "거래 종료 시 투자 가능 자산 50,000원 이하이고 추가 대출이 남아 있음",
+        "conditions": {
+          "mode": 0,
+          "items": [
+            {
+              "stat": "investable_assets",
+              "op": 2,
+              "value": 50000
+            },
+            {
+              "stat": "loan_balance",
+              "op": 1,
+              "value": 0
+            }
+          ]
+        },
+        "lines": [
+          {
+            "speaker": null,
+            "text": "옷걸이의 편의점 근무복을 꺼내 의자에 걸어 둔다.",
+            "expression": null,
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "알람 두 개. 지각하면 안 되니까.",
+            "expression": "tired",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "내일도 다녀올게.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "CS_no_trade",
+        "title": "아무것도 안 하는 용기",
+        "category": "생활",
+        "priority": 10,
+        "repeatable": 1,
+        "enabled": 1,
+        "countsForCollection": 1,
+        "secret": 0,
+        "image": {
+          "fileID": 21300000,
+          "guid": "3f9a104ae67d45640b8d6cb042dffcd0",
+          "type": 3
+        },
+        "useCharacterLayer": 1,
+        "characterOverride": {
+          "fileID": 0
+        },
+        "screenOverlay": 0,
+        "screenRect": {
+          "serializedVersion": 2,
+          "x": 0.6,
+          "y": 0.4,
+          "width": 0.33,
+          "height": 0.35
+        },
+        "hint": "지켜보기만 한 밤",
+        "conditionText": "거래 세션을 120분 이상 지켜보고 한 번도 매매하지 않음",
+        "conditions": {
+          "mode": 0,
+          "items": [
+            {
+              "stat": "trades_today",
+              "op": 4,
+              "value": 0
+            },
+            {
+              "stat": "session_ticks_watched",
+              "op": 0,
+              "value": 120
+            }
+          ]
+        },
+        "lines": [
+          {
+            "speaker": null,
+            "text": "주문창을 닫고 따뜻한 보리차를 따른다.",
+            "expression": null,
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "안 샀다고 진 건 아니지.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "CS_dozed",
+        "title": "차트보다 먼저 졸았다",
+        "category": "컨디션",
+        "priority": 25,
+        "repeatable": 1,
+        "enabled": 1,
+        "countsForCollection": 1,
+        "secret": 0,
+        "image": {
+          "fileID": 21300000,
+          "guid": "3f9a104ae67d45640b8d6cb042dffcd0",
+          "type": 3
+        },
+        "useCharacterLayer": 1,
+        "characterOverride": {
+          "fileID": 0
+        },
+        "screenOverlay": 0,
+        "screenRect": {
+          "serializedVersion": 2,
+          "x": 0.6,
+          "y": 0.4,
+          "width": 0.33,
+          "height": 0.35
+        },
+        "hint": "눈꺼풀이 무거운 밤",
+        "conditionText": "컨디션 20 미만 상태로 거래를 마침",
+        "conditions": {
+          "mode": 0,
+          "items": [
+            {
+              "stat": "condition",
+              "op": 3,
+              "value": 20
+            }
+          ]
+        },
+        "lines": [
+          {
+            "speaker": null,
+            "text": "모니터 불빛 아래, 서하가 책상에 엎드려 있다.",
+            "expression": null,
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "한 번만… 더 보고… 자자…",
+            "expression": "tired",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "CS_warm_meal",
+        "title": "수익보다 따뜻한 한 끼",
+        "category": "컨디션",
+        "priority": 28,
+        "repeatable": 1,
+        "enabled": 1,
+        "countsForCollection": 1,
+        "secret": 0,
+        "image": {
+          "fileID": 21300000,
+          "guid": "3f9a104ae67d45640b8d6cb042dffcd0",
+          "type": 3
+        },
+        "useCharacterLayer": 1,
+        "characterOverride": {
+          "fileID": 0
+        },
+        "screenOverlay": 0,
+        "screenRect": {
+          "serializedVersion": 2,
+          "x": 0.6,
+          "y": 0.4,
+          "width": 0.33,
+          "height": 0.35
+        },
+        "hint": "속상한 날의 밥",
+        "conditionText": "손실이 난 밤에 식사로 컨디션을 회복",
+        "conditions": {
+          "mode": 0,
+          "items": [
+            {
+              "stat": "meal_used_today",
+              "op": 0,
+              "value": 1
+            },
+            {
+              "stat": "realized_today",
+              "op": 3,
+              "value": 0
+            }
+          ]
+        },
+        "lines": [
+          {
+            "speaker": null,
+            "text": "김이 오르는 국물. 숟가락을 든 손이 잠깐 멈춘다.",
+            "expression": null,
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "그래도 밥은 맛있다.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "CS_enough_today",
+        "title": "오늘은 여기까지",
+        "category": "컨디션",
+        "priority": 20,
+        "repeatable": 1,
+        "enabled": 1,
+        "countsForCollection": 1,
+        "secret": 0,
+        "image": {
+          "fileID": 21300000,
+          "guid": "3f9a104ae67d45640b8d6cb042dffcd0",
+          "type": 3
+        },
+        "useCharacterLayer": 1,
+        "characterOverride": {
+          "fileID": 0
+        },
+        "screenOverlay": 0,
+        "screenRect": {
+          "serializedVersion": 2,
+          "x": 0.6,
+          "y": 0.4,
+          "width": 0.33,
+          "height": 0.35
+        },
+        "hint": "스스로 멈춘 밤",
+        "conditionText": "피곤한 상태(컨디션 45 미만)에서 장 마감 전에 거래를 마침",
+        "conditions": {
+          "mode": 0,
+          "items": [
+            {
+              "stat": "ended_early",
+              "op": 4,
+              "value": 1
+            },
+            {
+              "stat": "condition",
+              "op": 3,
+              "value": 45
+            }
+          ]
+        },
+        "lines": [
+          {
+            "speaker": "서하",
+            "text": "더 보면 더 이상한 걸 살 것 같아.",
+            "expression": "tired",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": null,
+            "text": "노트북을 덮는다. 오늘은 여기까지.",
+            "expression": null,
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "CS_next_home",
+        "title": "다음 집에서는",
+        "category": "생활",
+        "priority": 58,
+        "repeatable": 0,
+        "enabled": 1,
+        "countsForCollection": 1,
+        "secret": 0,
+        "image": {
+          "fileID": 21300000,
+          "guid": "3f9a104ae67d45640b8d6cb042dffcd0",
+          "type": 3
+        },
+        "useCharacterLayer": 1,
+        "characterOverride": {
+          "fileID": 0
+        },
+        "screenOverlay": 0,
+        "screenRect": {
+          "serializedVersion": 2,
+          "x": 0.6,
+          "y": 0.4,
+          "width": 0.33,
+          "height": 0.35
+        },
+        "hint": "집 사진 대신 계획을 적는 밤",
+        "conditionText": "밤 종료 시 생활 진척액 3,000,000원 이상 (이사 목표 임시값)",
+        "conditions": {
+          "mode": 0,
+          "items": [
+            {
+              "stat": "life_progress",
+              "op": 0,
+              "value": 3000000
+            }
+          ]
+        },
+        "lines": [
+          {
+            "speaker": null,
+            "text": "늘 저장만 하던 방 사진들. 오늘은 메모장을 연다.",
+            "expression": null,
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "보증금, 이사 날짜, 창문 방향… 진짜로 적어 볼까.",
+            "expression": "happy",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "CS_liquidation",
+        "title": "화면은 꺼도 현실은 남는다",
+        "category": "선물",
+        "priority": 70,
+        "repeatable": 1,
+        "enabled": 0,
+        "countsForCollection": 0,
+        "secret": 0,
+        "image": {
+          "fileID": 0
+        },
+        "useCharacterLayer": 0,
+        "characterOverride": {
+          "fileID": 0
+        },
+        "screenOverlay": 0,
+        "screenRect": {
+          "serializedVersion": 2,
+          "x": 0.6,
+          "y": 0.4,
+          "width": 0.33,
+          "height": 0.35
+        },
+        "hint": "선물 거래 도입 후",
+        "conditionText": "첫 선물 강제 청산 (선물 시스템 도입 전이라 비활성)",
+        "conditions": {
+          "mode": 0,
+          "items": [
+            {
+              "stat": "forced_liquidations_today",
+              "op": 0,
+              "value": 1
+            }
+          ]
+        },
+        "lines": [
+          {
+            "speaker": null,
+            "text": "노트북을 천천히 닫았다가, 다시 연다. 잔액은 그대로다.",
+            "expression": null,
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "CS_daily_first_night",
+        "title": "첫날의 끝",
+        "category": "일상",
+        "priority": 100,
+        "repeatable": 0,
+        "enabled": 1,
+        "countsForCollection": 1,
+        "secret": 0,
+        "image": {
+          "fileID": 21300000,
+          "guid": "3f9a104ae67d45640b8d6cb042dffcd0",
+          "type": 3
+        },
+        "useCharacterLayer": 1,
+        "characterOverride": {
+          "fileID": 0
+        },
+        "screenOverlay": 0,
+        "screenRect": {
+          "serializedVersion": 2,
+          "x": 0.6,
+          "y": 0.4,
+          "width": 0.33,
+          "height": 0.35
+        },
+        "hint": "처음으로 하루를 마친 밤",
+        "conditionText": "첫 결산을 마친 밤 (투자 결과와 상관없음)",
+        "conditions": {
+          "mode": 0,
+          "items": [
+            {
+              "stat": "nights_played",
+              "op": 4,
+              "value": 1
+            }
+          ]
+        },
+        "lines": [
+          {
+            "speaker": "서하",
+            "text": "첫날이 끝났다. 알바하고, 차트 보고… 생각보다 하루가 길었어.",
+            "expression": "tired",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": null,
+            "text": "책상 위에는 오늘 받은 영수증과, 아직 그대로인 3억이라는 숫자.",
+            "expression": null,
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "숫자는 그대로인데, 오늘 한 일은 하나씩 남아 있네.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "무엇을 봤는지, 왜 그렇게 했는지. 내일은 그걸 기억하면서 해 보자.",
+            "expression": "focus",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "…일단 씻고 자자. 내일도, 다녀오겠습니다.",
+            "expression": "happy",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "MT_manager_first_visit",
+        "title": "점장님의 아침",
+        "category": "만남",
+        "priority": 0,
+        "repeatable": 0,
+        "enabled": 1,
+        "countsForCollection": 1,
+        "secret": 0,
+        "image": {
+          "fileID": 21300000,
+          "guid": "624c78ca1bc51d243ad97a680c012020",
+          "type": 3
+        },
+        "useCharacterLayer": 0,
+        "characterOverride": {
+          "fileID": 0
+        },
+        "screenOverlay": 0,
+        "screenRect": {
+          "serializedVersion": 2,
+          "x": 0.6,
+          "y": 0.4,
+          "width": 0.33,
+          "height": 0.35
+        },
+        "hint": "근무 없는 아침, 편의점 앞에서",
+        "conditionText": "3일차 이후 아침에 출근 대신 만남을 고르면",
+        "conditions": {
+          "mode": 0,
+          "items": []
+        },
+        "lines": [
+          {
+            "speaker": null,
+            "text": "근무가 없는 아침. 편의점 앞을 지나는데 유리문이 열린다.",
+            "expression": null,
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "문채린",
+            "text": "서하 씨, 오늘 쉬는 날이죠? 얼굴 보러 잠깐 나왔어요.",
+            "expression": null,
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "점장님… 네, 오늘은 출근 안 하는 날이라서요.",
+            "expression": "surprised",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "문채린",
+            "text": "요즘 밤에 뭘 그렇게 열심히 봐요? 출근할 때마다 눈이 빨개요.",
+            "expression": null,
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "아, 그게… 공부 비슷한 거예요.",
+            "expression": "tired",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "문채린",
+            "text": "뭘 하든 밥은 챙겨 먹어요. 끼니 거르면 계산도 틀려요. 가게에서도, 다른 데서도.",
+            "expression": null,
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "…네. 명심할게요.",
+            "expression": "happy",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "문채린",
+            "text": "다음 근무 때 봐요. 늦지 말고.",
+            "expression": null,
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "SL_first_goal_a",
+        "title": "이 정도는 나한테",
+        "category": "생활",
+        "priority": 0,
+        "repeatable": 0,
+        "enabled": 1,
+        "countsForCollection": 0,
+        "secret": 0,
+        "image": {
+          "fileID": "8032078125815313456",
+          "guid": "6b26ec3235079ce4b8ce3996868ddd7d",
+          "type": 3
+        },
+        "useCharacterLayer": 0,
+        "characterOverride": {
+          "fileID": 0
+        },
+        "screenOverlay": 0,
+        "screenRect": {
+          "serializedVersion": 2,
+          "x": 0.6,
+          "y": 0.4,
+          "width": 0.33,
+          "height": 0.35
+        },
+        "hint": "작은 생활 개선을 고른 밤",
+        "conditionText": "작은 생활 개선을 고른 밤 (생활 성장 선택지에서 재생)",
+        "conditions": {
+          "mode": 0,
+          "items": []
+        },
+        "lines": [
+          {
+            "speaker": null,
+            "text": "지금 방에서 바꾸고 싶은 걸 하나 떠올려 본다. 매일 앉는 이 자리부터.",
+            "expression": null,
+            "image": {
+              "fileID": "8032078125815313456",
+              "guid": "6b26ec3235079ce4b8ce3996868ddd7d",
+              "type": 3
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "이 정도는 나한테 써도 되겠지. 내일도 여기 앉을 거니까.",
+            "expression": "happy",
+            "image": {
+              "fileID": "6930186959057873973",
+              "guid": "25e947dd18e0bc848b6701f4bb9be9f0",
+              "type": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "SL_first_goal_b",
+        "title": "조금 뒤에 사는 거야",
+        "category": "생활",
+        "priority": 0,
+        "repeatable": 0,
+        "enabled": 1,
+        "countsForCollection": 0,
+        "secret": 0,
+        "image": {
+          "fileID": "5044987795156496866",
+          "guid": "1b8cbf30315fe294ab16e1bbe97f053e",
+          "type": 3
+        },
+        "useCharacterLayer": 0,
+        "characterOverride": {
+          "fileID": 0
+        },
+        "screenOverlay": 0,
+        "screenRect": {
+          "serializedVersion": 2,
+          "x": 0.6,
+          "y": 0.4,
+          "width": 0.33,
+          "height": 0.35
+        },
+        "hint": "다음 목표를 위한 준비를 고른 밤",
+        "conditionText": "다음 목표를 위한 준비를 고른 밤 (생활 성장 선택지에서 재생)",
+        "conditions": {
+          "mode": 0,
+          "items": []
+        },
+        "lines": [
+          {
+            "speaker": null,
+            "text": "구매 창을 닫고, 마음에 든 가구 사진을 목표 메모 옆에 남겨 둔다.",
+            "expression": null,
+            "image": {
+              "fileID": "5044987795156496866",
+              "guid": "1b8cbf30315fe294ab16e1bbe97f053e",
+              "type": 3
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "안 사는 게 아니라, 조금 뒤에 사는 거야.",
+            "expression": "happy",
+            "image": {
+              "fileID": "-7425537308808661590",
+              "guid": "039951b82ae5e894886f3281e89eefa7",
+              "type": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "CS_small_happiness",
+        "title": "소소한 행복",
+        "category": "생활",
+        "priority": 18,
+        "repeatable": 1,
+        "enabled": 1,
+        "countsForCollection": 1,
+        "secret": 0,
+        "image": {
+          "fileID": 21300000,
+          "guid": "90acf25c8cea22142aa482dc46548d2a",
+          "type": 3
+        },
+        "useCharacterLayer": 1,
+        "characterOverride": {
+          "fileID": 0
+        },
+        "screenOverlay": 0,
+        "screenRect": {
+          "serializedVersion": 2,
+          "x": 0.6,
+          "y": 0.4,
+          "width": 0.33,
+          "height": 0.35
+        },
+        "hint": "밥을 챙기고, 하루를 마무리하는 시간도 가져 보자.",
+        "conditionText": "밤 행복도 80 이상 · 식사 완료 · 생활 행동 완료",
+        "conditions": {
+          "mode": 0,
+          "items": [
+            {
+              "stat": "happiness",
+              "op": 0,
+              "value": 80
+            },
+            {
+              "stat": "meal_done_today",
+              "op": 4,
+              "value": 1
+            },
+            {
+              "stat": "life_action_done_today",
+              "op": 4,
+              "value": 1
+            }
+          ]
+        },
+        "lines": [
+          {
+            "speaker": "서하",
+            "text": "밥도 먹었고, 산책도 했고… 오늘은 좀 괜찮은 하루였어.",
+            "expression": "happy",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "빚은 그대로인데, 이상하게 마음이 가벼워.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "이런 날이 조금씩 늘어나면 좋겠다.",
+            "expression": "happy",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "CS_dinner_again",
+        "title": "다시 챙긴 저녁",
+        "category": "생활",
+        "priority": 22,
+        "repeatable": 1,
+        "enabled": 1,
+        "countsForCollection": 1,
+        "secret": 0,
+        "image": {
+          "fileID": 21300000,
+          "guid": "90acf25c8cea22142aa482dc46548d2a",
+          "type": 3
+        },
+        "useCharacterLayer": 1,
+        "characterOverride": {
+          "fileID": 0
+        },
+        "screenOverlay": 0,
+        "screenRect": {
+          "serializedVersion": 2,
+          "x": 0.6,
+          "y": 0.4,
+          "width": 0.33,
+          "height": 0.35
+        },
+        "hint": "기운 없는 날에도 저녁 한 끼부터.",
+        "conditionText": "아침 행복도 30 미만 → 밤 40 이상 회복 · 식사 완료",
+        "conditions": {
+          "mode": 0,
+          "items": [
+            {
+              "stat": "happiness_morning",
+              "op": 3,
+              "value": 30
+            },
+            {
+              "stat": "happiness",
+              "op": 0,
+              "value": 40
+            },
+            {
+              "stat": "meal_done_today",
+              "op": 4,
+              "value": 1
+            }
+          ]
+        },
+        "lines": [
+          {
+            "speaker": "서하",
+            "text": "아침엔 아무것도 하기 싫었는데.",
+            "expression": "tired",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "따뜻한 거 먹으니까 조금 살 것 같아.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "내일도 이렇게 하나씩 챙기자.",
+            "expression": "happy",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "SCN_JOB_STORE",
+        "title": "거스름돈은 자신 있는데",
+        "category": "알바 일상",
+        "priority": 0,
+        "repeatable": 1,
+        "enabled": 1,
+        "countsForCollection": 1,
+        "secret": 0,
+        "image": {
+          "fileID": 21300000,
+          "guid": "624c78ca1bc51d243ad97a680c012020",
+          "type": 3
+        },
+        "useCharacterLayer": 1,
+        "characterOverride": {
+          "fileID": 0
+        },
+        "screenOverlay": 0,
+        "screenRect": {
+          "serializedVersion": 2,
+          "x": 0.6,
+          "y": 0.4,
+          "width": 0.33,
+          "height": 0.35
+        },
+        "hint": "이 알바를 끝까지 마쳐 보자.",
+        "conditionText": "해당 알바를 끝까지 마친 날 (첫 완료는 항상, 이후 2일 간격)",
+        "conditions": {
+          "mode": 0,
+          "items": []
+        },
+        "lines": [
+          {
+            "speaker": "서하",
+            "text": "근무 끝. 오늘 번 건 집에서 차분히 확인하자.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "SCN_JOB_CONSTRUCTION",
+        "title": "안전모를 내려놓는 저녁",
+        "category": "알바 일상",
+        "priority": 0,
+        "repeatable": 1,
+        "enabled": 1,
+        "countsForCollection": 1,
+        "secret": 0,
+        "image": {
+          "fileID": 21300000,
+          "guid": "9b90ea33f29557e449fcf6f303126f31",
+          "type": 3
+        },
+        "useCharacterLayer": 1,
+        "characterOverride": {
+          "fileID": 21300000,
+          "guid": "0ae3336432d1cf94abdcbe4376c8fae1",
+          "type": 3
+        },
+        "screenOverlay": 0,
+        "screenRect": {
+          "serializedVersion": 2,
+          "x": 0.6,
+          "y": 0.4,
+          "width": 0.33,
+          "height": 0.35
+        },
+        "hint": "이 알바를 끝까지 마쳐 보자.",
+        "conditionText": "해당 알바를 끝까지 마친 날 (첫 완료는 항상, 이후 2일 간격)",
+        "conditions": {
+          "mode": 0,
+          "items": []
+        },
+        "lines": [
+          {
+            "speaker": "서하",
+            "text": "오늘 몫은 여기까지. 저녁은 앉아서 시작하자.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "SCN_JOB_DELIVERY",
+        "title": "마지막 목적지는 집",
+        "category": "알바 일상",
+        "priority": 0,
+        "repeatable": 1,
+        "enabled": 1,
+        "countsForCollection": 1,
+        "secret": 0,
+        "image": {
+          "fileID": 21300000,
+          "guid": "783e41923b76afb43b1a3ae9bbcf4c40",
+          "type": 3
+        },
+        "useCharacterLayer": 1,
+        "characterOverride": {
+          "fileID": 0
+        },
+        "screenOverlay": 0,
+        "screenRect": {
+          "serializedVersion": 2,
+          "x": 0.6,
+          "y": 0.4,
+          "width": 0.33,
+          "height": 0.35
+        },
+        "hint": "이 알바를 끝까지 마쳐 보자.",
+        "conditionText": "해당 알바를 끝까지 마친 날 (첫 완료는 항상, 이후 2일 간격)",
+        "conditions": {
+          "mode": 0,
+          "items": []
+        },
+        "lines": [
+          {
+            "speaker": "서하",
+            "text": "이제 내 목적지는 집.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "SCN_JOB_TUTOR",
+        "title": "남의 풀이, 내 메모",
+        "category": "알바 일상",
+        "priority": 0,
+        "repeatable": 1,
+        "enabled": 1,
+        "countsForCollection": 1,
+        "secret": 0,
+        "image": {
+          "fileID": 21300000,
+          "guid": "b35a217754ce05244a8998a2daab9725",
+          "type": 3
+        },
+        "useCharacterLayer": 1,
+        "characterOverride": {
+          "fileID": 0
+        },
+        "screenOverlay": 0,
+        "screenRect": {
+          "serializedVersion": 2,
+          "x": 0.6,
+          "y": 0.4,
+          "width": 0.33,
+          "height": 0.35
+        },
+        "hint": "이 알바를 끝까지 마쳐 보자.",
+        "conditionText": "해당 알바를 끝까지 마친 날 (첫 완료는 항상, 이후 2일 간격)",
+        "conditions": {
+          "mode": 0,
+          "items": []
+        },
+        "lines": [
+          {
+            "speaker": "서하",
+            "text": "설명했던 건 정리 끝. 내 생각도 한 줄 남겨 볼까.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "SCN_JOB_CAFE",
+        "title": "레시피는 순서대로",
+        "category": "알바 일상",
+        "priority": 0,
+        "repeatable": 1,
+        "enabled": 1,
+        "countsForCollection": 1,
+        "secret": 0,
+        "image": {
+          "fileID": 21300000,
+          "guid": "7c7da88ad99e56945885abf910beaed8",
+          "type": 3
+        },
+        "useCharacterLayer": 1,
+        "characterOverride": {
+          "fileID": 0
+        },
+        "screenOverlay": 0,
+        "screenRect": {
+          "serializedVersion": 2,
+          "x": 0.6,
+          "y": 0.4,
+          "width": 0.33,
+          "height": 0.35
+        },
+        "hint": "이 알바를 끝까지 마쳐 보자.",
+        "conditionText": "해당 알바를 끝까지 마친 날 (첫 완료는 항상, 이후 2일 간격)",
+        "conditions": {
+          "mode": 0,
+          "items": []
+        },
+        "lines": [
+          {
+            "speaker": "서하",
+            "text": "여기는 순서를 맞추면 완성이네. 집에 가면 내 순서를 정해 보자.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "SCN_JOB_OFFICE",
+        "title": "숫자를 고치던 손",
+        "category": "알바 일상",
+        "priority": 0,
+        "repeatable": 1,
+        "enabled": 1,
+        "countsForCollection": 1,
+        "secret": 0,
+        "image": {
+          "fileID": 21300000,
+          "guid": "4f1aa4dfa205346478c2cc8b4df32877",
+          "type": 3
+        },
+        "useCharacterLayer": 1,
+        "characterOverride": {
+          "fileID": 0
+        },
+        "screenOverlay": 0,
+        "screenRect": {
+          "serializedVersion": 2,
+          "x": 0.6,
+          "y": 0.4,
+          "width": 0.33,
+          "height": 0.35
+        },
+        "hint": "이 알바를 끝까지 마쳐 보자.",
+        "conditionText": "해당 알바를 끝까지 마친 날 (첫 완료는 항상, 이후 2일 간격)",
+        "conditions": {
+          "mode": 0,
+          "items": []
+        },
+        "lines": [
+          {
+            "speaker": "서하",
+            "text": "오늘 문서는 여기까지. 내 예산도 한 번 확인하고.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "SCN_JOB_WAREHOUSE",
+        "title": "오늘의 마지막 분류",
+        "category": "알바 일상",
+        "priority": 0,
+        "repeatable": 1,
+        "enabled": 1,
+        "countsForCollection": 1,
+        "secret": 0,
+        "image": {
+          "fileID": 21300000,
+          "guid": "ea5fe3b96d65e3c408ee366bc2131250",
+          "type": 3
+        },
+        "useCharacterLayer": 1,
+        "characterOverride": {
+          "fileID": 0
+        },
+        "screenOverlay": 0,
+        "screenRect": {
+          "serializedVersion": 2,
+          "x": 0.6,
+          "y": 0.4,
+          "width": 0.33,
+          "height": 0.35
+        },
+        "hint": "이 알바를 끝까지 마쳐 보자.",
+        "conditionText": "해당 알바를 끝까지 마친 날 (첫 완료는 항상, 이후 2일 간격)",
+        "conditions": {
+          "mode": 0,
+          "items": []
+        },
+        "lines": [
+          {
+            "speaker": "서하",
+            "text": "오늘 물건은 정리 끝. 이제 내 시간도 정리하자.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      }
+    ],
+    "meetings": [
+      {
+        "id": "manager_first_visit",
+        "enabled": 1,
+        "buttonLabel": "점장님 만나러 가기 (근무 없음)",
+        "sceneId": "MT_manager_first_visit",
+        "minDay": 3,
+        "requiresSeenScene": "CS_daily_first_night",
+        "conditions": {
+          "mode": 0,
+          "items": []
+        }
+      }
+    ]
+  },
+  "dialogue": {
+    "settings": {
+      "bubbleSeconds": 3.5,
+      "minIntervalSeconds": 5,
+      "priorityTriggers": [
+        "condition_blink_warning",
+        "condition_empty",
+        "loan_taken",
+        "loan_cleared",
+        "session_end",
+        "sell_big_profit",
+        "sell_big_loss"
+      ]
+    },
+    "expressions": [
+      {
+        "key": "normal",
+        "portrait": {
+          "fileID": "5350817698135230329",
+          "guid": "5a7b8547f86e6f84b8b0a7dbee04365e",
+          "type": 3
+        },
+        "standing": {
+          "fileID": "1100932772032256650",
+          "guid": "5a7b8547f86e6f84b8b0a7dbee04365e",
+          "type": 3
+        }
+      },
+      {
+        "key": "happy",
+        "portrait": {
+          "fileID": "5350817698135230329",
+          "guid": "a8d040978f4bcc449b4b0ca86c26359e",
+          "type": 3
+        },
+        "standing": {
+          "fileID": "1100932772032256650",
+          "guid": "a8d040978f4bcc449b4b0ca86c26359e",
+          "type": 3
+        }
+      },
+      {
+        "key": "sad",
+        "portrait": {
+          "fileID": "5350817698135230329",
+          "guid": "5023c51e34d62254e89045e8617cd7ae",
+          "type": 3
+        },
+        "standing": {
+          "fileID": "1100932772032256650",
+          "guid": "5023c51e34d62254e89045e8617cd7ae",
+          "type": 3
+        }
+      },
+      {
+        "key": "surprised",
+        "portrait": {
+          "fileID": "5350817698135230329",
+          "guid": "b59233f194d1954438ef7226f4909d7c",
+          "type": 3
+        },
+        "standing": {
+          "fileID": "1100932772032256650",
+          "guid": "b59233f194d1954438ef7226f4909d7c",
+          "type": 3
+        }
+      },
+      {
+        "key": "tired",
+        "portrait": {
+          "fileID": "5350817698135230329",
+          "guid": "c9b7bc00df060de4a81389e6b698bae0",
+          "type": 3
+        },
+        "standing": {
+          "fileID": "1100932772032256650",
+          "guid": "c9b7bc00df060de4a81389e6b698bae0",
+          "type": 3
+        }
+      },
+      {
+        "key": "focus",
+        "portrait": {
+          "fileID": "5350817698135230329",
+          "guid": "681e7b9a118fdcc4f99b937a7f80cc8e",
+          "type": 3
+        },
+        "standing": {
+          "fileID": "1100932772032256650",
+          "guid": "681e7b9a118fdcc4f99b937a7f80cc8e",
+          "type": 3
+        }
+      }
+    ],
+    "thresholds": {
+      "bigProfit": 50000,
+      "bigLoss": 50000
+    },
+    "reactions": [
+      {
+        "key": "morning",
+        "lines": [
+          {
+            "speaker": null,
+            "text": "좋은 아침. 오늘도 출근.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": null,
+            "text": "알람 두 번 만에 일어났어. 장하다, 나.",
+            "expression": "happy",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "job_start",
+        "lines": [
+          {
+            "speaker": null,
+            "text": "어서 오세요! …오늘도 잘 해 보자.",
+            "expression": "happy",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "job_end",
+        "lines": [
+          {
+            "speaker": null,
+            "text": "오늘 몫은 했어.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": null,
+            "text": "퇴근! 이건 내가 일해서 번 돈.",
+            "expression": "happy",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "buy",
+        "lines": [
+          {
+            "speaker": null,
+            "text": "샀다. 이제 숫자가 아니라 내 돈이야.",
+            "expression": "focus",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": null,
+            "text": "체결 확인.",
+            "expression": "focus",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": null,
+            "text": "…두 시간 일한 돈이네, 이거.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "buy_with_loan",
+        "lines": [
+          {
+            "speaker": null,
+            "text": "빌린 돈이 섞여 있다는 거, 잊지 말자.",
+            "expression": "focus",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "sell_profit",
+        "lines": [
+          {
+            "speaker": null,
+            "text": "오늘 디저트 값 확보.",
+            "expression": "happy",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": null,
+            "text": "작아도 이익은 이익.",
+            "expression": "happy",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "sell_big_profit",
+        "lines": [
+          {
+            "speaker": null,
+            "text": "침착하자. …침착하자고.",
+            "expression": "surprised",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "sell_loss",
+        "lines": [
+          {
+            "speaker": null,
+            "text": "…알바 한 시간어치.",
+            "expression": "sad",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": null,
+            "text": "괜찮아. 기록해 두자.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "sell_big_loss",
+        "lines": [
+          {
+            "speaker": null,
+            "text": "내일 알바는 지각하면 안 되겠다.",
+            "expression": "sad",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "sell_flat",
+        "lines": [
+          {
+            "speaker": null,
+            "text": "본전. 수수료만 냈네.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "loan_taken",
+        "lines": [
+          {
+            "speaker": null,
+            "text": "빌린 돈은 갚아야 하는 돈. 알고 있어.",
+            "expression": "focus",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "repay",
+        "lines": [
+          {
+            "speaker": null,
+            "text": "조금 갚았다.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "loan_cleared",
+        "lines": [
+          {
+            "speaker": null,
+            "text": "다 갚았다…!",
+            "expression": "happy",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "repay_starting_debt",
+        "lines": [
+          {
+            "speaker": null,
+            "text": "끝자리가 조금 바뀌었어.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "condition_tired",
+        "lines": [
+          {
+            "speaker": null,
+            "text": "하암… 슬슬 피곤하다.",
+            "expression": "tired",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "condition_down",
+        "lines": [
+          {
+            "speaker": null,
+            "text": "눈이 뻑뻑해.",
+            "expression": "tired",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "condition_blink_warning",
+        "lines": [
+          {
+            "speaker": null,
+            "text": "졸음 때문에 차트를 잠깐 놓칠 수 있어.",
+            "expression": "tired",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "condition_empty",
+        "lines": [
+          {
+            "speaker": null,
+            "text": "더는… 못 보겠어.",
+            "expression": "tired",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "use_snack",
+        "lines": [
+          {
+            "speaker": null,
+            "text": "당 충전.",
+            "expression": "happy",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "use_meal",
+        "lines": [
+          {
+            "speaker": null,
+            "text": "밥은 제대로 먹자.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "use_energy_drink",
+        "lines": [
+          {
+            "speaker": null,
+            "text": "이걸로 조금만 더 버티자.",
+            "expression": "focus",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "session_end",
+        "lines": [
+          {
+            "speaker": null,
+            "text": "장 마감. 오늘은 여기까지.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "settle_profit",
+        "lines": [
+          {
+            "speaker": null,
+            "text": "오늘은 웃으면서 잘 수 있겠다.",
+            "expression": "happy",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "settle_loss",
+        "lines": [
+          {
+            "speaker": null,
+            "text": "오늘은 이랬네. 내일은 내일.",
+            "expression": "sad",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "settle_flat",
+        "lines": [
+          {
+            "speaker": null,
+            "text": "제자리. 그것도 나쁘지 않아.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "settle_no_trade",
+        "lines": [
+          {
+            "speaker": null,
+            "text": "오늘은 지켜만 봤어.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "buy_furniture",
+        "lines": [
+          {
+            "speaker": null,
+            "text": "차트는 그대로인데 허리는 행복하네.",
+            "expression": "happy",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "first_settle_no_trade",
+        "lines": [
+          {
+            "speaker": "서하",
+            "text": "오늘은 지켜보기만 했어. 그것도 내가 고른 거야.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "사지 않은 날도 기록은 남아. 내일은 조금 더 보일 거야.",
+            "expression": "focus",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "first_settle_loss",
+        "lines": [
+          {
+            "speaker": "서하",
+            "text": "첫날부터 줄었네… 그래도 내일 아침 근무로 다시 시작할 수 있어.",
+            "expression": "sad",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "아프지만, 어디서 샀는지는 기억해 두자. 내일 또 출근하고.",
+            "expression": "sad",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "first_settle_profit",
+        "lines": [
+          {
+            "speaker": "서하",
+            "text": "벌긴 했는데… 운이었을지도 몰라. 왜 샀는지 적어 두자.",
+            "expression": "happy",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "첫날 플러스. 들뜨지 말고, 수수료까지 다시 보기.",
+            "expression": "happy",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "first_settle_flat",
+        "lines": [
+          {
+            "speaker": "서하",
+            "text": "본전이네. 수수료가 생각보다 크구나.",
+            "expression": "focus",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "life_walk",
+        "lines": [
+          {
+            "speaker": "서하",
+            "text": "밤공기 좋다. 머리가 좀 맑아졌어.",
+            "expression": "happy",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "동네 한 바퀴만 돌았는데 기분이 다르네.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "life_rest",
+        "lines": [
+          {
+            "speaker": "서하",
+            "text": "음악 틀어 놓고 잠깐 누워 있자.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "아무것도 안 하는 시간도 필요해.",
+            "expression": "happy",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "life_hobby",
+        "lines": [
+          {
+            "speaker": "서하",
+            "text": "오늘은 나를 위해 조금 썼어. 후회 안 해.",
+            "expression": "happy",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "좋아하는 걸 하니까 시간이 금방 가네.",
+            "expression": "happy",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "morning_low_happiness",
+        "lines": [
+          {
+            "speaker": "서하",
+            "text": "…일어나기 싫다. 그래도 밥부터 챙겨 먹자.",
+            "expression": "sad",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "요즘 좀 지쳤나 봐. 오늘은 천천히 가자.",
+            "expression": "tired",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "morning_high_happiness",
+        "lines": [
+          {
+            "speaker": "서하",
+            "text": "잘 잤다! 오늘도 해 보자.",
+            "expression": "happy",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": "서하",
+            "text": "기분 좋은 아침이야.",
+            "expression": "happy",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "use_home_basic",
+        "lines": [
+          {
+            "speaker": "서하",
+            "text": "간단하지만 배는 채웠어.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "use_home_cooked",
+        "lines": [
+          {
+            "speaker": "서하",
+            "text": "밥이랑 반찬 몇 가지. 이 정도면 충분해.",
+            "expression": "happy",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "use_delivery_fav",
+        "lines": [
+          {
+            "speaker": "서하",
+            "text": "오늘은 먹고 싶은 걸로! 이건 사치 아니야.",
+            "expression": "happy",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      }
+    ],
+    "tutorial": [
+      {
+        "key": "stock",
+        "lines": [
+          {
+            "speaker": null,
+            "text": "증권 앱이야. 왼쪽은 관심 종목, 가운데는 캔들 차트, 아래 막대는 거래량이야.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": null,
+            "text": "빨간 봉은 그 시간에 올랐고 파란 봉은 내렸다는 뜻이야. 기호(▲▼)도 같이 보여 줄게.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": null,
+            "text": "오른쪽에서 수량을 정하고 시장가로 사고팔 수 있어. 주문 전 금액과 수수료가 같이 보여.",
+            "expression": "focus",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": null,
+            "text": "이 창에서는 고른 배속으로 시장이 흘러. 인터넷에선 느리게, 다른 앱에선 1배속으로 계속 가고, 정지(Space)할 때만 멈춰.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": null,
+            "text": "어떤 차트 모양도 수익을 보장하진 않아. 판단은 네 몫이야.",
+            "expression": "focus",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      },
+      {
+        "key": "browser",
+        "lines": [
+          {
+            "speaker": null,
+            "text": "뉴스 사이트와 커뮤니티 사이트가 있어. 둘 다 게임 속 가상 사이트야.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": null,
+            "text": "뉴스는 확인된 사실이지만, 가격엔 이미 반영됐을 수도 있어. 기사 시각과 차트를 같이 봐.",
+            "expression": "focus",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": null,
+            "text": "커뮤니티 글은 빠르지만 틀릴 수 있어. 추천 수나 말투가 진실을 알려 주진 않아.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          },
+          {
+            "speaker": null,
+            "text": "글을 읽는 동안에도 시장은 멈추지 않고 느리게 흘러가. 주문은 증권 앱으로 돌아가서 해.",
+            "expression": "normal",
+            "image": {
+              "fileID": 0
+            }
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "INTRO",
+      "title": "두근두근 트레이딩",
+      "category": "기타",
+      "priority": 0,
+      "repeatable": 1,
+      "enabled": 1,
+      "countsForCollection": 1,
+      "secret": 0,
+      "image": {
+        "fileID": 21300000,
+        "guid": "3f9a104ae67d45640b8d6cb042dffcd0",
+        "type": 3
+      },
+      "useCharacterLayer": 1,
+      "characterOverride": {
+        "fileID": 0
+      },
+      "screenOverlay": 0,
+      "screenRect": {
+        "serializedVersion": 2,
+        "x": 0.6,
+        "y": 0.4,
+        "width": 0.33,
+        "height": 0.35
+      },
+      "hint": null,
+      "conditionText": null,
+      "conditions": {
+        "mode": 0,
+        "items": []
+      },
+      "lines": [
+        {
+          "speaker": null,
+          "text": "새벽 알람. 작은 방, 작은 냉장고, 의자에 걸린 편의점 근무복.",
+          "expression": null,
+          "image": {
+            "fileID": 0
+          }
+        },
+        {
+          "speaker": "서하",
+          "text": "…일어나자.",
+          "expression": "tired",
+          "image": {
+            "fileID": 0
+          }
+        },
+        {
+          "speaker": null,
+          "text": "책상 위 상환 안내서. 남은 금액 300,000,000원.",
+          "expression": null,
+          "image": {
+            "fileID": 0
+          }
+        },
+        {
+          "speaker": "서하",
+          "text": "오늘도 분명 일할 건데. 왜 하나도 가까워지는 것 같지가 않지.",
+          "expression": "sad",
+          "image": {
+            "fileID": 0
+          }
+        },
+        {
+          "speaker": "서하",
+          "text": "…일단 출근. 밤에는 그 앱, 한번 열어 보자.",
+          "expression": "normal",
+          "image": {
+            "fileID": 0
+          }
+        }
+      ]
+    },
+    "system": {
+      "marketNote": "모든 종목의 시장 시간이 함께 흘러요. 인터넷·회복 창은 ×0.35, 다른 앱은 1배속, 메뉴·정지 화면에서는 멈춰요. (Space: 일시정지)",
+      "blinkWarning": "졸음 단계: 가끔 눈이 감겨 차트를 잠깐 놓칠 수 있어요. 주문·현금·현재가는 그대로입니다.",
+      "browserHint": "뉴스는 확인된 사실이지만 가격에 먼저 반영됐을 수 있고, 커뮤니티 글은 빠르지만 틀릴 수 있어요. 게시 시각과 차트를 함께 보세요.",
+      "startingDebtTitle": "부모님이 남긴 빚",
+      "startingDebtNote": "시작 부채는 장기 목표입니다. 시제품에서는 이자나 강제 기한 없이 원할 때 원금만 갚을 수 있어요.",
+      "storyPlaceholder": "본편 장면은 아직 작성 전입니다. 선택은 이번 회차에 기록됩니다."
+    }
+  },
+  "shop": {
+    "roomDay": {
+      "fileID": 21300000,
+      "guid": "783e41923b76afb43b1a3ae9bbcf4c40",
+      "type": 3
+    },
+    "roomNight": {
+      "fileID": 21300000,
+      "guid": "90acf25c8cea22142aa482dc46548d2a",
+      "type": 3
+    },
+    "slots": [
+      {
+        "id": "desk",
+        "name": "책상",
+        "showEmpty": 1
+      },
+      {
+        "id": "pc",
+        "name": "컴퓨터",
+        "showEmpty": 1
+      },
+      {
+        "id": "chair",
+        "name": "의자",
+        "showEmpty": 1
+      },
+      {
+        "id": "light",
+        "name": "조명",
+        "showEmpty": 0
+      },
+      {
+        "id": "deco",
+        "name": "소품",
+        "showEmpty": 0
+      }
+    ],
+    "startingItems": [
+      "desk_old",
+      "pc_old_laptop"
+    ],
+    "items": [
+      {
+        "id": "desk_old",
+        "slot": "desk",
+        "name": "낡은 접이식 책상",
+        "price": 0,
+        "image": {
+          "fileID": 21300000,
+          "guid": "c01f972a4708c2546a66f92ce6102a08",
+          "type": 3
+        },
+        "description": "다리가 조금 흔들리는 첫 책상.",
+        "purchaseLine": null,
+        "roomHeight": 250,
+        "contentMin": {
+          "x": 0.12109375,
+          "y": 0.08105469
+        },
+        "contentMax": {
+          "x": 0.8782552,
+          "y": 0.8935547
+        }
+      },
+      {
+        "id": "desk_wood",
+        "slot": "desk",
+        "name": "원목 책상",
+        "price": 90000,
+        "image": {
+          "fileID": 21300000,
+          "guid": "fe341927520ea0042a059cad6a6454aa",
+          "type": 3
+        },
+        "description": "모니터와 노트를 같이 올려도 넉넉한 책상.",
+        "purchaseLine": "흔들리지 않는 책상이라니.",
+        "roomHeight": 262,
+        "contentMin": {
+          "x": 0.059895832,
+          "y": 0.076171875
+        },
+        "contentMax": {
+          "x": 0.9401042,
+          "y": 0.8828125
+        }
+      },
+      {
+        "id": "desk_l",
+        "slot": "desk",
+        "name": "ㄱ자 작업 책상",
+        "price": 600000,
+        "image": {
+          "fileID": 21300000,
+          "guid": "9ccc3544f103b024795cce9d592fa320",
+          "type": 3
+        },
+        "description": "작업 공간과 생활 공간이 나뉘는 큰 책상.",
+        "purchaseLine": "여기서는 일하고, 저기서는 쉬고.",
+        "roomHeight": 270,
+        "contentMin": {
+          "x": 0.033854168,
+          "y": 0.107421875
+        },
+        "contentMax": {
+          "x": 0.96484375,
+          "y": 0.8222656
+        }
+      },
+      {
+        "id": "pc_old_laptop",
+        "slot": "pc",
+        "name": "오래된 노트북",
+        "price": 0,
+        "image": {
+          "fileID": 21300000,
+          "guid": "4c18cdb281a811a4489c7444c42a0921",
+          "type": 3
+        },
+        "description": "팬 소리가 조금 큰 노트북.",
+        "purchaseLine": null,
+        "roomHeight": 88,
+        "contentMin": {
+          "x": 0.075520836,
+          "y": 0.0390625
+        },
+        "contentMax": {
+          "x": 0.8730469,
+          "y": 0.9433594
+        }
+      },
+      {
+        "id": "pc_monitor",
+        "slot": "pc",
+        "name": "노트북 + 모니터",
+        "price": 150000,
+        "image": {
+          "fileID": 21300000,
+          "guid": "813749289f885814bb62947329b24eb4",
+          "type": 3
+        },
+        "description": "화면이 하나 더. 정보량은 같지만 눈이 편하다.",
+        "purchaseLine": "화면이 커지니 마음도 넓어지는 기분.",
+        "roomHeight": 150,
+        "contentMin": {
+          "x": 0.068359375,
+          "y": 0.083984375
+        },
+        "contentMax": {
+          "x": 0.9296875,
+          "y": 0.89453125
+        }
+      },
+      {
+        "id": "pc_dual",
+        "slot": "pc",
+        "name": "듀얼 모니터 세트",
+        "price": 1200000,
+        "image": {
+          "fileID": 21300000,
+          "guid": "9592e9e7bd364fc42a0be89c8ba137ce",
+          "type": 3
+        },
+        "description": "방에서 가장 눈에 띄는 장비.",
+        "purchaseLine": "…조금 프로 같아 보이나?",
+        "roomHeight": 165,
+        "contentMin": {
+          "x": 0.053385418,
+          "y": 0.13574219
+        },
+        "contentMax": {
+          "x": 0.96809894,
+          "y": 0.80371094
+        }
+      },
+      {
+        "id": "chair_cushion",
+        "slot": "chair",
+        "name": "쿠션 의자",
+        "price": 45000,
+        "image": {
+          "fileID": 21300000,
+          "guid": "89fd955063bced84c8f2fcd420420aaf",
+          "type": 3
+        },
+        "description": "오래 앉아도 덜 아픈 의자.",
+        "purchaseLine": "차트는 그대로인데 허리는 행복하네.",
+        "roomHeight": 300,
+        "contentMin": {
+          "x": 0.10058594,
+          "y": 0.088541664
+        },
+        "contentMax": {
+          "x": 0.8623047,
+          "y": 0.87630206
+        }
+      },
+      {
+        "id": "chair_ergonomic",
+        "slot": "chair",
+        "name": "인체공학 의자",
+        "price": 250000,
+        "image": {
+          "fileID": 21300000,
+          "guid": "edcbc823fe5562943bfd8c8401459797",
+          "type": 3
+        },
+        "description": "등받이가 몸을 받쳐 주는 의자.",
+        "purchaseLine": "이게 의자의 세계구나.",
+        "roomHeight": 345,
+        "contentMin": {
+          "x": 0.111328125,
+          "y": 0.039713543
+        },
+        "contentMax": {
+          "x": 0.8701172,
+          "y": 0.93359375
+        }
+      },
+      {
+        "id": "light_stand",
+        "slot": "light",
+        "name": "스탠드 조명",
+        "price": 80000,
+        "image": {
+          "fileID": 21300000,
+          "guid": "6f1d06e97fe33dc49b257e3530a7b1d2",
+          "type": 3
+        },
+        "description": "책상 위를 따뜻하게 비추는 작은 조명.",
+        "purchaseLine": "방이 조금 덜 차가워졌어.",
+        "roomHeight": 150,
+        "contentMin": {
+          "x": 0.09667969,
+          "y": 0.092447914
+        },
+        "contentMax": {
+          "x": 0.8701172,
+          "y": 0.89908856
+        }
+      },
+      {
+        "id": "light_mood",
+        "slot": "light",
+        "name": "무드등과 줄조명",
+        "price": 150000,
+        "image": {
+          "fileID": 21300000,
+          "guid": "fa4bf5b38de305c47a32c668fba3bcc3",
+          "type": 3
+        },
+        "description": "밤 거래가 덜 외로워지는 불빛.",
+        "purchaseLine": "예쁘다… 이건 사치 아니야. 아마도.",
+        "roomHeight": 175,
+        "contentMin": {
+          "x": 0.21036585,
+          "y": 0.10508757
+        },
+        "contentMax": {
+          "x": 0.7644817,
+          "y": 0.85404503
+        }
+      },
+      {
+        "id": "deco_plant",
+        "slot": "deco",
+        "name": "작은 화분",
+        "price": 30000,
+        "image": {
+          "fileID": 21300000,
+          "guid": "a52e6da4be527de44a1c3c268315cdae",
+          "type": 3
+        },
+        "description": "물만 잘 주면 매일 조금씩 자란다.",
+        "purchaseLine": "너도 같이 크자.",
+        "roomHeight": 115,
+        "contentMin": {
+          "x": 0.16586922,
+          "y": 0.04704944
+        },
+        "contentMax": {
+          "x": 0.83094096,
+          "y": 0.9338118
+        }
+      },
+      {
+        "id": "deco_plush",
+        "slot": "deco",
+        "name": "토끼 인형",
+        "price": 30000,
+        "image": {
+          "fileID": 21300000,
+          "guid": "4650172784f054942b27051af8b4f96f",
+          "type": 3
+        },
+        "description": "책상 구석에서 차트를 같이 봐 주는 인형.",
+        "purchaseLine": "오늘부터 우리 팀이야.",
+        "roomHeight": 95,
+        "contentMin": {
+          "x": 0.120414674,
+          "y": 0.045454547
+        },
+        "contentMax": {
+          "x": 0.85725677,
+          "y": 0.9106858
+        }
+      }
+    ]
+  },
+  "theme": {
+    "gameTitle": "두근두근 트레이딩",
+    "gameSubtitle": null,
+    "toastSeconds": 3.5,
+    "defaultTheme": "pastel_day",
+    "themes": [
+      {
+        "key": "pastel_day",
+        "name": "기본 파스텔",
+        "description": "우윳빛 흰색과 옅은 하늘색, 민트·연보라 포인트.",
+        "wallpaper": {
+          "fileID": 21300000,
+          "guid": "daa069267b696dc48886de1d8023df96",
+          "type": 3
+        },
+        "unlock": {
+          "mode": 0,
+          "items": []
+        },
+        "unlockHint": null,
+        "colors": [
+          {
+            "key": "letterbox",
+            "value": {
+              "r": 0.8627451,
+              "g": 0.9019608,
+              "b": 0.9411765,
+              "a": 1
+            }
+          },
+          {
+            "key": "shadow",
+            "value": {
+              "r": 0.3529412,
+              "g": 0.43137255,
+              "b": 0.5411765,
+              "a": 0.12156863
+            }
+          },
+          {
+            "key": "dim",
+            "value": {
+              "r": 0.16862746,
+              "g": 0.22745098,
+              "b": 0.32156864,
+              "a": 0.4
+            }
+          },
+          {
+            "key": "panel",
+            "value": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 0.9607843
+            }
+          },
+          {
+            "key": "panel_alt",
+            "value": {
+              "r": 0.9490196,
+              "g": 0.96862745,
+              "b": 0.9882353,
+              "a": 1
+            }
+          },
+          {
+            "key": "panel_border",
+            "value": {
+              "r": 0.83137256,
+              "g": 0.8784314,
+              "b": 0.9254902,
+              "a": 1
+            }
+          },
+          {
+            "key": "text",
+            "value": {
+              "r": 0.18431373,
+              "g": 0.24313726,
+              "b": 0.32156864,
+              "a": 1
+            }
+          },
+          {
+            "key": "text_dim",
+            "value": {
+              "r": 0.43137255,
+              "g": 0.49803922,
+              "b": 0.5803922,
+              "a": 1
+            }
+          },
+          {
+            "key": "text_on_accent",
+            "value": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            }
+          },
+          {
+            "key": "accent",
+            "value": {
+              "r": 0.47058824,
+              "g": 0.68235296,
+              "b": 0.8901961,
+              "a": 1
+            }
+          },
+          {
+            "key": "accent_dark",
+            "value": {
+              "r": 0.30980393,
+              "g": 0.5254902,
+              "b": 0.7607843,
+              "a": 1
+            }
+          },
+          {
+            "key": "button",
+            "value": {
+              "r": 0.9098039,
+              "g": 0.94509804,
+              "b": 0.98039216,
+              "a": 1
+            }
+          },
+          {
+            "key": "button_hover",
+            "value": {
+              "r": 0.8392157,
+              "g": 0.90588236,
+              "b": 0.972549,
+              "a": 1
+            }
+          },
+          {
+            "key": "hover_tint",
+            "value": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            }
+          },
+          {
+            "key": "transparent",
+            "value": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0
+            }
+          },
+          {
+            "key": "tab",
+            "value": {
+              "r": 0.93333334,
+              "g": 0.95686275,
+              "b": 0.98039216,
+              "a": 1
+            }
+          },
+          {
+            "key": "tab_active",
+            "value": {
+              "r": 0.8117647,
+              "g": 0.8901961,
+              "b": 0.96862745,
+              "a": 1
+            }
+          },
+          {
+            "key": "selected",
+            "value": {
+              "r": 0.8627451,
+              "g": 0.92156863,
+              "b": 0.98039216,
+              "a": 1
+            }
+          },
+          {
+            "key": "up",
+            "value": {
+              "r": 0.9254902,
+              "g": 0.41568628,
+              "b": 0.4862745,
+              "a": 1
+            }
+          },
+          {
+            "key": "down",
+            "value": {
+              "r": 0.29803923,
+              "g": 0.56078434,
+              "b": 0.8784314,
+              "a": 1
+            }
+          },
+          {
+            "key": "danger",
+            "value": {
+              "r": 0.9098039,
+              "g": 0.5137255,
+              "b": 0.54901963,
+              "a": 1
+            }
+          },
+          {
+            "key": "warning",
+            "value": {
+              "r": 0.8509804,
+              "g": 0.58431375,
+              "b": 0.23137255,
+              "a": 1
+            }
+          },
+          {
+            "key": "mint",
+            "value": {
+              "r": 0.61960787,
+              "g": 0.8627451,
+              "b": 0.77254903,
+              "a": 1
+            }
+          },
+          {
+            "key": "mint_text",
+            "value": {
+              "r": 0.18431373,
+              "g": 0.6117647,
+              "b": 0.47058824,
+              "a": 1
+            }
+          },
+          {
+            "key": "pink",
+            "value": {
+              "r": 0.972549,
+              "g": 0.827451,
+              "b": 0.87058824,
+              "a": 1
+            }
+          },
+          {
+            "key": "grid",
+            "value": {
+              "r": 0.8901961,
+              "g": 0.91764706,
+              "b": 0.9490196,
+              "a": 1
+            }
+          },
+          {
+            "key": "avg_line",
+            "value": {
+              "r": 0.54901963,
+              "g": 0.48235294,
+              "b": 0.7882353,
+              "a": 1
+            }
+          },
+          {
+            "key": "news_marker",
+            "value": {
+              "r": 0.7176471,
+              "g": 0.60784316,
+              "b": 0.9098039,
+              "a": 1
+            }
+          },
+          {
+            "key": "locked",
+            "value": {
+              "r": 0.72156864,
+              "g": 0.76862746,
+              "b": 0.827451,
+              "a": 1
+            }
+          },
+          {
+            "key": "chip",
+            "value": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 0.8509804
+            }
+          },
+          {
+            "key": "topbar",
+            "value": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 0.72156864
+            }
+          },
+          {
+            "key": "taskbar",
+            "value": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 0.78039217
+            }
+          },
+          {
+            "key": "window_bg",
+            "value": {
+              "r": 0.9843137,
+              "g": 0.99215686,
+              "b": 1,
+              "a": 1
+            }
+          },
+          {
+            "key": "window_title",
+            "value": {
+              "r": 0.8862745,
+              "g": 0.93333334,
+              "b": 0.98039216,
+              "a": 1
+            }
+          },
+          {
+            "key": "desktop_top",
+            "value": {
+              "r": 0.7490196,
+              "g": 0.84705883,
+              "b": 0.9490196,
+              "a": 1
+            }
+          },
+          {
+            "key": "desktop_bottom",
+            "value": {
+              "r": 0.95686275,
+              "g": 0.8509804,
+              "b": 0.9098039,
+              "a": 1
+            }
+          },
+          {
+            "key": "desktop_icon_text",
+            "value": {
+              "r": 0.18431373,
+              "g": 0.24313726,
+              "b": 0.32156864,
+              "a": 1
+            }
+          },
+          {
+            "key": "toast_bg",
+            "value": {
+              "r": 0.23137255,
+              "g": 0.29803923,
+              "b": 0.3882353,
+              "a": 0.9019608
+            }
+          },
+          {
+            "key": "toast_text",
+            "value": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            }
+          },
+          {
+            "key": "bubble",
+            "value": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 0.9490196
+            }
+          },
+          {
+            "key": "vignette",
+            "value": {
+              "r": 0.29411766,
+              "g": 0.3647059,
+              "b": 0.47843137,
+              "a": 1
+            }
+          },
+          {
+            "key": "eyelid",
+            "value": {
+              "r": 0.18039216,
+              "g": 0.20392157,
+              "b": 0.27450982,
+              "a": 0.9490196
+            }
+          },
+          {
+            "key": "cutscene_bg",
+            "value": {
+              "r": 0.12156863,
+              "g": 0.14509805,
+              "b": 0.2,
+              "a": 1
+            }
+          },
+          {
+            "key": "cutscene_top",
+            "value": {
+              "r": 0.7882353,
+              "g": 0.8666667,
+              "b": 0.9529412,
+              "a": 1
+            }
+          },
+          {
+            "key": "cutscene_bottom",
+            "value": {
+              "r": 0.9529412,
+              "g": 0.84705883,
+              "b": 0.9019608,
+              "a": 1
+            }
+          },
+          {
+            "key": "room_wall",
+            "value": {
+              "r": 0.9647059,
+              "g": 0.94509804,
+              "b": 0.91764706,
+              "a": 1
+            }
+          },
+          {
+            "key": "room_wall2",
+            "value": {
+              "r": 0.91764706,
+              "g": 0.9411765,
+              "b": 0.96862745,
+              "a": 1
+            }
+          },
+          {
+            "key": "room_wall_night",
+            "value": {
+              "r": 0.7882353,
+              "g": 0.8117647,
+              "b": 0.9019608,
+              "a": 1
+            }
+          },
+          {
+            "key": "room_wall_night2",
+            "value": {
+              "r": 0.9019608,
+              "g": 0.84313726,
+              "b": 0.9019608,
+              "a": 1
+            }
+          },
+          {
+            "key": "room_floor",
+            "value": {
+              "r": 0.8862745,
+              "g": 0.827451,
+              "b": 0.7647059,
+              "a": 1
+            }
+          },
+          {
+            "key": "room_frame",
+            "value": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            }
+          },
+          {
+            "key": "sky_day_top",
+            "value": {
+              "r": 0.6627451,
+              "g": 0.827451,
+              "b": 0.9607843,
+              "a": 1
+            }
+          },
+          {
+            "key": "sky_day_bottom",
+            "value": {
+              "r": 0.9098039,
+              "g": 0.95686275,
+              "b": 0.99215686,
+              "a": 1
+            }
+          },
+          {
+            "key": "sky_night_top",
+            "value": {
+              "r": 0.36862746,
+              "g": 0.43529412,
+              "b": 0.65882355,
+              "a": 1
+            }
+          },
+          {
+            "key": "sky_night_bottom",
+            "value": {
+              "r": 0.78039217,
+              "g": 0.6627451,
+              "b": 0.8117647,
+              "a": 1
+            }
+          },
+          {
+            "key": "store_top",
+            "value": {
+              "r": 0.91764706,
+              "g": 0.9647059,
+              "b": 0.9529412,
+              "a": 1
+            }
+          },
+          {
+            "key": "store_bottom",
+            "value": {
+              "r": 0.972549,
+              "g": 0.9490196,
+              "b": 0.9098039,
+              "a": 1
+            }
+          },
+          {
+            "key": "store_counter",
+            "value": {
+              "r": 0.8901961,
+              "g": 0.8392157,
+              "b": 0.7764706,
+              "a": 1
+            }
+          }
+        ]
+      },
+      {
+        "key": "sakura_night",
+        "name": "벚꽃 밤",
+        "description": "분홍 노을과 연보라 창. 첫 번째 거래 성과 보상.",
+        "wallpaper": {
+          "fileID": 21300000,
+          "guid": "4f8203009a036c9468307c43d7499360",
+          "type": 3
+        },
+        "unlock": {
+          "mode": 0,
+          "items": [
+            {
+              "stat": "cumulative_realized_profit",
+              "op": 0,
+              "value": 100000
+            }
+          ]
+        },
+        "unlockHint": "누적 실현 순수익 100,000원",
+        "colors": [
+          {
+            "key": "letterbox",
+            "value": {
+              "r": 0.91764706,
+              "g": 0.8627451,
+              "b": 0.9098039,
+              "a": 1
+            }
+          },
+          {
+            "key": "panel_alt",
+            "value": {
+              "r": 0.9843137,
+              "g": 0.9529412,
+              "b": 0.972549,
+              "a": 1
+            }
+          },
+          {
+            "key": "panel_border",
+            "value": {
+              "r": 0.92156863,
+              "g": 0.8352941,
+              "b": 0.8901961,
+              "a": 1
+            }
+          },
+          {
+            "key": "accent",
+            "value": {
+              "r": 0.8509804,
+              "g": 0.56078434,
+              "b": 0.70980394,
+              "a": 1
+            }
+          },
+          {
+            "key": "accent_dark",
+            "value": {
+              "r": 0.72156864,
+              "g": 0.41568628,
+              "b": 0.5803922,
+              "a": 1
+            }
+          },
+          {
+            "key": "button",
+            "value": {
+              "r": 0.972549,
+              "g": 0.9254902,
+              "b": 0.9529412,
+              "a": 1
+            }
+          },
+          {
+            "key": "button_hover",
+            "value": {
+              "r": 0.94509804,
+              "g": 0.8627451,
+              "b": 0.91764706,
+              "a": 1
+            }
+          },
+          {
+            "key": "tab",
+            "value": {
+              "r": 0.9764706,
+              "g": 0.93333334,
+              "b": 0.9607843,
+              "a": 1
+            }
+          },
+          {
+            "key": "tab_active",
+            "value": {
+              "r": 0.9372549,
+              "g": 0.8235294,
+              "b": 0.89411765,
+              "a": 1
+            }
+          },
+          {
+            "key": "selected",
+            "value": {
+              "r": 0.9607843,
+              "g": 0.8745098,
+              "b": 0.9254902,
+              "a": 1
+            }
+          },
+          {
+            "key": "window_title",
+            "value": {
+              "r": 0.95686275,
+              "g": 0.88235295,
+              "b": 0.93333334,
+              "a": 1
+            }
+          },
+          {
+            "key": "desktop_top",
+            "value": {
+              "r": 0.9137255,
+              "g": 0.7647059,
+              "b": 0.8627451,
+              "a": 1
+            }
+          },
+          {
+            "key": "desktop_bottom",
+            "value": {
+              "r": 0.7882353,
+              "g": 0.7607843,
+              "b": 0.9254902,
+              "a": 1
+            }
+          },
+          {
+            "key": "news_marker",
+            "value": {
+              "r": 0.56078434,
+              "g": 0.6627451,
+              "b": 0.9098039,
+              "a": 1
+            }
+          }
+        ]
+      }
+    ],
+    "chart": {
+      "defaultVisibleCandles": 60,
+      "minVisibleCandles": 20,
+      "maxVisibleCandles": 300
+    },
+    "apps": [
+      {
+        "key": "stock",
+        "name": "증권",
+        "icon": {
+          "fileID": 21300000,
+          "guid": "040a09a4772a58347a050f844a5939f9",
+          "type": 3
+        }
+      },
+      {
+        "key": "browser",
+        "name": "인터넷",
+        "icon": {
+          "fileID": 21300000,
+          "guid": "cfb6363b419593c46a2122ef0069be45",
+          "type": 3
+        }
+      },
+      {
+        "key": "finance",
+        "name": "금융",
+        "icon": {
+          "fileID": 21300000,
+          "guid": "38e04f1625bde4c45b61f4d1da77bce7",
+          "type": 3
+        }
+      },
+      {
+        "key": "album",
+        "name": "밤의 기록",
+        "icon": {
+          "fileID": 21300000,
+          "guid": "e887d2fdc900c6849bbd0125d4d51629",
+          "type": 3
+        }
+      },
+      {
+        "key": "settings",
+        "name": "설정",
+        "icon": {
+          "fileID": 21300000,
+          "guid": "c70dec1614a036c40ba8ff49a42bd255",
+          "type": 3
+        }
+      },
+      {
+        "key": "journal",
+        "name": "투자일지",
+        "icon": {
+          "fileID": 21300000,
+          "guid": "f10cb0f4582c4974c97f98a32180227f",
+          "type": 3
+        }
+      }
+    ]
+  },
+  "names": {
+    "sites": {
+      "news": {
+        "name": "파스텔경제",
+        "url": "news.pastel-econ.example",
+        "tagline": "기업 발표·실적·계약 등 확인된 소식",
+        "logo": {
+          "fileID": 21300000,
+          "guid": "6f0a85ed3a77f744db9a3cf03af04cde",
+          "type": 3
+        }
+      },
+      "community": {
+        "name": "개미광장",
+        "url": "ant-square.example",
+        "tagline": "종목 이야기, 소문, 일상, 유머가 섞인 커뮤니티",
+        "logo": {
+          "fileID": 21300000,
+          "guid": "55e13933de09d2d45a8c1c060e60bd26",
+          "type": 3
+        }
+      }
+    },
+    "newsOutlets": [
+      "파스텔경제",
+      "오늘의시장",
+      "새벽경제신문",
+      "구름일보 경제부",
+      "모닝마켓"
+    ],
+    "nicknames": [
+      "야간근무곰",
+      "단타는무서워",
+      "라면두개",
+      "출근싫은사람",
+      "차트보는고양이",
+      "적금이최고",
+      "본전만오자",
+      "새벽세시",
+      "커피세잔째",
+      "물타기장인",
+      "조용한관망러",
+      "소문수집가",
+      "퇴근길개미",
+      "편의점단골",
+      "모니터두대",
+      "점심은김밥",
+      "익명의직장인",
+      "주말엔등산",
+      "숫자에약함",
+      "기록하는사람",
+      "오늘도손절",
+      "장기투자중",
+      "호재를찾아서",
+      "감자튀김러버",
+      "졸린눈",
+      "월급날만기다림",
+      "작은이익",
+      "흔들리는멘탈",
+      "차분한판다",
+      "귤좋아",
+      "아침형인간",
+      "야식금지중",
+      "고양이집사",
+      "복습하는개미",
+      "그래프덕후",
+      "평단관리중"
+    ]
+  },
+  "sound": {
+    "masterDefault": 0.8,
+    "bgmDefault": 0.6,
+    "sfxDefault": 0.8,
+    "volumeStep": 0.1,
+    "bgmFadeSeconds": 0.6,
+    "maxVoices": 6,
+    "muteWhenUnfocused": 1,
+    "slots": [
+      {
+        "id": "SND-001",
+        "key": "bgm_home",
+        "bgm": 1,
+        "clip": {
+          "fileID": 0
+        },
+        "volume": 1,
+        "minInterval": 0.08,
+        "note": "집·저녁 준비·생활 배경음 (결산 전 집 화면 포함)"
+      },
+      {
+        "id": "SND-002",
+        "key": "bgm_job",
+        "bgm": 1,
+        "clip": {
+          "fileID": 0
+        },
+        "volume": 1,
+        "minInterval": 0.08,
+        "note": "알바 7종 공용 배경음"
+      },
+      {
+        "id": "SND-003",
+        "key": "bgm_market",
+        "bgm": 1,
+        "clip": {
+          "fileID": 0
+        },
+        "volume": 1,
+        "minInterval": 0.08,
+        "note": "장중·결산·밤 장면 배경음, 낮게"
+      },
+      {
+        "id": "SND-004",
+        "key": "ui_click",
+        "bgm": 0,
+        "clip": {
+          "fileID": 0
+        },
+        "volume": 1,
+        "minInterval": 0.06,
+        "note": "일반 버튼 선택"
+      },
+      {
+        "id": "SND-005",
+        "key": "ui_open",
+        "bgm": 0,
+        "clip": {
+          "fileID": 0
+        },
+        "volume": 1,
+        "minInterval": 0.12,
+        "note": "앱·패널·확인 창 열기"
+      },
+      {
+        "id": "SND-006",
+        "key": "ui_close",
+        "bgm": 0,
+        "clip": {
+          "fileID": 0
+        },
+        "volume": 1,
+        "minInterval": 0.12,
+        "note": "닫기·취소"
+      },
+      {
+        "id": "SND-007",
+        "key": "ui_invalid",
+        "bgm": 0,
+        "clip": {
+          "fileID": 0
+        },
+        "volume": 1,
+        "minInterval": 0.25,
+        "note": "허용되지 않는 입력 (실패 사유 알림과 함께)"
+      },
+      {
+        "id": "SND-008",
+        "key": "ui_success",
+        "bgm": 0,
+        "clip": {
+          "fileID": 0
+        },
+        "volume": 1,
+        "minInterval": 0.15,
+        "note": "행동·과제 성공, 알바 공용"
+      },
+      {
+        "id": "SND-009",
+        "key": "job_wrong",
+        "bgm": 0,
+        "clip": {
+          "fileID": 0
+        },
+        "volume": 1,
+        "minInterval": 0.25,
+        "note": "알바 오답·누락"
+      },
+      {
+        "id": "SND-010",
+        "key": "feed_new",
+        "bgm": 0,
+        "clip": {
+          "fileID": 0
+        },
+        "volume": 1,
+        "minInterval": 2.5,
+        "note": "새 공개 글 알림, 간격 안의 글은 묶어서 한 번"
+      },
+      {
+        "id": "SND-011",
+        "key": "unlock",
+        "bgm": 0,
+        "clip": {
+          "fileID": 0
+        },
+        "volume": 1,
+        "minInterval": 1,
+        "note": "가구 구매·새 장면·테마 해금"
+      },
+      {
+        "id": "SND-012",
+        "key": "job_store_scan",
+        "bgm": 0,
+        "clip": {
+          "fileID": 0
+        },
+        "volume": 1,
+        "minInterval": 0.05,
+        "note": "편의점 바코드 스캔"
+      },
+      {
+        "id": "SND-013",
+        "key": "job_construction_warn",
+        "bgm": 0,
+        "clip": {
+          "fileID": 0
+        },
+        "volume": 1,
+        "minInterval": 0.3,
+        "note": "공사장 휘청임 막대가 나타날 때"
+      },
+      {
+        "id": "SND-014",
+        "key": "job_delivery_arrive",
+        "bgm": 0,
+        "clip": {
+          "fileID": 0
+        },
+        "volume": 1,
+        "minInterval": 0.3,
+        "note": "배달 목적지 처리"
+      },
+      {
+        "id": "SND-015",
+        "key": "job_tutor_submit",
+        "bgm": 0,
+        "clip": {
+          "fileID": 0
+        },
+        "volume": 1,
+        "minInterval": 0.3,
+        "note": "과외 확인 문제 정답 제출"
+      },
+      {
+        "id": "SND-016",
+        "key": "job_cafe_ingredient",
+        "bgm": 0,
+        "clip": {
+          "fileID": 0
+        },
+        "volume": 1,
+        "minInterval": 0.05,
+        "note": "카페 재료 넣기"
+      },
+      {
+        "id": "SND-017",
+        "key": "job_office_submit",
+        "bgm": 0,
+        "clip": {
+          "fileID": 0
+        },
+        "volume": 1,
+        "minInterval": 0.2,
+        "note": "사무보조 문서 정확히 제출"
+      },
+      {
+        "id": "SND-018",
+        "key": "job_warehouse_drop",
+        "bgm": 0,
+        "clip": {
+          "fileID": 0
+        },
+        "volume": 1,
+        "minInterval": 0.08,
+        "note": "물류센터 상자를 맞는 구역에"
+      },
+      {
+        "id": "SND-019",
+        "key": "trade_buy",
+        "bgm": 0,
+        "clip": {
+          "fileID": 0
+        },
+        "volume": 1,
+        "minInterval": 0.15,
+        "note": "매수 체결 확정 뒤"
+      },
+      {
+        "id": "SND-020",
+        "key": "trade_sell",
+        "bgm": 0,
+        "clip": {
+          "fileID": 0
+        },
+        "volume": 1,
+        "minInterval": 0.15,
+        "note": "매도 체결 확정 뒤 (손익과 무관한 같은 톤)"
+      },
+      {
+        "id": "SND-021",
+        "key": "market_open",
+        "bgm": 0,
+        "clip": {
+          "fileID": 0
+        },
+        "volume": 1,
+        "minInterval": 1,
+        "note": "오늘 거래 시작 확정"
+      },
+      {
+        "id": "SND-022",
+        "key": "market_close",
+        "bgm": 0,
+        "clip": {
+          "fileID": 0
+        },
+        "volume": 1,
+        "minInterval": 1,
+        "note": "장 마감·조기 종료 결산 확정 (하루 1회)"
+      }
+    ]
+  }
+}
